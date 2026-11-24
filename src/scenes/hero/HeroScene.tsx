@@ -2,21 +2,30 @@ import React from 'react'
 import { SceneContainer } from '../shared/SceneContainer'
 import { StudioLighting } from '../shared/StudioLighting'
 import { HeroSculpture } from './HeroSculpture'
+import { ArrowHeroStance } from '../arrow/ArrowHeroStance'
+
+export type HeroViewMode = 'arrow' | 'sculpture'
 
 interface HeroSceneProps {
   className?: string
   modelUrl?: string
+  viewMode?: HeroViewMode
 }
 
 export const HeroScene: React.FC<HeroSceneProps> = ({
   className = "w-full h-full",
   modelUrl,
+  viewMode = 'arrow',
 }) => {
   return (
     <div className={`relative ${className}`}>
       <SceneContainer cameraPosition={[0.3, 0.05, 4.8]} fov={37}>
         <StudioLighting />
-        <HeroSculpture modelUrl={modelUrl} />
+        {viewMode === 'arrow' ? (
+          <ArrowHeroStance scale={1.35} />
+        ) : (
+          <HeroSculpture modelUrl={modelUrl} />
+        )}
       </SceneContainer>
 
       {/* Subtle deep vignette blending into #100E10 */}
