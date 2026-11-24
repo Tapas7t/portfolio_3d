@@ -1,9 +1,13 @@
 import React from 'react'
+import { motion } from 'framer-motion'
 import { capabilitiesConfig } from '../../config/services'
 import { SectionLabel } from '../ui/SectionLabel'
 import { EditorialHeading } from '../ui/EditorialHeading'
+import { TiltCard } from '../ui/TiltCard'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 export const ServicesSection: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion()
   return (
     <section 
       id="capabilities" 
@@ -44,10 +48,13 @@ export const ServicesSection: React.FC = () => {
         {/* 6 Capability Nodes (Desktop absolute positioning, Tablet/Mobile responsive grid) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 w-full lg:absolute lg:inset-0 pointer-events-auto">
           {capabilitiesConfig.map((cap, idx) => (
-            <div
+            <motion.div
               key={cap.id}
-              data-animate="cap-node"
-              className={`p-6 border border-[#350D19]/50 bg-[#100E10]/95 backdrop-blur-md hover:border-[#581526] transition-all flex flex-col justify-between group will-change-transform ${
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 25, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: idx * 0.08 }}
+              className={`h-full ${
                 idx === 0 ? "lg:self-start lg:justify-self-start" :
                 idx === 1 ? "lg:self-start lg:justify-self-end" :
                 idx === 2 ? "lg:self-center lg:justify-self-start" :
@@ -56,22 +63,30 @@ export const ServicesSection: React.FC = () => {
                 "lg:self-end lg:justify-self-end"
               }`}
             >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="font-mono text-xs text-[#E24A6F] font-semibold">[0{idx + 1}]</span>
-                  <span className="w-2 h-2 rounded-full bg-[#350D19] group-hover:bg-[#E24A6F] transition-colors" />
+              <TiltCard
+                maxTilt={5}
+                scaleOnHover={1.02}
+                spotlightColor="rgba(226, 74, 111, 0.09)"
+                data-animate="cap-node"
+                className="p-6 border border-[#350D19]/60 bg-[#100E10]/95 backdrop-blur-md hover:border-[#581526] flex flex-col justify-between group h-full transition-colors"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-mono text-xs text-[#E24A6F] font-semibold">[0{idx + 1}]</span>
+                    <span className="w-2 h-2 rounded-full bg-[#350D19] group-hover:bg-[#E24A6F] transition-colors" />
+                  </div>
+                  <h3 className="font-serif text-2xl text-[#F7F5F2] group-hover:text-[#FFFFFF] transition-colors mb-1">
+                    {cap.title}
+                  </h3>
+                  <p className="font-sans text-xs uppercase tracking-wider text-[#9E98A3] mb-3">
+                    {cap.tagline}
+                  </p>
+                  <p className="font-sans text-xs sm:text-sm text-[#E8E6E4] font-light leading-relaxed">
+                    {cap.description}
+                  </p>
                 </div>
-                <h3 className="font-serif text-2xl text-[#F7F5F2] group-hover:text-[#FFFFFF] transition-colors mb-1">
-                  {cap.title}
-                </h3>
-                <p className="font-sans text-xs uppercase tracking-wider text-[#9E98A3] mb-3">
-                  {cap.tagline}
-                </p>
-                <p className="font-sans text-xs sm:text-sm text-[#E8E6E4] font-light leading-relaxed">
-                  {cap.description}
-                </p>
-              </div>
-            </div>
+              </TiltCard>
+            </motion.div>
           ))}
         </div>
       </div>

@@ -2,6 +2,7 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import { siteConfig } from '../../config/site'
 import { SectionLabel } from '../ui/SectionLabel'
+import { TiltCard } from '../ui/TiltCard'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 export const NarrativeSection: React.FC = () => {
@@ -66,40 +67,51 @@ export const NarrativeSection: React.FC = () => {
           </motion.p>
         </div>
 
-        {/* Floating Geometric Card Breakdown */}
+        {/* Floating Geometric Card Breakdown with 3D Tilt & Stagger */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 pt-4 sm:pt-6">
-          <div 
-            data-animate="narrative-card"
-            className="p-6 border border-[#350D19]/50 bg-gradient-to-b from-[#100E10] to-[#160B11]/60 space-y-3 will-change-transform transition-colors hover:border-[#581526]"
-          >
-            <span className="font-mono text-xs text-[#E24A6F] font-semibold">[01 / DISCOVERY]</span>
-            <h3 className="font-serif italic text-2xl text-[#F7F5F2]">Continuous Inquiry</h3>
-            <p className="font-sans text-xs sm:text-sm text-[#9E98A3] leading-relaxed font-light">
-              Diving deep into emerging protocols, database paradigms, and language features to solve concrete bottlenecks rather than chasing ephemeral hype.
-            </p>
-          </div>
-
-          <div 
-            data-animate="narrative-card"
-            className="p-6 border border-[#350D19]/50 bg-gradient-to-b from-[#100E10] to-[#160B11]/60 space-y-3 will-change-transform transition-colors hover:border-[#581526]"
-          >
-            <span className="font-mono text-xs text-[#E24A6F] font-semibold">[02 / ENGINEERING]</span>
-            <h3 className="font-serif italic text-2xl text-[#F7F5F2]">Disciplined Architecture</h3>
-            <p className="font-sans text-xs sm:text-sm text-[#9E98A3] leading-relaxed font-light">
-              Writing defensively: structured schemas, explicit TypeScript types, clear error boundaries, and decoupled systems built to outlive initial deadlines.
-            </p>
-          </div>
-
-          <div 
-            data-animate="narrative-card"
-            className="p-6 border border-[#350D19]/50 bg-gradient-to-b from-[#100E10] to-[#160B11]/60 space-y-3 will-change-transform transition-colors hover:border-[#581526]"
-          >
-            <span className="font-mono text-xs text-[#E24A6F] font-semibold">[03 / UTILITY]</span>
-            <h3 className="font-serif italic text-2xl text-[#F7F5F2]">Human Utility</h3>
-            <p className="font-sans text-xs sm:text-sm text-[#9E98A3] leading-relaxed font-light">
-              Every interface transition and database query exists for a person: reducing cognitive friction, clarifying data state, and empowering real tasks.
-            </p>
-          </div>
+          {[
+            {
+              num: '[01 / DISCOVERY]',
+              title: 'Continuous Inquiry',
+              desc: 'Diving deep into emerging protocols, database paradigms, and language features to solve concrete bottlenecks rather than chasing ephemeral hype.',
+              delay: 0.1,
+            },
+            {
+              num: '[02 / ENGINEERING]',
+              title: 'Disciplined Architecture',
+              desc: 'Writing defensively: structured schemas, explicit TypeScript types, clear error boundaries, and decoupled systems built to outlive initial deadlines.',
+              delay: 0.22,
+            },
+            {
+              num: '[03 / UTILITY]',
+              title: 'Human Utility',
+              desc: 'Every interface transition and database query exists for a person: reducing cognitive friction, clarifying data state, and empowering real tasks.',
+              delay: 0.34,
+            },
+          ].map((card, i) => (
+            <motion.div
+              key={i}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: card.delay }}
+              className="h-full"
+            >
+              <TiltCard
+                maxTilt={6}
+                scaleOnHover={1.02}
+                spotlightColor="rgba(226, 74, 111, 0.09)"
+                data-animate="narrative-card"
+                className="h-full p-6 border border-[#350D19]/60 bg-gradient-to-b from-[#100E10] to-[#160B11]/70 space-y-3 transition-colors hover:border-[#581526]"
+              >
+                <span className="font-mono text-xs text-[#E24A6F] font-semibold">{card.num}</span>
+                <h3 className="font-serif italic text-2xl text-[#F7F5F2]">{card.title}</h3>
+                <p className="font-sans text-xs sm:text-sm text-[#9E98A3] leading-relaxed font-light">
+                  {card.desc}
+                </p>
+              </TiltCard>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
