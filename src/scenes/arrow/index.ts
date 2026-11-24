@@ -13,3 +13,4 @@ export {
   TARGET_WORLD_POSITION,
 } from './flightTrajectory'
 export { FlightJourneyPreviewModal } from './FlightJourneyPreviewModal'
+export { ArrowJourneyController } from './ArrowJourneyController'

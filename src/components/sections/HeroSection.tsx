@@ -1,13 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import { siteConfig } from '../../config/site'
-import { HeroScene, type HeroViewMode } from '../../scenes/hero/HeroScene'
 import { ArrowInspectorModal } from '../../scenes/arrow/ArrowInspectorModal'
 import { TargetPreviewModal } from '../../scenes/target/TargetPreviewModal'
 import { FlightJourneyPreviewModal } from '../../scenes/arrow/FlightJourneyPreviewModal'
 import { ArrowDown } from 'lucide-react'
 
 export const HeroSection: React.FC = () => {
-  const [viewMode, setViewMode] = useState<HeroViewMode>('arrow')
   const [isInspectorOpen, setIsInspectorOpen] = useState(false)
   const [isTargetModalOpen, setIsTargetModalOpen] = useState(false)
   const [isFlightModalOpen, setIsFlightModalOpen] = useState(false)
@@ -27,57 +25,15 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-[100svh] w-full flex flex-col justify-between pt-24 sm:pt-28 pb-10 px-5 sm:px-12 max-w-[1440px] mx-auto overflow-hidden bg-gradient-to-b from-[#100E10] via-[#1A0910] to-[#100E10]"
+      className="relative min-h-[100svh] w-full flex flex-col justify-between pt-24 sm:pt-28 pb-10 px-5 sm:px-12 max-w-[1440px] mx-auto overflow-hidden bg-gradient-to-b from-transparent via-[#1A0910]/30 to-transparent"
       aria-label="Cinematic 3D Hero"
     >
-      {/* 3D Canvas - Right / Center-Right Composition */}
-      <div
-        className="absolute inset-0 z-0 flex items-center justify-end pointer-events-auto"
-        aria-hidden="true"
-      >
-        <div className="w-full lg:w-[62%] h-full max-h-[880px] relative translate-x-2 sm:translate-x-6 lg:translate-x-14 opacity-80 sm:opacity-95 lg:opacity-100 transition-opacity">
-          <HeroScene className="w-full h-full" viewMode={viewMode} />
-        </div>
-      </div>
-
       {/* Top Metadata Line & Interactive 3D Controls */}
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-2 sm:pt-4">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[#350D19] bg-[#100E10]/90 backdrop-blur-sm text-[11px] sm:text-xs font-sans text-[#E8E6E4]">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>{siteConfig.developer.availabilityStatus}</span>
-          </div>
-
-          {/* Quick 3D View Switcher */}
-          <div className="inline-flex items-center p-0.5 rounded-full border border-[#350D19] bg-[#100E10]/90 backdrop-blur-sm text-xs font-mono">
-            <button
-              onClick={() => setViewMode('arrow')}
-              className={`px-3 py-1 rounded-full transition-all ${viewMode === 'arrow'
-                ? 'bg-[#581526] text-white font-medium shadow-sm'
-                : 'text-[#858187] hover:text-[#E8E6E4]'
-                }`}
-            >
-              🏹 Arrow
-            </button>
-            <button
-              onClick={() => setViewMode('target')}
-              className={`px-3 py-1 rounded-full transition-all ${
-                viewMode === 'target'
-                  ? 'bg-[#581526] text-white font-medium shadow-sm'
-                  : 'text-[#858187] hover:text-[#E8E6E4]'
-              }`}
-            >
-              🎯 Target
-            </button>
-            <button
-              onClick={() => setViewMode('sculpture')}
-              className={`px-3 py-1 rounded-full transition-all ${viewMode === 'sculpture'
-                ? 'bg-[#581526] text-white font-medium shadow-sm'
-                : 'text-[#858187] hover:text-[#E8E6E4]'
-                }`}
-            >
-              Sculpture
-            </button>
           </div>
         </div>
 
@@ -104,7 +60,7 @@ export const HeroSection: React.FC = () => {
           </button>
 
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#858187] hidden xl:block">
-            [ 01 / {viewMode === 'arrow' ? 'ARROW LAUNCH STANCE' : 'SCULPTURAL HERO'} ]
+            [ 01 / PERSISTENT 3D JOURNEY ]
           </span>
         </div>
       </div>

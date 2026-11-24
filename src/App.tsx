@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
 import { useLenis } from './hooks/useLenis'
 import { useReducedMotion } from './hooks/useReducedMotion'
+import { usePersistentFlightScroll } from './hooks/usePersistentFlightScroll'
 import { initScrollStorytelling } from './animations/scrollStorytelling'
 
+import { PersistentSceneContainer } from './scenes/shared/PersistentSceneContainer'
 import { SiteHeader } from './components/layout/SiteHeader'
 import { FloatingNavigation } from './components/navigation/FloatingNavigation'
 import { SiteFooter } from './components/layout/SiteFooter'
@@ -23,7 +25,10 @@ export function App() {
   // 1. Activate Lenis smooth scrolling with GSAP ticker sync
   useLenis(true)
 
-  // 2. Initialize Centralized GSAP Scroll Storytelling Timeline System
+  // 2. Initialize Persistent 3D Flight Scroll Tracking across Hero -> Contact
+  usePersistentFlightScroll(prefersReducedMotion)
+
+  // 3. Initialize Centralized GSAP Scroll Storytelling Timeline System
   useEffect(() => {
     const cleanup = initScrollStorytelling(prefersReducedMotion)
     return () => cleanup?.()
@@ -31,6 +36,9 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#100E10] text-[#F7F5F2] selection:bg-[#581526] selection:text-[#FFFFFF] relative">
+      {/* Persistent Full-Page 3D Background Canvas (Single Unified Canvas) */}
+      <PersistentSceneContainer />
+
       {/* Minimal Editorial Header */}
       <SiteHeader />
 
