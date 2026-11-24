@@ -2,8 +2,15 @@ import React from 'react'
 import { technicalFactsConfig } from '../../config/skills'
 import { SectionLabel } from '../ui/SectionLabel'
 import { EditorialHeading } from '../ui/EditorialHeading'
+import { useCardGridReveal } from '../../hooks/useCardGridReveal'
 
 export const TechnicalFactsSection: React.FC = () => {
+  const techGridRef = useCardGridReveal<HTMLDivElement>({
+    start: 'top 85%',
+    stagger: 0.08,
+    scaleFrom: 0.98,
+  })
+
   return (
     <section 
       id="facts" 
@@ -21,11 +28,11 @@ export const TechnicalFactsSection: React.FC = () => {
 
       {/* Ruled Editorial Column Layout (GSAP Stagger Target) */}
       <div className="border-t border-[#350D19]/60 divide-y divide-[#350D19]/40">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#350D19]/40">
+        <div ref={techGridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#350D19]/40">
           {technicalFactsConfig.map((group) => (
             <div 
               key={group.category}
-              data-animate="fact-column"
+              data-reveal="card"
               className={`p-6 sm:p-8 flex flex-col justify-between will-change-transform ${
                 group.isExploring ? "bg-[#350D19]/10 border-l border-[#581526]" : "bg-[#100E10]"
               }`}

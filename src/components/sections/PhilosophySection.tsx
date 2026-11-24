@@ -1,13 +1,16 @@
 import React from 'react'
-import { motion } from 'framer-motion'
 import { philosophyConfig } from '../../config/philosophy'
 import { SectionLabel } from '../ui/SectionLabel'
 import { EditorialHeading } from '../ui/EditorialHeading'
 import { TiltCard } from '../ui/TiltCard'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useCardGridReveal } from '../../hooks/useCardGridReveal'
 
 export const PhilosophySection: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion()
+  const cardsRef = useCardGridReveal<HTMLDivElement>({
+    start: 'top 85%',
+    stagger: 0.08,
+    scaleFrom: 0.98,
+  })
 
   return (
     <section 
@@ -25,15 +28,12 @@ export const PhilosophySection: React.FC = () => {
       </div>
 
       {/* 5 Sequential Philosophy Stages with 3D Tilt & Staggered Reveal */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-        {philosophyConfig.map((stage, idx) => (
-          <motion.div
+      <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+        {philosophyConfig.map((stage) => (
+          <div
             key={stage.number}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: idx * 0.08 }}
-            className="h-full"
+            data-reveal="card"
+            className="h-full will-change-transform"
           >
             <TiltCard
               maxTilt={5}
@@ -62,7 +62,7 @@ export const PhilosophySection: React.FC = () => {
                 </ul>
               </div>
             </TiltCard>
-          </motion.div>
+          </div>
         ))}
       </div>
     </section>

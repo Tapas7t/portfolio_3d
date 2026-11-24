@@ -1,13 +1,16 @@
 import React from 'react'
-import { motion } from 'framer-motion'
 import { capabilitiesConfig } from '../../config/services'
 import { SectionLabel } from '../ui/SectionLabel'
 import { EditorialHeading } from '../ui/EditorialHeading'
 import { TiltCard } from '../ui/TiltCard'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useCardGridReveal } from '../../hooks/useCardGridReveal'
 
 export const ServicesSection: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion()
+  const cardGridRef = useCardGridReveal<HTMLDivElement>({
+    start: 'top 85%',
+    stagger: 0.08,
+    scaleFrom: 0.97,
+  })
   return (
     <section 
       id="capabilities" 
@@ -45,16 +48,16 @@ export const ServicesSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 6 Capability Nodes (Desktop absolute positioning, Tablet/Mobile responsive grid) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 w-full lg:absolute lg:inset-0 pointer-events-auto">
+        {/* 6 Capability Nodes with GSAP Staggered Entrance */}
+        <div
+          ref={cardGridRef}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 w-full lg:absolute lg:inset-0 pointer-events-auto"
+        >
           {capabilitiesConfig.map((cap, idx) => (
-            <motion.div
+            <div
               key={cap.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 25, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: idx * 0.08 }}
-              className={`h-full ${
+              data-reveal="card"
+              className={`h-full will-change-transform ${
                 idx === 0 ? "lg:self-start lg:justify-self-start" :
                 idx === 1 ? "lg:self-start lg:justify-self-end" :
                 idx === 2 ? "lg:self-center lg:justify-self-start" :
@@ -86,7 +89,7 @@ export const ServicesSection: React.FC = () => {
                   </p>
                 </div>
               </TiltCard>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

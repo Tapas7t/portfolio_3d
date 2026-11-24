@@ -3,8 +3,15 @@ import { projectsConfig } from '../../config/projects'
 import { SectionLabel } from '../ui/SectionLabel'
 import { EditorialHeading } from '../ui/EditorialHeading'
 import { ProjectCard } from '../ui/ProjectCard'
+import { useCardGridReveal } from '../../hooks/useCardGridReveal'
 
 export const ProjectsSection: React.FC = () => {
+  const cardGridRef = useCardGridReveal<HTMLDivElement>({
+    start: 'top 85%',
+    stagger: 0.12,
+    scaleFrom: 0.98,
+  })
+
   return (
     <section 
       id="projects" 
@@ -21,7 +28,7 @@ export const ProjectsSection: React.FC = () => {
       </div>
 
       {/* 3 Large Editorial Project Showcases (Responsive Grid: 1 col on mobile, 2 col on tablet, 3 col on desktop) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <div ref={cardGridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         {projectsConfig.map((project, idx) => (
           <ProjectCard key={project.id} project={project} index={idx} />
         ))}

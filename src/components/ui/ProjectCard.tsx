@@ -1,10 +1,8 @@
 import React, { useState } from 'react'
-import { motion } from 'framer-motion'
 import type { ProjectItem } from '../../types'
 import { ArrowUpRight, Info } from 'lucide-react'
 import { ProjectDetailModal } from './ProjectDetailModal'
 import { TiltCard } from './TiltCard'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 interface ProjectCardProps {
   project: ProjectItem
@@ -13,17 +11,10 @@ interface ProjectCardProps {
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
   const [modalOpen, setModalOpen] = useState(false)
-  const prefersReducedMotion = useReducedMotion()
 
   return (
     <>
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 35 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: index * 0.12 }}
-        className="h-full"
-      >
+      <div data-reveal="card" className="h-full will-change-transform">
         <TiltCard
           maxTilt={5}
           scaleOnHover={1.015}
@@ -174,7 +165,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             </div>
           </div>
         </TiltCard>
-      </motion.div>
+      </div>
 
       {/* Accessible Case Study Dialog */}
       <ProjectDetailModal

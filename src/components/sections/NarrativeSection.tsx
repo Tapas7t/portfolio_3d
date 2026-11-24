@@ -1,16 +1,19 @@
 import React from 'react'
-import { motion } from 'framer-motion'
 import { siteConfig } from '../../config/site'
 import { SectionLabel } from '../ui/SectionLabel'
 import { TiltCard } from '../ui/TiltCard'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useTextReveal } from '../../hooks/useTextReveal'
+import { useCardGridReveal } from '../../hooks/useCardGridReveal'
 
 export const NarrativeSection: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion()
   const narrativeHeaderRef = useTextReveal<HTMLDivElement>({
     start: 'top 85%',
     toggleActions: 'play reverse play reverse',
+  })
+  const narrativeCardsRef = useCardGridReveal<HTMLDivElement>({
+    start: 'top 85%',
+    stagger: 0.10,
+    scaleFrom: 0.98,
   })
 
   return (
@@ -66,35 +69,29 @@ export const NarrativeSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Floating Geometric Card Breakdown with 3D Tilt & Stagger */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 pt-4 sm:pt-6">
+        {/* Floating Geometric Card Breakdown with GSAP Staggered Entrance & 3D Tilt */}
+        <div ref={narrativeCardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 pt-4 sm:pt-6">
           {[
             {
               num: '[01 / DISCOVERY]',
               title: 'Continuous Inquiry',
               desc: 'Diving deep into emerging protocols, database paradigms, and language features to solve concrete bottlenecks rather than chasing ephemeral hype.',
-              delay: 0.1,
             },
             {
               num: '[02 / ENGINEERING]',
               title: 'Disciplined Architecture',
               desc: 'Writing defensively: structured schemas, explicit TypeScript types, clear error boundaries, and decoupled systems built to outlive initial deadlines.',
-              delay: 0.22,
             },
             {
               num: '[03 / UTILITY]',
               title: 'Human Utility',
               desc: 'Every interface transition and database query exists for a person: reducing cognitive friction, clarifying data state, and empowering real tasks.',
-              delay: 0.34,
             },
           ].map((card, i) => (
-            <motion.div
+            <div
               key={i}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: card.delay }}
-              className="h-full"
+              data-reveal="card"
+              className="h-full will-change-transform"
             >
               <TiltCard
                 maxTilt={6}
@@ -109,7 +106,7 @@ export const NarrativeSection: React.FC = () => {
                   {card.desc}
                 </p>
               </TiltCard>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

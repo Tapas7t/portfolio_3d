@@ -1,6 +1,7 @@
 import React from 'react'
 import { siteConfig } from '../../config/site'
 import { useTextReveal } from '../../hooks/useTextReveal'
+import { useCardGridReveal } from '../../hooks/useCardGridReveal'
 
 export const AboutSection: React.FC = () => {
   const aboutLeftRef = useTextReveal<HTMLDivElement>({
@@ -10,6 +11,12 @@ export const AboutSection: React.FC = () => {
   const aboutRightRef = useTextReveal<HTMLDivElement>({
     start: 'top 82%',
     toggleActions: 'play reverse play reverse',
+  })
+  const pillarsRef = useCardGridReveal<HTMLDivElement>({
+    start: 'top 88%',
+    stagger: 0.09,
+    yDistance: 20,
+    scaleFrom: 0.98,
   })
 
   return (
@@ -79,10 +86,10 @@ export const AboutSection: React.FC = () => {
 
             {/* 3 Core Engineering Pillars */}
             <div
-              data-reveal="paragraph"
-              className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 sm:pt-8 border-t border-[#350D19]/15 will-change-transform"
+              ref={pillarsRef}
+              className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 sm:pt-8 border-t border-[#350D19]/15"
             >
-              <div className="space-y-2">
+              <div data-reveal="card" className="space-y-2 will-change-transform">
                 <span className="font-mono text-xs text-[#581526] font-medium">[ 01 / FRONTEND ]</span>
                 <h4 className="font-serif italic text-xl text-[#100E10]">Interface Precision</h4>
                 <p className="text-xs text-[#350D19]/80 leading-relaxed font-light">
@@ -90,7 +97,7 @@ export const AboutSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className="space-y-2">
+              <div data-reveal="card" className="space-y-2 will-change-transform">
                 <span className="font-mono text-xs text-[#581526] font-medium">[ 02 / BACKEND ]</span>
                 <h4 className="font-serif italic text-xl text-[#100E10]">Dependable Core</h4>
                 <p className="text-xs text-[#350D19]/80 leading-relaxed font-light">
@@ -98,7 +105,7 @@ export const AboutSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className="space-y-2">
+              <div data-reveal="card" className="space-y-2 will-change-transform">
                 <span className="font-mono text-xs text-[#581526] font-medium">[ 03 / AI ]</span>
                 <h4 className="font-serif italic text-xl text-[#100E10]">Intelligent Utility</h4>
                 <p className="text-xs text-[#350D19]/80 leading-relaxed font-light">
