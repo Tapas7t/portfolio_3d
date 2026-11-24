@@ -1,0 +1,64 @@
+import React, { Suspense, useState, useEffect } from 'react'
+import type { ReactNode } from 'react'
+import { Canvas } from '@react-three/fiber'
+import { WebGLFallback } from '../../components/ui/WebGLFallback'
+import { SceneLoader } from '../../components/ui/SceneLoader'
+
+interface SceneContainerProps {
+  children: ReactNode
+  className?: string
+  cameraPosition?: [number, number, number]
+  fov?: number
+  enableFallback?: boolean
+}
+
+function checkWebGLSupport(): boolean {
+  if (typeof window === 'undefined') return true
+  try {
+    const canvas = document.createElement('canvas')
+    return !!(
+      window.WebGLRenderingContext &&
+      (canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
+    )
+  } catch {
+    return false
+  }
+}
+
+export const SceneContainer: React.FC<SceneContainerProps> = ({
+  children,
+  className = "w-full h-full",
+  cameraPosition = [0, 0, 5],
+  fov = 42,
+  enableFallback = true,
+}) => {
+  const [hasWebGL, setHasWebGL] = useState(true)
+
+  useEffect(() => {
+    setHasWebGL(checkWebGLSupport())
+  }, [])
+
+  if (!hasWebGL && enableFallback) {
+    return <WebGLFallback />
+  }
+
+  return (
+    <div className={`relative ${className}`} role="region" aria-label="3D Interactive Visual">
+      <Canvas
+        camera={{ position: cameraPosition, fov }}
+        dpr={[1, 1.75]}
+        gl={{
+          antialias: true,
+          alpha: true,
+          powerPreference: "high-performance",
+        }}
+        className="w-full h-full pointer-events-auto"
+      >
+        <Suspense fallback={null}>
+          {children}
+        </Suspense>
+      </Canvas>
+      <SceneLoader />
+    </div>
+  )
+}
