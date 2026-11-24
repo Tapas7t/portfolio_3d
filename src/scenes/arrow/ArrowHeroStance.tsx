@@ -18,7 +18,7 @@ interface ArrowHeroStanceProps {
  * - Controlled subtle hovering breath
  * - Preserves accessible reduced-motion preferences
  */
-export const ArrowHeroStance: React.FC<ArrowHeroStanceProps> = ({ scale = 1.3 }) => {
+export const ArrowHeroStance: React.FC<ArrowHeroStanceProps> = ({ scale = 0.82 }) => {
   const groupRef = useRef<THREE.Group>(null)
   const targetPointer = useRef(new THREE.Vector2(0, 0))
   const prefersReducedMotion = useReducedMotion()
@@ -28,21 +28,21 @@ export const ArrowHeroStance: React.FC<ArrowHeroStanceProps> = ({ scale = 1.3 })
 
     targetPointer.current.x = THREE.MathUtils.damp(
       targetPointer.current.x,
-      state.pointer.x * 0.35,
+      state.pointer.x * 0.28,
       3.0,
       delta
     )
     targetPointer.current.y = THREE.MathUtils.damp(
       targetPointer.current.y,
-      state.pointer.y * 0.25,
+      state.pointer.y * 0.20,
       3.0,
       delta
     )
 
     // Base ready-to-launch stance: angled with tension towards the viewer / narrative path
-    groupRef.current.rotation.x = -0.22 + targetPointer.current.y * 0.2
-    groupRef.current.rotation.y = 0.55 + targetPointer.current.x * 0.3
-    groupRef.current.rotation.z = -0.08 + targetPointer.current.x * 0.1
+    groupRef.current.rotation.x = -0.20 + targetPointer.current.y * 0.18
+    groupRef.current.rotation.y = 0.50 + targetPointer.current.x * 0.25
+    groupRef.current.rotation.z = -0.07 + targetPointer.current.x * 0.08
   })
 
   return (
@@ -54,8 +54,8 @@ export const ArrowHeroStance: React.FC<ArrowHeroStanceProps> = ({ scale = 1.3 })
     >
       <group
         ref={groupRef}
-        position={[0.3, 0.05, 0.3]}
-        rotation={[-0.22, 0.55, -0.08]}
+        position={[0.20, 0.02, 0.15]}
+        rotation={[-0.20, 0.50, -0.07]}
       >
         <MetallicArrow scale={scale} />
       </group>

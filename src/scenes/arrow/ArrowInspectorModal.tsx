@@ -111,7 +111,7 @@ export const ArrowInspectorModal: React.FC<ArrowInspectorModalProps> = ({ isOpen
 
             <Suspense fallback={null}>
               <MetallicArrow
-                scale={1.3}
+                scale={0.92}
                 idleSpin={autoSpin}
                 spinSpeed={0.35}
                 accentColor={accentGlow ? '#581526' : '#2D2930'}

@@ -22,7 +22,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       <SceneContainer cameraPosition={[0.3, 0.05, 4.8]} fov={37}>
         <StudioLighting />
         {viewMode === 'arrow' ? (
-          <ArrowHeroStance scale={1.35} />
+          <ArrowHeroStance scale={0.82} />
         ) : (
           <HeroSculpture modelUrl={modelUrl} />
         )}

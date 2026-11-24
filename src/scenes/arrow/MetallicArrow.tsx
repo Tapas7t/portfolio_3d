@@ -37,77 +37,77 @@ export const MetallicArrow: React.FC<MetallicArrowProps> = ({
   // 1. Aerodynamic Chisel Arrowhead Blade Shape (Dual-Edged Broadhead)
   const bladeGeometry = useMemo(() => {
     const shape = new THREE.Shape()
-    // Starting from forward penetrator point (Z: 0.45)
-    shape.moveTo(0, 0.48)
+    // Starting from forward penetrator point
+    shape.moveTo(0, 0.44)
     // Tapering to right cutting wing
-    shape.lineTo(0.18, -0.15)
+    shape.lineTo(0.14, -0.14)
     // Inner barb relief cut
-    shape.lineTo(0.13, -0.22)
-    shape.lineTo(0.045, -0.14)
+    shape.lineTo(0.10, -0.20)
+    shape.lineTo(0.038, -0.13)
     // Base junction
-    shape.lineTo(0, -0.16)
+    shape.lineTo(0, -0.15)
     // Left inner barb relief cut
-    shape.lineTo(-0.045, -0.14)
-    shape.lineTo(-0.13, -0.22)
+    shape.lineTo(-0.038, -0.13)
+    shape.lineTo(-0.10, -0.20)
     // Left cutting wing
-    shape.lineTo(-0.18, -0.15)
+    shape.lineTo(-0.14, -0.14)
     shape.closePath()
 
     return new THREE.ExtrudeGeometry(shape, {
-      depth: 0.024,
+      depth: 0.020,
       bevelEnabled: true,
       bevelSegments: 3,
-      steps: 1,
-      bevelSize: 0.008,
-      bevelThickness: 0.008,
-    })
-  }, [])
-
-  // 2. Secondary Intersecting Cross-Blade (Provides true 3D cruciform arrowhead depth)
-  const crossBladeGeometry = useMemo(() => {
-    const shape = new THREE.Shape()
-    shape.moveTo(0, 0.42)
-    shape.lineTo(0.11, -0.12)
-    shape.lineTo(0.08, -0.18)
-    shape.lineTo(0.035, -0.12)
-    shape.lineTo(0, -0.14)
-    shape.lineTo(-0.035, -0.12)
-    shape.lineTo(-0.08, -0.18)
-    shape.lineTo(-0.11, -0.12)
-    shape.closePath()
-
-    return new THREE.ExtrudeGeometry(shape, {
-      depth: 0.016,
-      bevelEnabled: true,
-      bevelSegments: 2,
       steps: 1,
       bevelSize: 0.006,
       bevelThickness: 0.006,
     })
   }, [])
 
-  // 3. Swept-Back Titanium Fletching Fins Shape
+  // 2. Secondary Intersecting Cross-Blade (Provides true 3D cruciform arrowhead depth)
+  const crossBladeGeometry = useMemo(() => {
+    const shape = new THREE.Shape()
+    shape.moveTo(0, 0.38)
+    shape.lineTo(0.09, -0.10)
+    shape.lineTo(0.065, -0.15)
+    shape.lineTo(0.03, -0.10)
+    shape.lineTo(0, -0.12)
+    shape.lineTo(-0.03, -0.10)
+    shape.lineTo(-0.065, -0.15)
+    shape.lineTo(-0.09, -0.10)
+    shape.closePath()
+
+    return new THREE.ExtrudeGeometry(shape, {
+      depth: 0.014,
+      bevelEnabled: true,
+      bevelSegments: 2,
+      steps: 1,
+      bevelSize: 0.005,
+      bevelThickness: 0.005,
+    })
+  }, [])
+
+  // 3. Swept-Back Titanium Fletching Fins Shape (Sleek, low-profile aerodynamic vanes)
   const finGeometry = useMemo(() => {
     const shape = new THREE.Shape()
     // Root leading edge
     shape.moveTo(0, 0)
-    // Swept-back aerodynamic rake
-    shape.lineTo(0.16, 0.12)
+    // Swept-back aerodynamic rake (streamlined vane hugging shaft)
+    shape.lineTo(0.095, 0.12)
     // Trailing edge knife point
-    shape.lineTo(0.17, 0.52)
+    shape.lineTo(0.10, 0.52)
     // Inward trailing relief
-    shape.lineTo(0.03, 0.58)
+    shape.lineTo(0.02, 0.56)
     // Root trailing junction
-    shape.lineTo(0, 0.56)
+    shape.lineTo(0, 0.54)
     shape.closePath()
 
     return new THREE.ExtrudeGeometry(shape, {
-      depth: 0.006,
+      depth: 0.005,
       bevelEnabled: true,
       bevelSegments: 2,
       steps: 1,
-      bevelSize: 0.003,
-      bevelThickness: 0.003,
+      bevelSize: 0.002,
+      bevelThickness: 0.002,
     })
   }, [])
 
