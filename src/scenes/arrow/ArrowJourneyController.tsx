@@ -11,7 +11,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion'
  * Aerodynamic Slipstream Particles
  * Emitted dynamically behind the arrow during active flight (0.08 < u < 0.94)
  */
-const ArrowSlipstream: React.FC<{ progress: number; tier: ViewportTier }> = ({ progress, tier }) => {
+const ArrowSlipstream: React.FC<{ tier: ViewportTier }> = ({ tier }) => {
   const pointsRef = useRef<THREE.Points>(null)
   const count = tier === 'mobile' ? 18 : tier === 'tablet' ? 32 : 48
 
@@ -25,19 +25,19 @@ const ArrowSlipstream: React.FC<{ progress: number; tier: ViewportTier }> = ({ p
     return arr
   }, [count])
 
-  // Fade in slipstream during flight, fade out at hero and contact
-  const opacity = useMemo(() => {
-    if (progress < 0.08 || progress > 0.94) return 0
-    return Math.min(0.60, Math.sin((progress - 0.08) / (0.94 - 0.08) * Math.PI) * 0.60)
-  }, [progress])
-
   useFrame((_, delta) => {
-    if (pointsRef.current && opacity > 0.01) {
-      pointsRef.current.rotation.z += delta * 1.8
+    const progress = globalFlightScroll.progress
+    if (pointsRef.current) {
+      if (progress > 0.08 && progress < 0.94) {
+        pointsRef.current.visible = true
+        pointsRef.current.rotation.z += delta * 1.8
+        const op = Math.min(0.60, Math.sin(((progress - 0.08) / (0.94 - 0.08)) * Math.PI) * 0.60)
+        ;(pointsRef.current.material as THREE.PointsMaterial).opacity = op
+      } else {
+        pointsRef.current.visible = false
+      }
     }
   })
-
-  if (opacity <= 0.01) return null
 
   return (
     <points ref={pointsRef}>
@@ -48,7 +48,7 @@ const ArrowSlipstream: React.FC<{ progress: number; tier: ViewportTier }> = ({ p
         size={tier === 'mobile' ? 0.025 : 0.035}
         color="#E8305A"
         transparent
-        opacity={opacity}
+        opacity={0}
         blending={THREE.AdditiveBlending}
         sizeAttenuation
       />
@@ -215,7 +215,7 @@ export const ArrowJourneyController: React.FC = () => {
         <pointLight color="#E8305A" intensity={1.3} distance={3.2} />
         {/* Aerodynamic slipstream during active flight */}
         {!prefersReducedMotion && (
-          <ArrowSlipstream progress={smoothedProgress.current} tier={tier} />
+          <ArrowSlipstream tier={tier} />
         )}
       </group>
 
@@ -226,8 +226,7 @@ export const ArrowJourneyController: React.FC = () => {
       >
         <FuturisticTarget
           scale={targetScale}
-          impactProgress={targetImpactRef.current}
-          idleRotation={!prefersReducedMotion && smoothedProgress.current < 0.94}
+          idleRotation={!prefersReducedMotion}
         />
       </group>
     </>

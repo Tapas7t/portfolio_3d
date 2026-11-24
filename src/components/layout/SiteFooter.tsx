@@ -3,12 +3,12 @@ import { siteConfig } from '../../config/site'
 import { navigationLinks } from '../../config/navigation'
 import { ArrowUp } from 'lucide-react'
 
+const CURRENT_YEAR = new Date().getFullYear()
+
 export const SiteFooter: React.FC = () => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
-
-  const currentYear = new Date().getFullYear()
 
   return (
     <footer className="border-t border-[#350D19]/40 bg-[#100E10] px-5 sm:px-12 py-12 lg:py-16 overflow-hidden">
@@ -60,7 +60,7 @@ export const SiteFooter: React.FC = () => {
 
         {/* Bottom Metadata */}
         <div className="pt-8 border-t border-[#350D19]/20 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-xs text-[#858187]">
-          <p>© {currentYear} {siteConfig.developer.name}. All rights reserved.</p>
+          <p>© {CURRENT_YEAR} {siteConfig.developer.name}. All rights reserved.</p>
           <p className="font-mono text-[11px] text-[#858187] text-center sm:text-right">
             Editorial 3D Web Architecture • Built with React, Three.js & Tailwind CSS
           </p>

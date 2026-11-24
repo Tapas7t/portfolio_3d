@@ -1,14 +1,15 @@
 import React, { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
+import { globalFlightScroll } from '../../hooks/usePersistentFlightScroll'
 
 export interface FuturisticTargetProps {
   scale?: number
   position?: [number, number, number]
   rotation?: [number, number, number]
   /**
-   * Reversible impact progress value (0.0 = idle, 1.0 = fully settled post-impact)
-   * Designed to be driven deterministically by GSAP ScrollTrigger or interactive timeline.
+   * Reversible impact progress value (0.0 = idle, 1.0 = fully settled post-impact).
+   * If omitted, automatically synchronizes with global flight scroll.
    */
   impactProgress?: number
   idleRotation?: boolean
@@ -45,12 +46,14 @@ export const FuturisticTarget: React.FC<FuturisticTargetProps> = ({
   const shockwaveRef = useRef<THREE.Mesh>(null)
   const coreLightRef = useRef<THREE.PointLight>(null)
 
-  // Clamp impact progress between 0 and 1
-  const progress = Math.max(0, Math.min(1, impactProgress))
+  // Evaluate impact progress from prop (if provided) or global flight scroll
+  const activeProgress = typeof impactProgress === 'number'
+    ? Math.max(0, Math.min(1, impactProgress))
+    : (globalFlightScroll.progress >= 0.94 ? Math.min(1, (globalFlightScroll.progress - 0.94) / 0.06) : 0)
 
   // Non-linear impact energy curve: sharp attack at ~0.25, elastic ringing, gradual recovery
-  const impactPulse = Math.sin(progress * Math.PI)
-  const impactShockwave = Math.pow(progress, 0.75)
+  const impactPulse = Math.sin(activeProgress * Math.PI)
+  const impactShockwave = Math.pow(activeProgress, 0.75)
 
   // =========================================================================
   // 1. PROCEDURAL GEOMETRIES (MEMOIZED)
@@ -163,10 +166,10 @@ export const FuturisticTarget: React.FC<FuturisticTargetProps> = ({
 
     // Dynamic shockwave update
     if (shockwaveRef.current) {
-      if (progress > 0.01 && progress < 0.99) {
+      if (activeProgress > 0.01 && activeProgress < 0.99) {
         const swScale = 0.3 + impactShockwave * 2.2
         shockwaveRef.current.scale.set(swScale, swScale, swScale)
-        materials.shockwave.opacity = Math.max(0, (1 - progress) * impactPulse * 1.6)
+        materials.shockwave.opacity = Math.max(0, (1 - activeProgress) * impactPulse * 1.6)
       } else {
         materials.shockwave.opacity = 0
       }

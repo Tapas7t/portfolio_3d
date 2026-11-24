@@ -6,20 +6,28 @@ import { FlightJourneyPreviewModal } from '../../scenes/arrow/FlightJourneyPrevi
 import { ArrowDown } from 'lucide-react'
 
 export const HeroSection: React.FC = () => {
-  const [isInspectorOpen, setIsInspectorOpen] = useState(false)
-  const [isTargetModalOpen, setIsTargetModalOpen] = useState(false)
-  const [isFlightModalOpen, setIsFlightModalOpen] = useState(false)
+  const [isInspectorOpen, setIsInspectorOpen] = useState(() => {
+    if (typeof window === 'undefined') return false
+    return window.location.hash === '#inspector' || window.location.search.includes('inspector')
+  })
+  const [isTargetModalOpen, setIsTargetModalOpen] = useState(() => {
+    if (typeof window === 'undefined') return false
+    return window.location.hash === '#target' || window.location.search.includes('target')
+  })
+  const [isFlightModalOpen, setIsFlightModalOpen] = useState(() => {
+    if (typeof window === 'undefined') return false
+    return window.location.hash === '#flight' || window.location.search.includes('flight')
+  })
 
+  // Listen for hash changes while page is open
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      if (window.location.hash === '#inspector' || window.location.search.includes('inspector')) {
-        setIsInspectorOpen(true)
-      } else if (window.location.hash === '#target' || window.location.search.includes('target')) {
-        setIsTargetModalOpen(true)
-      } else if (window.location.hash === '#flight' || window.location.search.includes('flight')) {
-        setIsFlightModalOpen(true)
-      }
+    const handleHash = () => {
+      setIsInspectorOpen(window.location.hash === '#inspector')
+      setIsTargetModalOpen(window.location.hash === '#target')
+      setIsFlightModalOpen(window.location.hash === '#flight')
     }
+    window.addEventListener('hashchange', handleHash)
+    return () => window.removeEventListener('hashchange', handleHash)
   }, [])
 
   return (
