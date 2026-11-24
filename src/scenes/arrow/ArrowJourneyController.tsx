@@ -123,7 +123,7 @@ export const ArrowJourneyController: React.FC = () => {
   }, [size.width])
 
   // Responsive scale factors
-  const arrowScale = tier === 'mobile' ? 0.58 : tier === 'tablet' ? 0.72 : 0.82
+  const arrowScale = tier === 'mobile' ? 0.48 : tier === 'tablet' ? 0.56 : 0.64
   const targetScale = tier === 'mobile' ? 0.90 : tier === 'tablet' ? 1.05 : 1.20
 
   // Smoothed internal progress for silky, non-stuttering motion
@@ -131,8 +131,8 @@ export const ArrowJourneyController: React.FC = () => {
   const targetImpactRef = useRef(0)
 
   // Camera tracking vectors
-  const currentCamPos = useRef(new THREE.Vector3(0.35, 0.15, 4.4))
-  const currentLookAt = useRef(new THREE.Vector3(0.2, 0.05, 0.2))
+  const currentCamPos = useRef(new THREE.Vector3(0.0, 0.08, 4.3))
+  const currentLookAt = useRef(new THREE.Vector3(0.12, 0.05, 0.0))
 
   // Mouse tilt tracking in hero
   const mouseTilt = useRef(new THREE.Vector2(0, 0))
@@ -217,10 +217,11 @@ export const ArrowJourneyController: React.FC = () => {
       state.camera.lookAt(currentLookAt.current)
     } else {
       // Accessible static framing if user prefers reduced motion
-      const staticZ = tier === 'mobile' ? 5.6 : tier === 'tablet' ? 5.0 : 4.4
-      const staticY = tier === 'mobile' ? 0.35 : 0.15
-      state.camera.position.set(0.35, staticY, staticZ)
-      state.camera.lookAt(0.2, 0.05, 0.2)
+      const staticZ = tier === 'mobile' ? 5.6 : tier === 'tablet' ? 4.9 : 4.3
+      const staticY = tier === 'mobile' ? 0.25 : 0.08
+      const staticLookX = tier === 'mobile' ? 0.0 : tier === 'tablet' ? 0.08 : 0.12
+      state.camera.position.set(0.0, staticY, staticZ)
+      state.camera.lookAt(staticLookX, 0.05, 0.0)
     }
   })
 
