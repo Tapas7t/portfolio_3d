@@ -24,7 +24,7 @@ export const ServicesSection: React.FC = () => {
         {/* Central Visual Object */}
         <div 
           data-animate="central-core"
-          className="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full border border-[#581526]/50 bg-gradient-to-tr from-[#350D19]/30 via-[#100E10] to-[#581526]/20 flex items-center justify-center shadow-2xl p-4 sm:p-6 pointer-events-none will-change-transform mb-6 lg:mb-0"
+          className="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full border border-[#581526]/50 bg-gradient-to-tr from-[#350D19]/15 via-transparent to-[#581526]/10 backdrop-blur-[2px] flex items-center justify-center shadow-2xl p-4 sm:p-6 pointer-events-none will-change-transform mb-6 lg:mb-0"
           role="img"
           aria-label="Central Architectural Core"
         >
