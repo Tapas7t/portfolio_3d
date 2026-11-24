@@ -8,10 +8,10 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section 
       id="projects" 
-      className="py-28 sm:py-36 px-6 sm:px-12 max-w-[1440px] mx-auto border-t border-[#350D19]/40 scroll-mt-20"
+      className="py-24 sm:py-36 px-5 sm:px-12 max-w-[1440px] mx-auto border-t border-[#350D19]/40 scroll-mt-20 overflow-hidden"
       aria-label="Selected Projects Showcase"
     >
-      <div className="space-y-6 mb-16 max-w-4xl">
+      <div className="space-y-6 mb-12 sm:mb-16 max-w-4xl">
         <SectionLabel number="05" label="Selected Works / Case Studies" />
         <EditorialHeading
           title="Practical software built for"
@@ -20,8 +20,8 @@ export const ProjectsSection: React.FC = () => {
         />
       </div>
 
-      {/* 3 Large Editorial Project Showcases */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      {/* 3 Large Editorial Project Showcases (Responsive Grid: 1 col on mobile, 2 col on tablet, 3 col on desktop) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         {projectsConfig.map((project, idx) => (
           <ProjectCard key={project.id} project={project} index={idx} />
         ))}

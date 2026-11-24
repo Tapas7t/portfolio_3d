@@ -11,8 +11,8 @@ export const SiteFooter: React.FC = () => {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-[#350D19]/40 bg-[#100E10] px-6 sm:px-12 py-12 lg:py-16">
-      <div className="max-w-[1440px] mx-auto flex flex-col justify-between gap-12">
+    <footer className="border-t border-[#350D19]/40 bg-[#100E10] px-5 sm:px-12 py-12 lg:py-16 overflow-hidden">
+      <div className="max-w-[1440px] mx-auto flex flex-col justify-between gap-10 sm:gap-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           {/* Identity & Wordmark */}
           <div className="md:col-span-5 space-y-3">
@@ -22,7 +22,7 @@ export const SiteFooter: React.FC = () => {
             <p className="font-sans text-xs uppercase tracking-[0.25em] text-[#858187]">
               {siteConfig.developer.role}
             </p>
-            <p className="font-sans text-sm text-[#858187] max-w-sm pt-2 leading-relaxed font-light">
+            <p className="font-sans text-xs sm:text-sm text-[#858187] max-w-sm pt-2 leading-relaxed font-light">
               {siteConfig.developer.heroSupporting}
             </p>
           </div>
@@ -37,7 +37,7 @@ export const SiteFooter: React.FC = () => {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="hover:text-[#FFFFFF] transition-colors py-1 focus:outline-none focus-visible:text-[#FFFFFF]"
+                  className="hover:text-[#FFFFFF] transition-colors py-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526] rounded"
                 >
                   {link.label}
                 </a>
@@ -49,7 +49,7 @@ export const SiteFooter: React.FC = () => {
           <div className="md:col-span-2 flex md:justify-end">
             <button
               onClick={scrollToTop}
-              className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#350D19] rounded-full text-xs font-sans uppercase tracking-wider text-[#858187] hover:text-[#FFFFFF] hover:border-[#581526] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 border border-[#350D19] rounded-full text-xs font-sans uppercase tracking-wider text-[#858187] hover:text-[#FFFFFF] hover:border-[#581526] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
               aria-label="Back to top of page"
             >
               <span>Back to top</span>
@@ -61,7 +61,7 @@ export const SiteFooter: React.FC = () => {
         {/* Bottom Metadata */}
         <div className="pt-8 border-t border-[#350D19]/20 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-xs text-[#858187]">
           <p>© {currentYear} {siteConfig.developer.name}. All rights reserved.</p>
-          <p className="font-mono text-[11px] text-[#858187]">
+          <p className="font-mono text-[11px] text-[#858187] text-center sm:text-right">
             Editorial 3D Web Architecture • Built with React, Three.js & Tailwind CSS
           </p>
         </div>

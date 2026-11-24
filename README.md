@@ -23,23 +23,22 @@ Built as an architectural foundation for a **Full-Stack Developer** specializing
 
 ---
 
-## 📜 Scroll Storytelling System (Phase 4)
+## 📱 Responsive & Accessibility Architecture (Phase 6)
 
-1. **Centralized GSAP Scroll Architecture**:
-   - Central orchestrator in `src/animations/scrollStorytelling.ts` driving scrubbed, reversible timelines synchronized with Lenis and `gsap.ticker`.
-   - Zero scattered, conflicting scroll listeners.
-2. **Hero to Narrative Continuous Transition**:
-   - Scrubbing down transforms the 3D sculpture (~180° rotation, translation from center-right into background depth).
-   - Fades out opening hero copy and reveals the narrative statement (*"Curiosity turns ideas into experiences."*) and mindset cards with a staggered entrance.
-3. **Floating Abstract 3D Objects**:
-   - Restrained geometric elements (metallic rings, glass-like refractive octahedrons, small chrome cylinders, burgundy reflective toruses) that drift organically on the Z-axis as the narrative unfolds.
-4. **Capabilities Transition**:
-   - Smooth entrance for the services section: scales the central architectural core visual from 0.8 to 1.0 with subtle rotation while staggering the 6 surrounding capability cards from the center outward.
-5. **Editorial Project Entrances**:
-   - Mask transitions (`clip-path: inset(...)`), image reveal scaling, and staggered text metadata for MedConsults, LeadFlow, and NavGenie AI.
-6. **Adaptive Navigation Capsule**:
-   - Transparent header at the opening viewport.
-   - Pale floating rounded capsule (`#F7F5F2`) that smoothly surfaces after scrolling past the hero fold with live active section indication.
+1. **Multi-Viewport Audit**:
+   - **Desktop (1440px, 1280px, 1024px)**: Generous editorial margins, central-right 3D sculpture placement, unobstructed lower-left typography, and floating pale capsule.
+   - **Tablet (820px, 768px)**: Fluid 2-column project and capabilities layouts, proportional typography scale, and responsive 3D camera framing.
+   - **Mobile (390px, 375px, 360px)**: Zero horizontal scrolling, auto-wrapped heading scales (`break-words`), simplified 3D geometry to preserve GPU memory, touch targets >= 44px, and accessible mobile drawer.
+2. **Accessibility & WCAG Compliance**:
+   - Semantic landmarks: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`.
+   - Global visible keyboard focus rings (`:focus-visible`).
+   - Accessible accordions with ARIA attributes and arrow key navigation (`ArrowDown`, `ArrowUp`, `Home`, `End`).
+   - Modal case study with `Escape`-key dismissal and background scroll locking.
+3. **Motion Preferences (`prefers-reduced-motion`)**:
+   - Disables continuous idle rotations, pointer parallax tracking, and scrubbed scroll rotations.
+   - Content and 3D scenes render as static, elegant editorial compositions.
+4. **Resilient WebGL Fallback**:
+   - When WebGL is unavailable, a static vector editorial graphic automatically replaces the canvas, preventing broken boundaries, console errors, or layout shifts.
 
 ---
 

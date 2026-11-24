@@ -7,7 +7,7 @@ export const HeroSection: React.FC = () => {
   return (
     <section 
       id="hero" 
-      className="relative min-h-screen w-full flex flex-col justify-between pt-24 pb-10 px-6 sm:px-12 max-w-[1440px] mx-auto overflow-hidden bg-gradient-to-b from-[#100E10] via-[#1A0910] to-[#100E10]"
+      className="relative min-h-[100svh] w-full flex flex-col justify-between pt-24 sm:pt-28 pb-10 px-5 sm:px-12 max-w-[1440px] mx-auto overflow-hidden bg-gradient-to-b from-[#100E10] via-[#1A0910] to-[#100E10]"
       aria-label="Cinematic 3D Hero"
     >
       {/* 3D Sculpture Canvas - Right / Center-Right Composition */}
@@ -15,14 +15,14 @@ export const HeroSection: React.FC = () => {
         className="absolute inset-0 z-0 flex items-center justify-end pointer-events-auto"
         aria-hidden="true"
       >
-        <div className="w-full lg:w-[62%] h-full max-h-[880px] relative translate-x-2 sm:translate-x-6 lg:translate-x-14 opacity-90 lg:opacity-100">
+        <div className="w-full lg:w-[62%] h-full max-h-[880px] relative translate-x-2 sm:translate-x-6 lg:translate-x-14 opacity-75 sm:opacity-90 lg:opacity-100 transition-opacity">
           <HeroScene className="w-full h-full" />
         </div>
       </div>
 
       {/* Top Metadata Line */}
-      <div className="relative z-10 flex items-center justify-between pt-4">
-        <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full border border-[#350D19] bg-[#100E10]/85 backdrop-blur-sm text-xs font-sans text-[#E8E6E4]">
+      <div className="relative z-10 flex items-center justify-between pt-2 sm:pt-4">
+        <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[#350D19] bg-[#100E10]/90 backdrop-blur-sm text-[11px] sm:text-xs font-sans text-[#E8E6E4]">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           <span>{siteConfig.developer.availabilityStatus}</span>
         </div>
@@ -35,28 +35,28 @@ export const HeroSection: React.FC = () => {
       {/* Lower-Left Headline & Supporting Text (GSAP Scrub Target) */}
       <div 
         data-animate="hero-content"
-        className="relative z-10 mt-auto pt-20 pb-8 max-w-2xl pointer-events-none will-change-transform"
+        className="relative z-10 mt-auto pt-16 sm:pt-20 pb-6 sm:pb-8 max-w-2xl pointer-events-none will-change-transform"
       >
-        <p className="font-sans text-xs sm:text-sm uppercase tracking-[0.28em] text-[#858187] mb-4">
+        <p className="font-sans text-[11px] sm:text-sm uppercase tracking-[0.25em] sm:tracking-[0.28em] text-[#858187] mb-3 sm:mb-4">
           Architectural Systems & Tactile Interfaces
         </p>
         
-        {/* Oversized Italic Serif Headline */}
-        <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-[#F7F5F2] font-normal leading-[0.93] tracking-tight drop-shadow-sm">
+        {/* Responsive Headline - Scaled for 360px up to 1440px+ */}
+        <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl text-[#F7F5F2] font-normal leading-[0.95] sm:leading-[0.93] tracking-tight drop-shadow-sm break-words">
           Building <span className="italic text-[#FFFFFF] block sm:inline">beyond the</span> ordinary.
         </h1>
 
         {/* Supporting Copy */}
-        <p className="font-sans text-base sm:text-lg text-[#E8E6E4] font-light mt-6 max-w-lg leading-relaxed">
+        <p className="font-sans text-sm sm:text-base lg:text-lg text-[#E8E6E4] font-light mt-5 sm:mt-6 max-w-lg leading-relaxed">
           {siteConfig.developer.heroSupporting}
         </p>
 
         {/* Primary Focus Tags */}
-        <div className="flex flex-wrap gap-2 pt-6 pointer-events-auto">
+        <div className="flex flex-wrap gap-2 pt-5 sm:pt-6 pointer-events-auto">
           {["Full-Stack Systems", "Interactive UI", "AI Workflows"].map((tag) => (
             <span
               key={tag}
-              className="px-3 py-1 text-xs font-mono tracking-tight text-[#858187] bg-[#100E10]/90 border border-[#350D19]/70 backdrop-blur-sm"
+              className="px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-mono tracking-tight text-[#858187] bg-[#100E10]/95 border border-[#350D19]/70 backdrop-blur-sm"
             >
               {tag}
             </span>
@@ -68,12 +68,12 @@ export const HeroSection: React.FC = () => {
       <div className="relative z-10 flex items-end justify-between pt-6 border-t border-[#350D19]/40 text-xs text-[#858187]">
         <div className="space-y-0.5">
           <p className="font-mono text-[10px] text-[#581526] uppercase tracking-wider">Coordinates</p>
-          <p className="text-[#E8E6E4] font-sans">{siteConfig.developer.location}</p>
+          <p className="text-[#E8E6E4] font-sans text-xs">{siteConfig.developer.location}</p>
         </div>
 
         <a 
           href="#narrative" 
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#E8E6E4] hover:text-[#FFFFFF] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
+          className="inline-flex items-center gap-2 min-h-[44px] px-2 py-1 text-xs uppercase tracking-widest text-[#E8E6E4] hover:text-[#FFFFFF] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
           aria-label="Scroll down to narrative section"
         >
           <span>Scroll to explore</span>

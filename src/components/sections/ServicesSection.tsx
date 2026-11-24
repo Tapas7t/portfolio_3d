@@ -7,10 +7,10 @@ export const ServicesSection: React.FC = () => {
   return (
     <section 
       id="capabilities" 
-      className="py-28 sm:py-36 px-6 sm:px-12 max-w-[1440px] mx-auto border-t border-[#350D19]/40 scroll-mt-20 overflow-hidden"
+      className="py-24 sm:py-36 px-6 sm:px-12 max-w-[1440px] mx-auto border-t border-[#350D19]/40 scroll-mt-20 overflow-hidden"
       aria-label="Capabilities and Services"
     >
-      <div className="space-y-6 mb-16 max-w-4xl">
+      <div className="space-y-6 mb-12 sm:mb-16 max-w-4xl">
         <SectionLabel number="04" label="Capabilities / Spectrum" />
         <EditorialHeading
           title="Disciplined execution across"
@@ -20,34 +20,34 @@ export const ServicesSection: React.FC = () => {
       </div>
 
       {/* Central Visual Showcase Layout */}
-      <div className="relative mt-12 lg:mt-20 min-h-[640px] flex items-center justify-center">
-        {/* Central Visual Object (GSAP Scale & Rotate Target) */}
+      <div className="relative mt-8 sm:mt-12 lg:mt-20 min-h-0 lg:min-h-[640px] flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-0">
+        {/* Central Visual Object */}
         <div 
           data-animate="central-core"
-          className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-[#581526]/50 bg-gradient-to-tr from-[#350D19]/30 via-[#100E10] to-[#581526]/20 flex items-center justify-center shadow-2xl p-6 pointer-events-none will-change-transform"
+          className="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full border border-[#581526]/50 bg-gradient-to-tr from-[#350D19]/30 via-[#100E10] to-[#581526]/20 flex items-center justify-center shadow-2xl p-4 sm:p-6 pointer-events-none will-change-transform mb-6 lg:mb-0"
           role="img"
           aria-label="Central Architectural Core"
         >
           {/* Inner Geometric Rings */}
-          <div className="w-48 h-48 sm:w-60 sm:h-60 rounded-full border border-[#E8E6E4]/20 flex items-center justify-center animate-[spin_25s_linear_infinite]">
-            <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full border border-[#581526]/60 border-dashed animate-[spin_18s_linear_infinite_reverse]" />
+          <div className="w-40 h-40 sm:w-56 sm:h-56 rounded-full border border-[#E8E6E4]/20 flex items-center justify-center animate-[spin_25s_linear_infinite]">
+            <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-[#581526]/60 border-dashed animate-[spin_18s_linear_infinite_reverse]" />
           </div>
           
           {/* Central Emblem */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
-            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#581526]">CORE</span>
-            <span className="font-serif italic text-2xl text-[#F7F5F2]">Engineering</span>
-            <span className="font-sans text-[10px] uppercase tracking-widest text-[#858187] mt-0.5">Discipline</span>
+            <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-[#581526]">CORE</span>
+            <span className="font-serif italic text-xl sm:text-2xl text-[#F7F5F2]">Engineering</span>
+            <span className="font-sans text-[9px] sm:text-[10px] uppercase tracking-widest text-[#858187] mt-0.5">Discipline</span>
           </div>
         </div>
 
-        {/* 6 Surrounding Capability Nodes (GSAP Stagger Target) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full lg:absolute lg:inset-0 pointer-events-auto">
+        {/* 6 Capability Nodes (Desktop absolute positioning, Tablet/Mobile responsive grid) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 w-full lg:absolute lg:inset-0 pointer-events-auto">
           {capabilitiesConfig.map((cap, idx) => (
             <div
               key={cap.id}
               data-animate="cap-node"
-              className={`p-6 border border-[#350D19]/50 bg-[#100E10]/90 backdrop-blur-md hover:border-[#581526] transition-all flex flex-col justify-between group will-change-transform ${
+              className={`p-6 border border-[#350D19]/50 bg-[#100E10]/95 backdrop-blur-md hover:border-[#581526] transition-all flex flex-col justify-between group will-change-transform ${
                 idx === 0 ? "lg:self-start lg:justify-self-start" :
                 idx === 1 ? "lg:self-start lg:justify-self-end" :
                 idx === 2 ? "lg:self-center lg:justify-self-start" :

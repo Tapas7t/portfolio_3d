@@ -1,6 +1,6 @@
 import React, { useRef } from 'react'
 import * as THREE from 'three'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 interface FloatingNarrativeObjectsProps {
@@ -10,28 +10,25 @@ interface FloatingNarrativeObjectsProps {
 export const FloatingNarrativeObjects: React.FC<FloatingNarrativeObjectsProps> = ({
   scrollProgress = 0,
 }) => {
+  const { viewport } = useThree()
+  const isMobile = viewport.width < 5.5
+  const prefersReducedMotion = useReducedMotion()
+
   const groupRef = useRef<THREE.Group>(null)
   const ring1Ref = useRef<THREE.Mesh>(null)
-  const ring2Ref = useRef<THREE.Mesh>(null)
   const glassRef = useRef<THREE.Mesh>(null)
   const burgundyRef = useRef<THREE.Mesh>(null)
-  const chromeRef = useRef<THREE.Mesh>(null)
-  const prefersReducedMotion = useReducedMotion()
 
   useFrame((_, delta) => {
     if (prefersReducedMotion) return
 
-    // Subtle counter-rotations
     if (ring1Ref.current) ring1Ref.current.rotation.x += delta * 0.18
-    if (ring2Ref.current) ring2Ref.current.rotation.y -= delta * 0.22
     if (glassRef.current) {
       glassRef.current.rotation.x += delta * 0.15
       glassRef.current.rotation.z += delta * 0.12
     }
     if (burgundyRef.current) burgundyRef.current.rotation.y += delta * 0.14
-    if (chromeRef.current) chromeRef.current.rotation.z -= delta * 0.2
 
-    // Parallax expansion driven by scrollProgress
     if (groupRef.current) {
       const expansion = scrollProgress * 1.4
       groupRef.current.position.y = THREE.MathUtils.damp(
@@ -48,6 +45,9 @@ export const FloatingNarrativeObjects: React.FC<FloatingNarrativeObjectsProps> =
       )
     }
   })
+
+  // On very small mobile screens, omit secondary floaters to prevent clutter and preserve GPU
+  if (isMobile) return null
 
   return (
     <group ref={groupRef}>
@@ -89,28 +89,6 @@ export const FloatingNarrativeObjects: React.FC<FloatingNarrativeObjectsProps> =
           roughness={0.16}
           clearcoat={0.9}
           envMapIntensity={1.8}
-        />
-      </mesh>
-
-      {/* 4. Small Chrome Element */}
-      <mesh ref={chromeRef} position={[2.0, 1.6, -1.4]} scale={0.5}>
-        <cylinderGeometry args={[0.15, 0.15, 0.6, 24]} />
-        <meshStandardMaterial
-          color="#E8E6E4"
-          metalness={0.99}
-          roughness={0.05}
-          envMapIntensity={2.2}
-        />
-      </mesh>
-
-      {/* 5. Intersecting Fine Ring 2 */}
-      <mesh ref={ring2Ref} position={[0.2, -2.1, -1.5]} scale={0.6}>
-        <torusGeometry args={[0.8, 0.02, 16, 80]} />
-        <meshStandardMaterial
-          color="#581526"
-          metalness={0.95}
-          roughness={0.1}
-          envMapIntensity={1.5}
         />
       </mesh>
     </group>
