@@ -179,9 +179,9 @@ export const ArrowInspectorModal: React.FC<ArrowInspectorModalProps> = ({ isOpen
               <span>Procedural Anatomy Specs</span>
             </div>
             <div className="space-y-1 font-mono text-[10px] text-[#858187]">
-              <p><span className="text-[#E8E6E4]">Arrowhead:</span> Dual-bevel chisel blade + 90° cross-blade</p>
-              <p><span className="text-[#E8E6E4]">Shaft:</span> Fluted titanium (2.2 length, 0.042 radius)</p>
-              <p><span className="text-[#E8E6E4]">Stabilizers:</span> 3x swept aerodynamic fins (120° offsets)</p>
+              <p><span className="text-[#E8E6E4]">Arrowhead:</span> Razor-ground chisel broadhead + vents</p>
+              <p><span className="text-[#E8E6E4]">Shaft:</span> Slender carbon-titanium (2.24 length, 0.024 radius)</p>
+              <p><span className="text-[#E8E6E4]">Stabilizers:</span> 3x low-profile aerospace vanes (120° offsets)</p>
               <p><span className="text-[#E8E6E4]">Accents:</span> Deep burgundy specular clearcoat (#581526)</p>
               <p><span className="text-[#E8E6E4]">Flight Axis:</span> Longitudinal +Z vector</p>
             </div>
