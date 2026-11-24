@@ -2,16 +2,20 @@ import React, { useState, useEffect } from 'react'
 import { siteConfig } from '../../config/site'
 import { HeroScene, type HeroViewMode } from '../../scenes/hero/HeroScene'
 import { ArrowInspectorModal } from '../../scenes/arrow/ArrowInspectorModal'
+import { TargetPreviewModal } from '../../scenes/target/TargetPreviewModal'
 import { ArrowDown } from 'lucide-react'
 
 export const HeroSection: React.FC = () => {
   const [viewMode, setViewMode] = useState<HeroViewMode>('arrow')
   const [isInspectorOpen, setIsInspectorOpen] = useState(false)
+  const [isTargetModalOpen, setIsTargetModalOpen] = useState(false)
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
       if (window.location.hash === '#inspector' || window.location.search.includes('inspector')) {
         setIsInspectorOpen(true)
+      } else if (window.location.hash === '#target' || window.location.search.includes('target')) {
+        setIsTargetModalOpen(true)
       }
     }
   }, [])
@@ -50,7 +54,17 @@ export const HeroSection: React.FC = () => {
                   : 'text-[#858187] hover:text-[#E8E6E4]'
               }`}
             >
-              🏹 3D Arrow
+              🏹 Arrow
+            </button>
+            <button
+              onClick={() => setViewMode('target')}
+              className={`px-3 py-1 rounded-full transition-all ${
+                viewMode === 'target'
+                  ? 'bg-[#581526] text-white font-medium shadow-sm'
+                  : 'text-[#858187] hover:text-[#E8E6E4]'
+              }`}
+            >
+              🎯 Target
             </button>
             <button
               onClick={() => setViewMode('sculpture')}
@@ -68,12 +82,19 @@ export const HeroSection: React.FC = () => {
         <div className="flex items-center gap-2 sm:gap-3">
           <button
             onClick={() => setIsInspectorOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#721D32] bg-[#581526]/30 hover:bg-[#581526]/60 text-[#F7F5F2] text-xs font-mono transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#721D32] bg-[#581526]/30 hover:bg-[#581526]/60 text-[#F7F5F2] text-xs font-mono transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526] cursor-pointer"
           >
-            <span>🔍 Inspect Arrow (360°)</span>
+            <span>🏹 Inspect Arrow</span>
           </button>
 
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#858187] hidden lg:block">
+          <button
+            onClick={() => setIsTargetModalOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#721D32] bg-[#581526]/30 hover:bg-[#581526]/60 text-[#F7F5F2] text-xs font-mono transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526] cursor-pointer"
+          >
+            <span>🎯 Inspect Target</span>
+          </button>
+
+          <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#858187] hidden xl:block">
             [ 01 / {viewMode === 'arrow' ? 'ARROW LAUNCH STANCE' : 'SCULPTURAL HERO'} ]
           </span>
         </div>
@@ -132,6 +153,12 @@ export const HeroSection: React.FC = () => {
       <ArrowInspectorModal
         isOpen={isInspectorOpen}
         onClose={() => setIsInspectorOpen(false)}
+      />
+
+      {/* 3D Futuristic Target Inspector Modal (Stage 2) */}
+      <TargetPreviewModal
+        isOpen={isTargetModalOpen}
+        onClose={() => setIsTargetModalOpen(false)}
       />
     </section>
   )
