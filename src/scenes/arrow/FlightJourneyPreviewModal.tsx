@@ -122,7 +122,7 @@ export const FlightJourneyPreviewModal: React.FC<FlightJourneyPreviewModalProps>
 
   const { evaluate, milestones } = useArrowFlightPath()
   const animFrameRef = useRef<number | null>(null)
-  const lastTimeRef = useRef<number>(performance.now())
+  const lastTimeRef = useRef<number>(0)
 
   // ESC key listener
   useEffect(() => {

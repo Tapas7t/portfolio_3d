@@ -18,9 +18,12 @@ const ArrowSlipstream: React.FC<{ tier: ViewportTier }> = ({ tier }) => {
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3)
     for (let i = 0; i < count; i++) {
-      arr[i * 3 + 0] = (Math.random() - 0.5) * 0.16
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 0.16
-      arr[i * 3 + 2] = -Math.random() * 1.6 - 0.2
+      const pseudoX = (((i * 9301 + 49297) % 233280) / 233280 - 0.5) * 0.16
+      const pseudoY = (((i * 49297 + 9301) % 233280) / 233280 - 0.5) * 0.16
+      const pseudoZ = -((i * 12345 + 67891) % 233280) / 233280 * 1.6 - 0.2
+      arr[i * 3 + 0] = pseudoX
+      arr[i * 3 + 1] = pseudoY
+      arr[i * 3 + 2] = pseudoZ
     }
     return arr
   }, [count])
@@ -66,9 +69,12 @@ const AtmosphericDust: React.FC<{ tier: ViewportTier }> = ({ tier }) => {
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3)
     for (let i = 0; i < count; i++) {
-      arr[i * 3 + 0] = (Math.random() - 0.5) * 7
-      arr[i * 3 + 1] = -Math.random() * 9
-      arr[i * 3 + 2] = -Math.random() * 15 + 2
+      const pseudoX = (((i * 49297 + 9301) % 233280) / 233280 - 0.5) * 7
+      const pseudoY = -((i * 9301 + 49297) % 233280) / 233280 * 9
+      const pseudoZ = -((i * 12345 + 67891) % 233280) / 233280 * 15 + 2
+      arr[i * 3 + 0] = pseudoX
+      arr[i * 3 + 1] = pseudoY
+      arr[i * 3 + 2] = pseudoZ
     }
     return arr
   }, [count])
@@ -105,6 +111,7 @@ const AtmosphericDust: React.FC<{ tier: ViewportTier }> = ({ tier }) => {
  */
 export const ArrowJourneyController: React.FC = () => {
   const arrowRef = useRef<THREE.Group>(null)
+  const targetGroupRef = useRef<THREE.Group>(null)
   const prefersReducedMotion = useReducedMotion()
   const { size } = useThree()
 
@@ -187,6 +194,20 @@ export const ArrowJourneyController: React.FC = () => {
       }
     }
 
+    // Destination target visibility & approach reveal:
+    // Completely hidden in Hero & About (u < 0.30) to keep hero clean & uncluttered
+    // Smoothly awakens / reveals from atmospheric space as arrow approaches (0.30 < u < 0.75)
+    // Fully revealed in Projects and Contact (u >= 0.75) for climactic impact
+    if (targetGroupRef.current) {
+      if (u < 0.30) {
+        targetGroupRef.current.visible = false
+      } else {
+        targetGroupRef.current.visible = true
+        const reveal = THREE.MathUtils.smoothstep(u, 0.30, 0.75)
+        targetGroupRef.current.scale.setScalar(targetScale * reveal)
+      }
+    }
+
     // Update Cinematic Pursuit Camera
     if (!prefersReducedMotion) {
       currentCamPos.current.lerp(evalData.cameraPosition, 0.14)
@@ -221,6 +242,7 @@ export const ArrowJourneyController: React.FC = () => {
 
       {/* 3. The Destination Futuristic Target (Positioned in world space at Contact) */}
       <group
+        ref={targetGroupRef}
         position={TARGET_WORLD_POSITION.toArray()}
         rotation={[0.28, 0, 0]}
       >
