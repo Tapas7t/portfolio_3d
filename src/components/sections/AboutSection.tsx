@@ -1,7 +1,10 @@
 import React from 'react'
+import { motion } from 'framer-motion'
 import { siteConfig } from '../../config/site'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 export const AboutSection: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion()
   return (
     <section 
       id="about" 
@@ -17,25 +20,68 @@ export const AboutSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          {/* Left Column: Oversized Serif Headline */}
+          {/* Left Column: Oversized Serif Headline with Line Reveals */}
           <div className="lg:col-span-5 space-y-5 sm:space-y-6">
             <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl xl:text-7xl text-[#100E10] font-normal leading-[1.04] tracking-tight break-words">
-              Bridging the gap between{' '}
-              <span className="italic text-[#581526] block sm:inline">
-                systems logic
-              </span>{' '}
-              and user intuition.
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
+                  whileInView={{ y: '0%', opacity: 1 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                  className="inline-block will-change-transform"
+                >
+                  Bridging the gap between
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
+                  whileInView={{ y: '0%', opacity: 1 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.12 }}
+                  className="italic text-[#581526] inline-block will-change-transform"
+                >
+                  systems logic
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
+                  whileInView={{ y: '0%', opacity: 1 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.24 }}
+                  className="inline-block will-change-transform"
+                >
+                  and user intuition.
+                </motion.span>
+              </span>
             </h2>
-            <p className="font-sans text-xs sm:text-sm text-[#581526] uppercase tracking-wider font-semibold">
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
+              className="font-sans text-xs sm:text-sm text-[#581526] uppercase tracking-wider font-semibold will-change-transform"
+            >
               {siteConfig.developer.aboutStatement}
-            </p>
+            </motion.p>
           </div>
 
           {/* Right Column: Narrative Paragraphs & Focus Pillars */}
           <div className="lg:col-span-7 space-y-6 sm:space-y-8 font-sans">
             <div className="space-y-4 text-sm sm:text-base lg:text-lg text-[#350D19]/90 font-light leading-relaxed">
               {siteConfig.developer.aboutBio.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
+                <motion.p
+                  key={idx}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.15 * idx }}
+                  className="will-change-transform"
+                >
+                  {paragraph}
+                </motion.p>
               ))}
             </div>
 

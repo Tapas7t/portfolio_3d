@@ -1,8 +1,11 @@
 import React from 'react'
+import { motion } from 'framer-motion'
 import { siteConfig } from '../../config/site'
 import { SectionLabel } from '../ui/SectionLabel'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 export const NarrativeSection: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion()
   return (
     <section
       id="narrative"
@@ -26,17 +29,41 @@ export const NarrativeSection: React.FC = () => {
       <div className="relative z-10 max-w-5xl mx-auto space-y-10 sm:space-y-12">
         <SectionLabel number="02" label="Narrative / Mindset" />
 
-        {/* Large Editorial Statement */}
+        {/* Large Editorial Statement with Line-by-Line Reveal */}
         <div data-animate="narrative-headline" className="space-y-5 sm:space-y-6 will-change-transform">
           <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-[#F7F5F2] font-normal leading-[1.05] tracking-tight break-words">
-            Curiosity turns{' '}
-            <span className="italic text-[#E8E6E4] block sm:inline underline decoration-[#581526] decoration-1 underline-offset-8">
-              ideas into experiences.
+            <span className="block overflow-hidden pb-1">
+              <motion.span
+                initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
+                whileInView={{ y: '0%', opacity: 1 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                className="inline-block will-change-transform"
+              >
+                Curiosity turns
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden pb-1">
+              <motion.span
+                initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
+                whileInView={{ y: '0%', opacity: 1 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.14 }}
+                className="italic text-[#E8E6E4] inline-block underline decoration-[#E24A6F] decoration-1 underline-offset-8 will-change-transform"
+              >
+                ideas into experiences.
+              </motion.span>
             </span>
           </h2>
-          <p className="font-sans text-sm sm:text-lg md:text-xl text-[#9E98A3] font-light max-w-3xl leading-relaxed">
+          <motion.p
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
+            className="font-sans text-sm sm:text-lg md:text-xl text-[#9E98A3] font-light max-w-3xl leading-relaxed will-change-transform"
+          >
             {siteConfig.developer.narrativeStatement}
-          </p>
+          </motion.p>
         </div>
 
         {/* Floating Geometric Card Breakdown */}
