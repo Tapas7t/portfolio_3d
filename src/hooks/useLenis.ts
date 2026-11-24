@@ -36,10 +36,14 @@ export function useLenis(enabled = true) {
       ScrollTrigger.refresh()
     }, 150)
 
+    // Expose lenis globally for programmatic navigation, links, and testing
+    ;(window as unknown as { lenis?: Lenis }).lenis = lenis
+
     return () => {
       clearTimeout(timer)
       gsap.ticker.remove(update)
       lenis.destroy()
+      delete (window as unknown as { lenis?: Lenis }).lenis
     }
   }, [enabled])
 }
