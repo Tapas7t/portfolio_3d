@@ -1,39 +1,63 @@
 import React from 'react'
+import { Environment, ContactShadows } from '@react-three/drei'
 
 export const StudioLighting: React.FC = () => {
   return (
     <>
-      {/* Ambient foundation - subtle deep tone */}
-      <ambientLight intensity={0.4} color="#F7F5F2" />
+      {/* Studio Environment Map for Mirror-Like Chrome & Titanium Reflections */}
+      <Environment preset="studio" environmentIntensity={0.8} />
 
-      {/* Primary Key Light - Crisp warm white angled from top-left */}
+      {/* Ambient Baseline - Low intensity so shadows remain deep and cinematic */}
+      <ambientLight intensity={0.25} color="#F7F5F2" />
+
+      {/* Primary Key Light - Crisp focused studio beam from top-left */}
       <directionalLight
-        position={[-4, 6, 5]}
-        intensity={1.8}
+        position={[-5, 7, 4]}
+        intensity={2.2}
         color="#FFFFFF"
+        castShadow
+        shadow-mapSize={[1024, 1024]}
+        shadow-camera-near={0.5}
+        shadow-camera-far={25}
+        shadow-camera-left={-4}
+        shadow-camera-right={4}
+        shadow-camera-top={4}
+        shadow-camera-bottom={-4}
+        shadow-bias={-0.0005}
       />
 
-      {/* Dramatic Rim Light 1 - Deep burgundy rim glow from behind-right */}
+      {/* Dramatic Rim Light 1 - Deep burgundy rim from behind-right */}
       <spotLight
-        position={[5, -2, -3]}
-        intensity={4.5}
+        position={[6, -2, -4]}
+        intensity={6.0}
         color="#581526"
-        angle={0.6}
-        penumbra={0.8}
+        angle={0.65}
+        penumbra={0.85}
       />
 
       {/* Dramatic Rim Light 2 - Dark wine accent from bottom-left */}
       <pointLight
-        position={[-3, -4, -2]}
-        intensity={3.0}
+        position={[-4, -5, -3]}
+        intensity={4.5}
         color="#350D19"
+        distance={15}
       />
 
-      {/* Subtle Specular Fill - Highlighting metallic contours */}
+      {/* Top Specular Glint - Highlights top metallic curvature */}
       <directionalLight
-        position={[2, 3, 4]}
-        intensity={0.8}
+        position={[1, 5, 2]}
+        intensity={1.2}
         color="#E8E6E4"
+      />
+
+      {/* Soft Ground Contact Shadow */}
+      <ContactShadows
+        position={[0, -2.2, 0]}
+        opacity={0.75}
+        scale={10}
+        blur={2.4}
+        far={4.5}
+        color="#20070E"
       />
     </>
   )

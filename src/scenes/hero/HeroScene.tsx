@@ -5,19 +5,23 @@ import { HeroSculpture } from './HeroSculpture'
 
 interface HeroSceneProps {
   className?: string
+  modelUrl?: string
 }
 
-export const HeroScene: React.FC<HeroSceneProps> = ({ className = "w-full h-full" }) => {
+export const HeroScene: React.FC<HeroSceneProps> = ({
+  className = "w-full h-full",
+  modelUrl,
+}) => {
   return (
     <div className={`relative ${className}`}>
-      <SceneContainer cameraPosition={[0, 0, 4.8]} fov={38}>
+      <SceneContainer cameraPosition={[0.3, 0.05, 4.8]} fov={37}>
         <StudioLighting />
-        <HeroSculpture />
+        <HeroSculpture modelUrl={modelUrl} />
       </SceneContainer>
 
-      {/* Subtle vignette and radial gradient overlay blending with background */}
+      {/* Subtle deep vignette blending into #100E10 */}
       <div 
-        className="pointer-events-none absolute inset-0 bg-radial from-transparent via-[#100E10]/30 to-[#100E10] opacity-80" 
+        className="pointer-events-none absolute inset-0 bg-radial from-transparent via-[#100E10]/20 to-[#100E10] opacity-80" 
         aria-hidden="true" 
       />
     </div>

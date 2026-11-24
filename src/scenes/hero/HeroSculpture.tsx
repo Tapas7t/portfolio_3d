@@ -3,116 +3,108 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { Float } from '@react-three/drei'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useHeroScrollTrigger } from '../../hooks/useHeroScrollTrigger'
+import { HeroSculptureModel } from './HeroSculptureModel'
 
 interface HeroSculptureProps {
   isInteractive?: boolean
+  modelUrl?: string
 }
 
 export const HeroSculpture: React.FC<HeroSculptureProps> = ({
   isInteractive = true,
+  modelUrl,
 }) => {
-  const groupRef = useRef<THREE.Group>(null)
-  const coreRef = useRef<THREE.Mesh>(null)
-  const outerRingRef = useRef<THREE.Mesh>(null)
-  const innerRingRef = useRef<THREE.Mesh>(null)
-  const ribbonRef = useRef<THREE.Mesh>(null)
+  const containerRef = useRef<THREE.Group>(null)
+  const motionGroupRef = useRef<THREE.Group>(null)
   const prefersReducedMotion = useReducedMotion()
+  const scrollState = useHeroScrollTrigger()
+
+  // Track smoothed mouse coordinates
+  const targetPointer = useRef(new THREE.Vector2(0, 0))
 
   useFrame((state, delta) => {
-    if (prefersReducedMotion) return
+    if (!motionGroupRef.current) return
 
-    const { pointer } = state
-
-    // Smooth subtle continuous rotation
-    if (groupRef.current) {
-      if (isInteractive) {
-        // Interpolated mouse tilt
-        const targetRotX = pointer.y * 0.35
-        const targetRotY = pointer.x * 0.45
-        groupRef.current.rotation.x = THREE.MathUtils.damp(groupRef.current.rotation.x, targetRotX, 2.5, delta)
-        groupRef.current.rotation.y = THREE.MathUtils.damp(groupRef.current.rotation.y, targetRotY, 2.5, delta)
-      }
+    // 1. Damped Pointer Response on Desktop
+    if (!prefersReducedMotion && isInteractive) {
+      targetPointer.current.x = THREE.MathUtils.damp(
+        targetPointer.current.x,
+        state.pointer.x * 0.45,
+        3.0,
+        delta
+      )
+      targetPointer.current.y = THREE.MathUtils.damp(
+        targetPointer.current.y,
+        state.pointer.y * 0.35,
+        3.0,
+        delta
+      )
     }
 
-    // Individual component rotations for complex metallic sculpture dynamics
-    if (coreRef.current) {
-      coreRef.current.rotation.x += delta * 0.2
-      coreRef.current.rotation.y += delta * 0.3
-    }
-    if (ribbonRef.current) {
-      ribbonRef.current.rotation.z -= delta * 0.25
-      ribbonRef.current.rotation.y += delta * 0.15
-    }
-    if (outerRingRef.current) {
-      outerRingRef.current.rotation.x += delta * 0.15
-      outerRingRef.current.rotation.y += delta * 0.18
-    }
-    if (innerRingRef.current) {
-      innerRingRef.current.rotation.y -= delta * 0.22
-      innerRingRef.current.rotation.z += delta * 0.12
+    // 2. GSAP ScrollTrigger Integration
+    const scrollProgress = prefersReducedMotion ? 0 : scrollState.current.progress
+
+    // Scroll-driven rotation (sculpture rotates on Y & X as you scroll down)
+    const targetScrollRotY = scrollProgress * Math.PI * 0.85
+    const targetScrollRotX = scrollProgress * Math.PI * 0.35
+
+    // Scroll-driven translation (slides subtly to the right and recedes into Z)
+    const targetScrollPosX = scrollProgress * 1.2
+    const targetScrollPosZ = -scrollProgress * 1.5
+    const targetScrollPosY = -scrollProgress * 0.6
+
+    // 3. Continuous Slow Idle Rotation
+    const idleDelta = prefersReducedMotion ? 0 : delta * 0.08
+    motionGroupRef.current.rotation.y += idleDelta
+
+    // Apply combined transformations with smooth damping
+    if (containerRef.current) {
+      containerRef.current.rotation.x = THREE.MathUtils.damp(
+        containerRef.current.rotation.x,
+        targetPointer.current.y + targetScrollRotX,
+        4.0,
+        delta
+      )
+      containerRef.current.rotation.y = THREE.MathUtils.damp(
+        containerRef.current.rotation.y,
+        targetPointer.current.x + targetScrollRotY,
+        4.0,
+        delta
+      )
+
+      containerRef.current.position.x = THREE.MathUtils.damp(
+        containerRef.current.position.x,
+        targetScrollPosX,
+        4.0,
+        delta
+      )
+      containerRef.current.position.y = THREE.MathUtils.damp(
+        containerRef.current.position.y,
+        targetScrollPosY,
+        4.0,
+        delta
+      )
+      containerRef.current.position.z = THREE.MathUtils.damp(
+        containerRef.current.position.z,
+        targetScrollPosZ,
+        4.0,
+        delta
+      )
     }
   })
 
   return (
     <Float
-      speed={prefersReducedMotion ? 0 : 1.8}
-      rotationIntensity={prefersReducedMotion ? 0 : 0.3}
-      floatIntensity={prefersReducedMotion ? 0 : 0.4}
-      floatingRange={[-0.15, 0.15]}
+      speed={prefersReducedMotion ? 0 : 1.4}
+      rotationIntensity={prefersReducedMotion ? 0 : 0.25}
+      floatIntensity={prefersReducedMotion ? 0 : 0.35}
+      floatingRange={[-0.12, 0.12]}
     >
-      <group ref={groupRef} scale={1.15}>
-        {/* Central Complex Metallic Knot */}
-        <mesh ref={coreRef} castShadow receiveShadow>
-          <torusKnotGeometry args={[0.9, 0.28, 140, 24, 2, 3]} />
-          <meshStandardMaterial
-            color="#E8E6E4"
-            metalness={0.92}
-            roughness={0.16}
-            envMapIntensity={1.4}
-          />
-        </mesh>
-
-        {/* Orbiting Sculptural Ribbon */}
-        <mesh ref={ribbonRef} rotation={[Math.PI / 4, 0, Math.PI / 6]}>
-          <torusGeometry args={[1.5, 0.04, 32, 100]} />
-          <meshStandardMaterial
-            color="#581526"
-            metalness={0.88}
-            roughness={0.25}
-            emissive="#350D19"
-            emissiveIntensity={0.3}
-          />
-        </mesh>
-
-        {/* Outer Fine Precision Ring */}
-        <mesh ref={outerRingRef} rotation={[-Math.PI / 3, Math.PI / 5, 0]}>
-          <torusGeometry args={[1.9, 0.02, 24, 120]} />
-          <meshStandardMaterial
-            color="#FFFFFF"
-            metalness={0.98}
-            roughness={0.1}
-          />
-        </mesh>
-
-        {/* Inner Fine Ring */}
-        <mesh ref={innerRingRef} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[1.25, 0.015, 20, 90]} />
-          <meshStandardMaterial
-            color="#858187"
-            metalness={0.85}
-            roughness={0.3}
-          />
-        </mesh>
-
-        {/* Floating Satellite Nodes */}
-        <mesh position={[1.4, 0.7, -0.4]}>
-          <sphereGeometry args={[0.07, 24, 24]} />
-          <meshStandardMaterial color="#FFFFFF" metalness={0.95} roughness={0.05} />
-        </mesh>
-        <mesh position={[-1.3, -0.8, 0.5]}>
-          <sphereGeometry args={[0.09, 24, 24]} />
-          <meshStandardMaterial color="#581526" metalness={0.9} roughness={0.2} />
-        </mesh>
+      <group ref={containerRef}>
+        <group ref={motionGroupRef}>
+          <HeroSculptureModel modelUrl={modelUrl} />
+        </group>
       </group>
     </Float>
   )
