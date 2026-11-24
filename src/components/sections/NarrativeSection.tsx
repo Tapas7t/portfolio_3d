@@ -13,11 +13,21 @@ export const NarrativeSection: React.FC = () => {
       <div className="absolute right-8 top-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-[#581526]/10 blur-3xl pointer-events-none" aria-hidden="true" />
       <div className="absolute left-12 bottom-8 w-64 h-64 rounded-full bg-[#350D19]/20 blur-2xl pointer-events-none" aria-hidden="true" />
 
+      {/* Floating circular editorial badge */}
+      <div 
+        className="absolute right-12 top-16 hidden lg:flex items-center justify-center w-24 h-24 rounded-full border border-[#581526]/50 bg-[#100E10]/80 backdrop-blur-md animate-[spin_20s_linear_infinite]"
+        aria-hidden="true"
+      >
+        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#E8E6E4]">
+          • CONTINUUM •
+        </span>
+      </div>
+
       <div className="relative z-10 max-w-5xl mx-auto space-y-12">
         <SectionLabel number="02" label="Narrative / Mindset" />
 
-        {/* Large Editorial Statement */}
-        <div className="space-y-6">
+        {/* Large Editorial Statement (GSAP Scrub Target) */}
+        <div data-animate="narrative-headline" className="space-y-6 will-change-transform">
           <h2 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-[#F7F5F2] font-normal leading-[1.04] tracking-tight">
             Curiosity turns{' '}
             <span className="italic text-[#E8E6E4] block sm:inline underline decoration-[#581526] decoration-1 underline-offset-8">
@@ -29,9 +39,12 @@ export const NarrativeSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Floating Geometric Card Breakdown */}
+        {/* Floating Geometric Card Breakdown (GSAP Stagger Target) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
-          <div className="p-6 border border-[#350D19]/50 bg-gradient-to-b from-[#100E10] to-[#160B11]/60 space-y-3">
+          <div 
+            data-animate="narrative-card"
+            className="p-6 border border-[#350D19]/50 bg-gradient-to-b from-[#100E10] to-[#160B11]/60 space-y-3 will-change-transform transition-colors hover:border-[#581526]"
+          >
             <span className="font-mono text-xs text-[#581526]">[01 / DISCOVERY]</span>
             <h3 className="font-serif italic text-2xl text-[#F7F5F2]">Continuous Inquiry</h3>
             <p className="font-sans text-xs sm:text-sm text-[#858187] leading-relaxed">
@@ -39,7 +52,10 @@ export const NarrativeSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-6 border border-[#350D19]/50 bg-gradient-to-b from-[#100E10] to-[#160B11]/60 space-y-3">
+          <div 
+            data-animate="narrative-card"
+            className="p-6 border border-[#350D19]/50 bg-gradient-to-b from-[#100E10] to-[#160B11]/60 space-y-3 will-change-transform transition-colors hover:border-[#581526]"
+          >
             <span className="font-mono text-xs text-[#581526]">[02 / ENGINEERING]</span>
             <h3 className="font-serif italic text-2xl text-[#F7F5F2]">Disciplined Architecture</h3>
             <p className="font-sans text-xs sm:text-sm text-[#858187] leading-relaxed">
@@ -47,7 +63,10 @@ export const NarrativeSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-6 border border-[#350D19]/50 bg-gradient-to-b from-[#100E10] to-[#160B11]/60 space-y-3">
+          <div 
+            data-animate="narrative-card"
+            className="p-6 border border-[#350D19]/50 bg-gradient-to-b from-[#100E10] to-[#160B11]/60 space-y-3 will-change-transform transition-colors hover:border-[#581526]"
+          >
             <span className="font-mono text-xs text-[#581526]">[03 / UTILITY]</span>
             <h3 className="font-serif italic text-2xl text-[#F7F5F2]">Human Utility</h3>
             <p className="font-sans text-xs sm:text-sm text-[#858187] leading-relaxed">

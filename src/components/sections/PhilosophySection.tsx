@@ -19,12 +19,13 @@ export const PhilosophySection: React.FC = () => {
         />
       </div>
 
-      {/* 5 Sequential Philosophy Stages */}
+      {/* 5 Sequential Philosophy Stages (GSAP Stagger Target) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
         {philosophyConfig.map((stage) => (
           <div
             key={stage.number}
-            className="p-6 border border-[#350D19]/50 bg-gradient-to-b from-[#100E10] to-[#140A0F]/50 flex flex-col justify-between hover:border-[#581526] transition-colors group"
+            data-animate="philosophy-step"
+            className="p-6 border border-[#350D19]/50 bg-gradient-to-b from-[#100E10] to-[#140A0F]/50 flex flex-col justify-between hover:border-[#581526] transition-colors group will-change-transform"
           >
             <div>
               <span className="font-mono text-sm text-[#581526] font-medium block mb-4">

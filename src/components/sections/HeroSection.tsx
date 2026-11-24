@@ -32,8 +32,11 @@ export const HeroSection: React.FC = () => {
         </span>
       </div>
 
-      {/* Lower-Left Headline & Supporting Text */}
-      <div className="relative z-10 mt-auto pt-20 pb-8 max-w-2xl pointer-events-none">
+      {/* Lower-Left Headline & Supporting Text (GSAP Scrub Target) */}
+      <div 
+        data-animate="hero-content"
+        className="relative z-10 mt-auto pt-20 pb-8 max-w-2xl pointer-events-none will-change-transform"
+      >
         <p className="font-sans text-xs sm:text-sm uppercase tracking-[0.28em] text-[#858187] mb-4">
           Architectural Systems & Tactile Interfaces
         </p>

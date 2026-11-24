@@ -1,4 +1,8 @@
+import { useEffect } from 'react'
 import { useLenis } from './hooks/useLenis'
+import { useReducedMotion } from './hooks/useReducedMotion'
+import { initScrollStorytelling } from './animations/scrollStorytelling'
+
 import { SiteHeader } from './components/layout/SiteHeader'
 import { FloatingNavigation } from './components/navigation/FloatingNavigation'
 import { SiteFooter } from './components/layout/SiteFooter'
@@ -14,8 +18,16 @@ import { FAQSection } from './components/sections/FAQSection'
 import { ContactSection } from './components/sections/ContactSection'
 
 export function App() {
-  // Activate Lenis smooth scrolling with GSAP ticker sync
+  const prefersReducedMotion = useReducedMotion()
+
+  // 1. Activate Lenis smooth scrolling with GSAP ticker sync
   useLenis(true)
+
+  // 2. Initialize Centralized GSAP Scroll Storytelling Timeline System
+  useEffect(() => {
+    const cleanup = initScrollStorytelling(prefersReducedMotion)
+    return () => cleanup?.()
+  }, [prefersReducedMotion])
 
   return (
     <div className="min-h-screen bg-[#100E10] text-[#F7F5F2] selection:bg-[#581526] selection:text-[#FFFFFF] relative">
@@ -30,7 +42,7 @@ export function App() {
         {/* 01. Hero Section */}
         <HeroSection />
 
-        {/* 02. Narrative Transition Section */}
+        {/* 02. Narrative Transition Section (Continuous Handoff) */}
         <NarrativeSection />
 
         {/* 03. About Section (Warm White Contrast Shift) */}
@@ -39,10 +51,10 @@ export function App() {
         {/* 04. Services & Capabilities (Central Visual Core) */}
         <ServicesSection />
 
-        {/* 05. Selected Projects Showcase */}
+        {/* 05. Selected Projects Showcase (Parallax & Image Reveal) */}
         <ProjectsSection />
 
-        {/* 06. Engineering Philosophy */}
+        {/* 06. Engineering Philosophy (Staggered Steps) */}
         <PhilosophySection />
 
         {/* 07. Technical Facts & Ruled Columns */}

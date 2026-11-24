@@ -5,6 +5,7 @@ import { Float } from '@react-three/drei'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useHeroScrollTrigger } from '../../hooks/useHeroScrollTrigger'
 import { HeroSculptureModel } from './HeroSculptureModel'
+import { FloatingNarrativeObjects } from './FloatingNarrativeObjects'
 
 interface HeroSculptureProps {
   isInteractive?: boolean
@@ -45,14 +46,15 @@ export const HeroSculpture: React.FC<HeroSculptureProps> = ({
     // 2. GSAP ScrollTrigger Integration
     const scrollProgress = prefersReducedMotion ? 0 : scrollState.current.progress
 
-    // Scroll-driven rotation (sculpture rotates on Y & X as you scroll down)
-    const targetScrollRotY = scrollProgress * Math.PI * 0.85
-    const targetScrollRotX = scrollProgress * Math.PI * 0.35
+    // Continuous scroll-driven rotation:
+    // Moves out of opening composition, changes perspective, and deepens into Z
+    const targetScrollRotY = scrollProgress * Math.PI * 0.95
+    const targetScrollRotX = scrollProgress * Math.PI * 0.4
+    const targetScrollRotZ = scrollProgress * Math.PI * 0.15
 
-    // Scroll-driven translation (slides subtly to the right and recedes into Z)
-    const targetScrollPosX = scrollProgress * 1.2
-    const targetScrollPosZ = -scrollProgress * 1.5
-    const targetScrollPosY = -scrollProgress * 0.6
+    const targetScrollPosX = scrollProgress * 1.3
+    const targetScrollPosZ = -scrollProgress * 2.2
+    const targetScrollPosY = -scrollProgress * 0.85
 
     // 3. Continuous Slow Idle Rotation
     const idleDelta = prefersReducedMotion ? 0 : delta * 0.08
@@ -69,6 +71,12 @@ export const HeroSculpture: React.FC<HeroSculptureProps> = ({
       containerRef.current.rotation.y = THREE.MathUtils.damp(
         containerRef.current.rotation.y,
         targetPointer.current.x + targetScrollRotY,
+        4.0,
+        delta
+      )
+      containerRef.current.rotation.z = THREE.MathUtils.damp(
+        containerRef.current.rotation.z,
+        targetScrollRotZ,
         4.0,
         delta
       )
@@ -103,7 +111,11 @@ export const HeroSculpture: React.FC<HeroSculptureProps> = ({
     >
       <group ref={containerRef}>
         <group ref={motionGroupRef}>
+          {/* Main Metallic Sculpture */}
           <HeroSculptureModel modelUrl={modelUrl} />
+
+          {/* Floating Abstract Secondary Objects (Metallic Rings, Glass Polyhedron, Burgundy Shapes) */}
+          <FloatingNarrativeObjects scrollProgress={scrollState.current.progress} />
         </group>
       </group>
     </Float>

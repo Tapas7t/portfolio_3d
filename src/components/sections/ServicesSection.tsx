@@ -21,9 +21,10 @@ export const ServicesSection: React.FC = () => {
 
       {/* Central Visual Showcase Layout */}
       <div className="relative mt-12 lg:mt-20 min-h-[640px] flex items-center justify-center">
-        {/* Central Visual Object */}
+        {/* Central Visual Object (GSAP Scale & Rotate Target) */}
         <div 
-          className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-[#581526]/50 bg-gradient-to-tr from-[#350D19]/30 via-[#100E10] to-[#581526]/20 flex items-center justify-center shadow-2xl p-6 pointer-events-none"
+          data-animate="central-core"
+          className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-[#581526]/50 bg-gradient-to-tr from-[#350D19]/30 via-[#100E10] to-[#581526]/20 flex items-center justify-center shadow-2xl p-6 pointer-events-none will-change-transform"
           role="img"
           aria-label="Central Architectural Core"
         >
@@ -40,12 +41,13 @@ export const ServicesSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 6 Surrounding Capability Nodes (Desktop Circular Positioning, Mobile Stack) */}
+        {/* 6 Surrounding Capability Nodes (GSAP Stagger Target) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full lg:absolute lg:inset-0 pointer-events-auto">
           {capabilitiesConfig.map((cap, idx) => (
             <div
               key={cap.id}
-              className={`p-6 border border-[#350D19]/50 bg-[#100E10]/90 backdrop-blur-md hover:border-[#581526] transition-all flex flex-col justify-between group ${
+              data-animate="cap-node"
+              className={`p-6 border border-[#350D19]/50 bg-[#100E10]/90 backdrop-blur-md hover:border-[#581526] transition-all flex flex-col justify-between group will-change-transform ${
                 idx === 0 ? "lg:self-start lg:justify-self-start" :
                 idx === 1 ? "lg:self-start lg:justify-self-end" :
                 idx === 2 ? "lg:self-center lg:justify-self-start" :

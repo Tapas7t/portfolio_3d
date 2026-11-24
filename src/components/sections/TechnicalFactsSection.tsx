@@ -19,13 +19,14 @@ export const TechnicalFactsSection: React.FC = () => {
         />
       </div>
 
-      {/* Ruled Editorial Column Layout */}
+      {/* Ruled Editorial Column Layout (GSAP Stagger Target) */}
       <div className="border-t border-[#350D19]/60 divide-y divide-[#350D19]/40">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#350D19]/40">
           {technicalFactsConfig.map((group) => (
             <div 
               key={group.category}
-              className={`p-6 sm:p-8 flex flex-col justify-between ${
+              data-animate="fact-column"
+              className={`p-6 sm:p-8 flex flex-col justify-between will-change-transform ${
                 group.isExploring ? "bg-[#350D19]/10 border-l border-[#581526]" : "bg-[#100E10]"
               }`}
             >

@@ -6,7 +6,7 @@ Built as an architectural foundation for a **Full-Stack Developer** specializing
 
 ---
 
-## 🎨 Design System & Visual Direction
+## 🎨 Visual & Design System
 
 - **Palette**:
   - Near-Black: `#100E10` (Primary cinematic background)
@@ -23,21 +23,23 @@ Built as an architectural foundation for a **Full-Stack Developer** specializing
 
 ---
 
-## 📑 Portfolio Sections (Phase 2)
+## 📜 Scroll Storytelling System (Phase 4)
 
-1. **Header**: Work and Menu triggers on left, personal wordmark centered, "Let's talk" action on right, and a floating pale rounded navigation capsule on scroll.
-2. **Hero**: Full-screen cinematic hero with oversized italic serif headline *"Building beyond the ordinary."*, supporting text, 3D sculpture container, coordinates, and scroll indicator.
-3. **Narrative Section**: Editorial transition section with floating card breakdown and the statement: *"Curiosity turns ideas into experiences."*
-4. **About Section**: Spacious warm-white background introducing developer background, engineering pillars, and problem-solving approach.
-5. **Services / Capabilities**: Central architectural core visual with 6 surrounding capabilities (Frontend Engineering, Backend Development, Full-Stack Applications, Interactive Experiences, API Integration, AI-powered Features).
-6. **Selected Projects**:
-   - **MedConsults**: Complete clinic management platform for multi-doctor practices.
-   - **LeadFlow**: Lead management and CRM sales pipeline platform.
-   - **NavGenie AI**: AI-powered local discovery and contextual travel assistance.
-7. **Engineering Philosophy**: Five-stage discipline titled *"How I approach building."* (Understanding the problem, Designing the experience, Structuring the application, Building and integrating systems, Testing and improving).
-8. **Technical Facts**: Ruled editorial column layout distinguishing production technologies from active research & exploration frontiers.
-9. **FAQ**: Expandable, accessible 6-question accordion.
-10. **Contact & Footer**: Large closing statement *"Have an idea worth building?"* / *"Let's turn it into something real."*, with configurable email, GitHub, LinkedIn, and resume slots.
+1. **Centralized GSAP Scroll Architecture**:
+   - Central orchestrator in `src/animations/scrollStorytelling.ts` driving scrubbed, reversible timelines synchronized with Lenis and `gsap.ticker`.
+   - Zero scattered, conflicting scroll listeners.
+2. **Hero to Narrative Continuous Transition**:
+   - Scrubbing down transforms the 3D sculpture (~180° rotation, translation from center-right into background depth).
+   - Fades out opening hero copy and reveals the narrative statement (*"Curiosity turns ideas into experiences."*) and mindset cards with a staggered entrance.
+3. **Floating Abstract 3D Objects**:
+   - Restrained geometric elements (metallic rings, glass-like refractive octahedrons, small chrome cylinders, burgundy reflective toruses) that drift organically on the Z-axis as the narrative unfolds.
+4. **Capabilities Transition**:
+   - Smooth entrance for the services section: scales the central architectural core visual from 0.8 to 1.0 with subtle rotation while staggering the 6 surrounding capability cards from the center outward.
+5. **Editorial Project Entrances**:
+   - Mask transitions (`clip-path: inset(...)`), image reveal scaling, and staggered text metadata for MedConsults, LeadFlow, and NavGenie AI.
+6. **Adaptive Navigation Capsule**:
+   - Transparent header at the opening viewport.
+   - Pale floating rounded capsule (`#F7F5F2`) that smoothly surfaces after scrolling past the hero fold with live active section indication.
 
 ---
 
@@ -60,7 +62,7 @@ npm run build
 
 ---
 
-## ⚙️ Customizing Content
+## ⚙️ Content Configuration
 
 All personal details, URLs, and projects are centralized in `src/config/`:
 - `src/config/site.ts`: Developer identity, name, wordmark, bio, email
