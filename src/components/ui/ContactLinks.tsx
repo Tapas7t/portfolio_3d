@@ -1,10 +1,13 @@
 import React, { useState } from 'react'
 import { siteConfig } from '../../config/site'
 import { socialConfig } from '../../config/social'
-import { Copy, Check, ArrowUpRight, FileText } from 'lucide-react'
+import { Copy, Check, ArrowUpRight, Send, Mail } from 'lucide-react'
 
 export const ContactLinks: React.FC = () => {
   const [copied, setCopied] = useState(false)
+  const [noteSubject, setNoteSubject] = useState('')
+  const [noteBody, setNoteBody] = useState('')
+
   const email = siteConfig.contact.email
 
   const handleCopy = () => {
@@ -14,28 +17,41 @@ export const ContactLinks: React.FC = () => {
     setTimeout(() => setCopied(false), 2200)
   }
 
+  // Real client-side mailto trigger - No fake form submission
+  const handleDirectEmail = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!email) return
+    const subject = encodeURIComponent(noteSubject || 'Project Inquiry / Collaboration')
+    const body = encodeURIComponent(noteBody || 'Hello, I would like to discuss an engineering collaboration.')
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`
+  }
+
   return (
-    <div className="space-y-8">
-      {/* Primary Email Clipboard Box */}
-      <div className="p-8 border border-[#350D19] bg-gradient-to-br from-[#100E10] via-[#1A0B12]/40 to-[#100E10]">
-        <p className="font-sans text-xs uppercase tracking-[0.25em] text-[#858187] mb-3">
-          Direct Electronic Mail
-        </p>
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div className="space-y-10">
+      {/* Primary Email Clipboard & Direct Mail Box */}
+      <div className="p-8 sm:p-10 border border-[#350D19] bg-gradient-to-br from-[#100E10] via-[#1A0B12]/40 to-[#100E10]">
+        <div className="flex items-center gap-2 mb-3">
+          <Mail className="w-4 h-4 text-[#581526]" />
+          <p className="font-sans text-xs uppercase tracking-[0.25em] text-[#858187]">
+            Direct Electronic Mail
+          </p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[#350D19]/40">
           {email ? (
             <a
-              href={`mailto:${email}`}
-              className="font-serif italic text-2xl sm:text-3xl lg:text-4xl text-[#F7F5F2] hover:text-[#FFFFFF] transition-colors underline decoration-[#581526] underline-offset-8"
+              href={`mailto:${email}?subject=Project%20Inquiry`}
+              className="font-serif italic text-2xl sm:text-3xl lg:text-4xl text-[#F7F5F2] hover:text-[#FFFFFF] transition-colors underline decoration-[#581526] underline-offset-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526]"
             >
               {email}
             </a>
           ) : (
             <div className="space-y-1">
               <span className="font-serif italic text-2xl sm:text-3xl text-[#E8E6E4]">
-                Email Configurable
+                Email Address Configurable
               </span>
               <p className="font-mono text-xs text-[#858187]">
-                Set in <code className="text-[#581526]">src/config/site.ts</code>
+                Set your address in <code className="text-[#581526]">src/config/site.ts</code>
               </p>
             </div>
           )}
@@ -43,13 +59,13 @@ export const ContactLinks: React.FC = () => {
           {email && (
             <button
               onClick={handleCopy}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-wider font-mono border border-[#350D19] bg-[#100E10] text-[#E8E6E4] hover:border-[#581526] hover:text-[#FFFFFF] transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
-              aria-label="Copy email address"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs uppercase tracking-wider font-mono border border-[#350D19] bg-[#100E10] text-[#E8E6E4] hover:border-[#581526] hover:text-[#FFFFFF] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526]"
+              aria-label="Copy email address to clipboard"
             >
               {copied ? (
                 <>
                   <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Copied</span>
+                  <span>Address Copied</span>
                 </>
               ) : (
                 <>
@@ -60,6 +76,39 @@ export const ContactLinks: React.FC = () => {
             </button>
           )}
         </div>
+
+        {/* Quick Mailto Composer (No fake submission, authentic mailto handoff) */}
+        {email && (
+          <form onSubmit={handleDirectEmail} className="mt-6 space-y-4">
+            <p className="font-sans text-xs uppercase tracking-wider text-[#858187]">
+              Or Compose Quick Direct Inquiry
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input
+                type="text"
+                placeholder="Inquiry Subject / Topic"
+                value={noteSubject}
+                onChange={(e) => setNoteSubject(e.target.value)}
+                className="w-full px-4 py-2.5 bg-[#100E10] border border-[#350D19]/60 text-xs font-sans text-[#F7F5F2] placeholder-[#858187]/60 focus:border-[#581526] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#581526] hover:bg-[#350D19] text-[#FFFFFF] text-xs font-sans uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
+              >
+                <span>Launch Email Client</span>
+                <Send className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <textarea
+              rows={3}
+              placeholder="Brief note or project scope..."
+              value={noteBody}
+              onChange={(e) => setNoteBody(e.target.value)}
+              className="w-full px-4 py-2.5 bg-[#100E10] border border-[#350D19]/60 text-xs font-sans text-[#F7F5F2] placeholder-[#858187]/60 focus:border-[#581526] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
+            />
+          </form>
+        )}
+
         <p className="font-sans text-xs text-[#858187] mt-4">
           {siteConfig.contact.locationNotice}
         </p>
@@ -80,11 +129,7 @@ export const ContactLinks: React.FC = () => {
                 <span className="font-sans text-[11px] uppercase tracking-wider text-[#858187]">
                   {item.label}
                 </span>
-                {item.platform === 'resume' ? (
-                  <FileText className="w-3.5 h-3.5 text-[#581526]" />
-                ) : (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#581526]" />
-                )}
+                <span className="w-1.5 h-1.5 rounded-full bg-[#581526]" />
               </div>
 
               {isConfigured && item.url ? (
@@ -92,7 +137,7 @@ export const ContactLinks: React.FC = () => {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between text-sm text-[#F7F5F2] hover:text-[#FFFFFF] font-medium transition-colors"
+                  className="inline-flex items-center justify-between text-sm text-[#F7F5F2] hover:text-[#FFFFFF] font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526] rounded py-0.5"
                 >
                   <span>Open {item.label}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#858187]" />
