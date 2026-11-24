@@ -31,8 +31,8 @@ export const ContactLinks: React.FC = () => {
       {/* Primary Email Clipboard & Direct Mail Box */}
       <div className="p-8 sm:p-10 border border-[#350D19] bg-gradient-to-br from-[#100E10] via-[#1A0B12]/40 to-[#100E10]">
         <div className="flex items-center gap-2 mb-3">
-          <Mail className="w-4 h-4 text-[#581526]" />
-          <p className="font-sans text-xs uppercase tracking-[0.25em] text-[#858187]">
+          <Mail className="w-4 h-4 text-[#E24A6F]" />
+          <p className="font-sans text-xs uppercase tracking-[0.25em] text-[#9E98A3] font-medium">
             Direct Electronic Mail
           </p>
         </div>
@@ -41,7 +41,7 @@ export const ContactLinks: React.FC = () => {
           {email ? (
             <a
               href={`mailto:${email}?subject=Project%20Inquiry`}
-              className="font-serif italic text-2xl sm:text-3xl lg:text-4xl text-[#F7F5F2] hover:text-[#FFFFFF] transition-colors underline decoration-[#581526] underline-offset-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526]"
+              className="font-serif italic text-2xl sm:text-3xl lg:text-4xl text-[#F7F5F2] hover:text-[#FFFFFF] transition-colors underline decoration-[#E24A6F] underline-offset-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E24A6F]"
             >
               {email}
             </a>
@@ -50,8 +50,8 @@ export const ContactLinks: React.FC = () => {
               <span className="font-serif italic text-2xl sm:text-3xl text-[#E8E6E4]">
                 Email Address Configurable
               </span>
-              <p className="font-mono text-xs text-[#858187]">
-                Set your address in <code className="text-[#581526]">src/config/site.ts</code>
+              <p className="font-mono text-xs text-[#9E98A3]">
+                Set your address in <code className="text-[#E24A6F]">src/config/site.ts</code>
               </p>
             </div>
           )}
@@ -126,10 +126,10 @@ export const ContactLinks: React.FC = () => {
               } transition-all`}
             >
               <div className="flex items-center justify-between mb-3">
-                <span className="font-sans text-[11px] uppercase tracking-wider text-[#858187]">
+                <span className="font-sans text-[11px] uppercase tracking-wider text-[#9E98A3]">
                   {item.label}
                 </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#581526]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E24A6F]" />
               </div>
 
               {isConfigured && item.url ? (
@@ -137,15 +137,15 @@ export const ContactLinks: React.FC = () => {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between text-sm text-[#F7F5F2] hover:text-[#FFFFFF] font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526] rounded py-0.5"
+                  className="inline-flex items-center justify-between text-sm text-[#F7F5F2] hover:text-[#FFFFFF] font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E24A6F] rounded py-0.5"
                 >
                   <span>Open {item.label}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#858187]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#E24A6F]" />
                 </a>
               ) : (
                 <div className="space-y-0.5">
                   <span className="text-xs font-mono text-[#E8E6E4]">Configurable Slot</span>
-                  <p className="text-[10px] font-sans text-[#858187]">{item.handle}</p>
+                  <p className="text-[10px] font-sans text-[#9E98A3]">{item.handle}</p>
                 </div>
               )}
             </div>

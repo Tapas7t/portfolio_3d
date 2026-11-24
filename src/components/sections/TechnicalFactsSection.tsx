@@ -32,11 +32,11 @@ export const TechnicalFactsSection: React.FC = () => {
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#858187]">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#9E98A3]">
                     {group.isExploring ? "Exploratory" : "Core Skill"}
                   </span>
                   {group.isExploring && (
-                    <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 border border-[#581526] text-[#E8E6E4] bg-[#581526]/30">
+                    <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 border border-[#E24A6F] text-[#F7F5F2] bg-[#581526]/40">
                       R&D Focus
                     </span>
                   )}
@@ -53,7 +53,7 @@ export const TechnicalFactsSection: React.FC = () => {
                       className="flex items-center justify-between text-xs sm:text-sm text-[#E8E6E4] pb-2 border-b border-[#350D19]/20"
                     >
                       <span className="font-mono">{tech}</span>
-                      <span className="text-[#581526] font-mono text-[10px]">
+                      <span className="text-[#E24A6F] font-mono text-[10px] font-medium">
                         {group.isExploring ? "Exploring" : "Active"}
                       </span>
                     </li>

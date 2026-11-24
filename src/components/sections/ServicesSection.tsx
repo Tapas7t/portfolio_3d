@@ -35,9 +35,9 @@ export const ServicesSection: React.FC = () => {
           
           {/* Central Emblem */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
-            <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-[#581526]">CORE</span>
+            <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-[#E24A6F] font-semibold">CORE</span>
             <span className="font-serif italic text-xl sm:text-2xl text-[#F7F5F2]">Engineering</span>
-            <span className="font-sans text-[9px] sm:text-[10px] uppercase tracking-widest text-[#858187] mt-0.5">Discipline</span>
+            <span className="font-sans text-[9px] sm:text-[10px] uppercase tracking-widest text-[#9E98A3] mt-0.5">Discipline</span>
           </div>
         </div>
 
@@ -58,13 +58,13 @@ export const ServicesSection: React.FC = () => {
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="font-mono text-xs text-[#581526] font-medium">[0{idx + 1}]</span>
-                  <span className="w-2 h-2 rounded-full bg-[#350D19] group-hover:bg-[#581526] transition-colors" />
+                  <span className="font-mono text-xs text-[#E24A6F] font-semibold">[0{idx + 1}]</span>
+                  <span className="w-2 h-2 rounded-full bg-[#350D19] group-hover:bg-[#E24A6F] transition-colors" />
                 </div>
                 <h3 className="font-serif text-2xl text-[#F7F5F2] group-hover:text-[#FFFFFF] transition-colors mb-1">
                   {cap.title}
                 </h3>
-                <p className="font-sans text-xs uppercase tracking-wider text-[#858187] mb-3">
+                <p className="font-sans text-xs uppercase tracking-wider text-[#9E98A3] mb-3">
                   {cap.tagline}
                 </p>
                 <p className="font-sans text-xs sm:text-sm text-[#E8E6E4] font-light leading-relaxed">

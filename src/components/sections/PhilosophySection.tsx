@@ -28,19 +28,19 @@ export const PhilosophySection: React.FC = () => {
             className="p-6 border border-[#350D19]/50 bg-gradient-to-b from-[#100E10] to-[#140A0F]/50 flex flex-col justify-between hover:border-[#581526] transition-colors group will-change-transform"
           >
             <div>
-              <span className="font-mono text-sm text-[#581526] font-medium block mb-4">
+              <span className="font-mono text-sm text-[#E24A6F] font-semibold block mb-4">
                 /{stage.number}
               </span>
               <h3 className="font-serif text-2xl text-[#F7F5F2] group-hover:text-[#FFFFFF] transition-colors mb-2 leading-tight">
                 {stage.title}
               </h3>
-              <p className="font-sans text-xs uppercase tracking-wider text-[#858187] mb-4">
+              <p className="font-sans text-xs uppercase tracking-wider text-[#9E98A3] mb-4">
                 {stage.summary}
               </p>
               <ul className="space-y-2 text-xs text-[#E8E6E4] font-light leading-relaxed border-t border-[#350D19]/30 pt-4">
                 {stage.principles.map((point, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="w-1 h-1 rounded-full bg-[#581526] mt-1.5 flex-shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#E24A6F] mt-1.5 flex-shrink-0" />
                     <span>{point}</span>
                   </li>
                 ))}

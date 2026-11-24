@@ -34,7 +34,7 @@ export const NarrativeSection: React.FC = () => {
               ideas into experiences.
             </span>
           </h2>
-          <p className="font-sans text-sm sm:text-lg md:text-xl text-[#858187] font-light max-w-3xl leading-relaxed">
+          <p className="font-sans text-sm sm:text-lg md:text-xl text-[#9E98A3] font-light max-w-3xl leading-relaxed">
             {siteConfig.developer.narrativeStatement}
           </p>
         </div>
@@ -45,9 +45,9 @@ export const NarrativeSection: React.FC = () => {
             data-animate="narrative-card"
             className="p-6 border border-[#350D19]/50 bg-gradient-to-b from-[#100E10] to-[#160B11]/60 space-y-3 will-change-transform transition-colors hover:border-[#581526]"
           >
-            <span className="font-mono text-xs text-[#581526] font-medium">[01 / DISCOVERY]</span>
+            <span className="font-mono text-xs text-[#E24A6F] font-semibold">[01 / DISCOVERY]</span>
             <h3 className="font-serif italic text-2xl text-[#F7F5F2]">Continuous Inquiry</h3>
-            <p className="font-sans text-xs sm:text-sm text-[#858187] leading-relaxed font-light">
+            <p className="font-sans text-xs sm:text-sm text-[#9E98A3] leading-relaxed font-light">
               Diving deep into emerging protocols, database paradigms, and language features to solve concrete bottlenecks rather than chasing ephemeral hype.
             </p>
           </div>
@@ -56,9 +56,9 @@ export const NarrativeSection: React.FC = () => {
             data-animate="narrative-card"
             className="p-6 border border-[#350D19]/50 bg-gradient-to-b from-[#100E10] to-[#160B11]/60 space-y-3 will-change-transform transition-colors hover:border-[#581526]"
           >
-            <span className="font-mono text-xs text-[#581526] font-medium">[02 / ENGINEERING]</span>
+            <span className="font-mono text-xs text-[#E24A6F] font-semibold">[02 / ENGINEERING]</span>
             <h3 className="font-serif italic text-2xl text-[#F7F5F2]">Disciplined Architecture</h3>
-            <p className="font-sans text-xs sm:text-sm text-[#858187] leading-relaxed font-light">
+            <p className="font-sans text-xs sm:text-sm text-[#9E98A3] leading-relaxed font-light">
               Writing defensively: structured schemas, explicit TypeScript types, clear error boundaries, and decoupled systems built to outlive initial deadlines.
             </p>
           </div>
@@ -67,9 +67,9 @@ export const NarrativeSection: React.FC = () => {
             data-animate="narrative-card"
             className="p-6 border border-[#350D19]/50 bg-gradient-to-b from-[#100E10] to-[#160B11]/60 space-y-3 will-change-transform transition-colors hover:border-[#581526]"
           >
-            <span className="font-mono text-xs text-[#581526] font-medium">[03 / UTILITY]</span>
+            <span className="font-mono text-xs text-[#E24A6F] font-semibold">[03 / UTILITY]</span>
             <h3 className="font-serif italic text-2xl text-[#F7F5F2]">Human Utility</h3>
-            <p className="font-sans text-xs sm:text-sm text-[#858187] leading-relaxed font-light">
+            <p className="font-sans text-xs sm:text-sm text-[#9E98A3] leading-relaxed font-light">
               Every interface transition and database query exists for a person: reducing cognitive friction, clarifying data state, and empowering real tasks.
             </p>
           </div>

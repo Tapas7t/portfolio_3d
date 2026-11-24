@@ -40,13 +40,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             </div>
 
             <div className="relative z-10 space-y-2 pointer-events-none">
-              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#581526] px-2.5 py-1 bg-[#100E10]/85 border border-[#350D19]/60">
+              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#E24A6F] font-semibold px-2.5 py-1 bg-[#100E10]/85 border border-[#350D19]/80">
                 Inspect Case Study
               </span>
               <p className="font-serif italic text-2xl sm:text-3xl text-[#F7F5F2] group-hover:text-[#FFFFFF] transition-colors">
                 {project.title}
               </p>
-              <p className="font-sans text-[11px] text-[#858187] uppercase tracking-wider">
+              <p className="font-sans text-[11px] text-[#9E98A3] uppercase tracking-wider">
                 {project.category} System
               </p>
             </div>
@@ -57,17 +57,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             {/* Top Metadata Line */}
             <div className="flex items-center justify-between gap-4 mb-4 pb-4 border-b border-[#350D19]/30">
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-[#581526] font-medium">
+                <span className="font-mono text-xs text-[#E24A6F] font-semibold">
                   [0{index + 1}]
                 </span>
-                <span className="font-sans text-xs uppercase tracking-[0.2em] text-[#858187]">
+                <span className="font-sans text-xs uppercase tracking-[0.2em] text-[#9E98A3]">
                   {project.category}
                 </span>
               </div>
               
               {/* Status Badge */}
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-sans tracking-wide uppercase border border-[#350D19] bg-[#100E10] text-[#E8E6E4]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#581526]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E24A6F]" />
                 {project.status}
               </span>
             </div>
@@ -81,7 +81,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             </p>
 
             {/* Short Summary */}
-            <p className="font-sans text-xs sm:text-sm text-[#858187] leading-relaxed mb-6 font-light">
+            <p className="font-sans text-xs sm:text-sm text-[#9E98A3] leading-relaxed mb-6 font-light">
               {project.summary}
             </p>
 
@@ -89,11 +89,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             <div className="mb-6">
               <button
                 onClick={() => setModalOpen(true)}
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#E8E6E4] hover:text-[#FFFFFF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526] py-1 rounded"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#E8E6E4] hover:text-[#FFFFFF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E24A6F] py-1 rounded"
                 aria-haspopup="dialog"
               >
-                <Info className="w-3.5 h-3.5 text-[#581526]" />
-                <span className="underline decoration-[#581526] underline-offset-4">
+                <Info className="w-3.5 h-3.5 text-[#E24A6F]" />
+                <span className="underline decoration-[#E24A6F] underline-offset-4">
                   View Architecture & Details
                 </span>
               </button>
@@ -107,7 +107,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="px-2.5 py-1 text-[11px] font-mono tracking-tight text-[#858187] bg-[#350D19]/20 border border-[#350D19]/40"
+                className="px-2.5 py-1 text-[11px] font-mono tracking-tight text-[#E8E6E4] bg-[#350D19]/30 border border-[#350D19]/60"
               >
                 {tech}
               </span>
@@ -115,7 +115,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           </div>
 
           <div className="pt-4 border-t border-[#350D19]/30 flex flex-wrap items-center justify-between gap-4">
-            <span className="font-mono text-xs text-[#858187]">
+            <span className="font-mono text-xs text-[#9E98A3]">
               Year / {project.year}
             </span>
 

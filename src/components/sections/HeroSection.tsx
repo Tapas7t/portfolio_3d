@@ -78,7 +78,7 @@ export const HeroSection: React.FC = () => {
         data-animate="hero-content"
         className="relative z-10 mt-auto pt-16 sm:pt-20 pb-6 sm:pb-8 max-w-2xl pointer-events-none will-change-transform"
       >
-        <p className="font-sans text-[11px] sm:text-sm uppercase tracking-[0.25em] sm:tracking-[0.28em] text-[#858187] mb-3 sm:mb-4">
+        <p className="font-sans text-[11px] sm:text-sm uppercase tracking-[0.25em] sm:tracking-[0.28em] text-[#9E98A3] mb-3 sm:mb-4">
           Architectural Systems & Tactile Interfaces
         </p>
 
@@ -106,19 +106,19 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* Bottom Metadata & Scroll Indicator */}
-      <div className="relative z-10 flex items-end justify-between pt-6 border-t border-[#350D19]/40 text-xs text-[#858187]">
+      <div className="relative z-10 flex items-end justify-between pt-6 border-t border-[#350D19]/40 text-xs text-[#9E98A3]">
         <div className="space-y-0.5">
-          <p className="font-mono text-[10px] text-[#581526] uppercase tracking-wider">Coordinates</p>
+          <p className="font-mono text-[10px] text-[#E24A6F] uppercase tracking-wider font-medium">Coordinates</p>
           <p className="text-[#E8E6E4] font-sans text-xs">{siteConfig.developer.location}</p>
         </div>
 
         <a
           href="#narrative"
-          className="inline-flex items-center gap-2 min-h-[44px] px-2 py-1 text-xs uppercase tracking-widest text-[#E8E6E4] hover:text-[#FFFFFF] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
+          className="inline-flex items-center gap-2 min-h-[44px] px-2 py-1 text-xs uppercase tracking-widest text-[#E8E6E4] hover:text-[#FFFFFF] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E24A6F]"
           aria-label="Scroll down to narrative section"
         >
           <span>Scroll to explore</span>
-          <ArrowDown className="w-3.5 h-3.5 text-[#581526] animate-bounce" />
+          <ArrowDown className="w-3.5 h-3.5 text-[#E24A6F] animate-bounce" />
         </a>
       </div>
 
