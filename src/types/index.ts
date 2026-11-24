@@ -10,28 +10,32 @@ export interface ProjectItem {
   category: 'Full-Stack' | 'AI Product' | 'Interactive Web' | 'Backend System'
   technologies: string[]
   architectureHighlights: string[]
-  liveUrl?: string
-  githubUrl?: string
+  liveUrl?: string | null
+  githubUrl?: string | null
+  detailsUrl?: string | null
   coverSlot: string
   year: string
 }
 
-export interface SkillCategory {
+export interface PhilosophyStep {
+  number: string
   title: string
-  description: string
-  skills: {
-    name: string
-    focus: string
-    isCore?: boolean
-  }[]
+  summary: string
+  principles: string[]
 }
 
-export interface ServiceItemData {
-  number: string
+export interface TechFactGroup {
+  category: string
+  technologies: string[]
+  isExploring?: boolean
+}
+
+export interface CapabilityItem {
+  id: string
   title: string
   tagline: string
   description: string
-  deliverables: string[]
+  position: 'top-left' | 'top-right' | 'mid-left' | 'mid-right' | 'bot-left' | 'bot-right'
 }
 
 export interface FAQItem {
@@ -48,24 +52,29 @@ export interface NavLink {
 
 export interface SocialLink {
   label: string
-  platform: string
-  url: string
-  handle: string
+  platform: 'github' | 'linkedin' | 'email' | 'resume' | string
+  url: string | null
+  handle?: string
 }
 
 export interface SiteConfig {
   developer: {
     name: string
+    wordmark: string
     role: string
     location: string
     availabilityStatus: string
-    headline: string
-    editorialStatement: string
-    narrativeBio: string[]
-    primaryInterests: string[]
+    heroHeadline: string
+    heroSupporting: string
+    narrativeHeadline: string
+    narrativeStatement: string
+    aboutStatement: string
+    aboutBio: string[]
+    approachHeadline: string
   }
   contact: {
-    email: string
+    email: string | null
+    resumeUrl: string | null
     locationNotice: string
   }
 }

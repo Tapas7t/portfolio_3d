@@ -2,9 +2,12 @@ import type { NavLink } from '../types'
 
 export const navigationLinks: NavLink[] = [
   { label: "Overview", href: "#hero", number: "01" },
-  { label: "Works", href: "#projects", number: "02" },
-  { label: "Philosophy", href: "#about", number: "03" },
-  { label: "Services", href: "#services", number: "04" },
-  { label: "Technical Stack", href: "#skills", number: "05" },
-  { label: "Inquiries", href: "#contact", number: "06" }
+  { label: "Narrative", href: "#narrative", number: "02" },
+  { label: "About", href: "#about", number: "03" },
+  { label: "Capabilities", href: "#capabilities", number: "04" },
+  { label: "Works", href: "#projects", number: "05" },
+  { label: "Philosophy", href: "#philosophy", number: "06" },
+  { label: "Facts", href: "#facts", number: "07" },
+  { label: "FAQ", href: "#faq", number: "08" },
+  { label: "Contact", href: "#contact", number: "09" }
 ]

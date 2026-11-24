@@ -2,19 +2,27 @@ import type { FAQItem } from '../types'
 
 export const faqConfig: FAQItem[] = [
   {
-    question: "What types of projects do you primarily take on?",
-    answer: "I specialize in end-to-end full-stack web applications, interactive web experiences, and AI-assisted workflows. Whether designing a clinic operations platform from scratch or building an editorial web experience, I focus on clean architecture, maintainability, and refined user experience."
+    question: "Who am I?",
+    answer: "I am a Full-Stack Developer focused on building modern web applications, resilient backend architectures, interactive user experiences, and AI-powered products. I take pride in combining thoughtful visual craftsmanship with dependable software engineering."
   },
   {
-    question: "How do you approach the balance between 3D aesthetics and site performance?",
-    answer: "Aesthetics must never compromise accessibility or loading speed. 3D elements are treated as narrative accents rather than blockers: canvases run non-blocking rendering loops, geometry is procedurally optimized or compressed, and accessible HTML fallbacks guarantee full content accessibility even on low-power devices."
+    question: "What do I build?",
+    answer: "I build complete full-stack web applications, operational platforms (such as clinic and CRM systems), RESTful APIs, contextual AI tools, and bespoke interactive web experiences that demand high attention to detail."
   },
   {
-    question: "Can you collaborate with existing teams or do you work independently?",
-    answer: "Both. I frequently operate as an autonomous end-to-end builder handling database through frontend, as well as an embedded developer collaborating via Git, PR reviews, and shared architectural guidelines."
+    question: "Which technologies do I work with?",
+    answer: "My core technical stack includes React, Next.js, TypeScript, JavaScript, and Tailwind CSS on the frontend; Node.js and Express.js on the backend; MongoDB, Mongoose, and SQLite for data persistence; Python for scripting and AI API integrations; and Git/GitHub for version control."
   },
   {
-    question: "What is your typical project development workflow?",
-    answer: "I follow a structured methodology: first principles requirement definition, database schema modeling, modular API contract design, progressive UI implementation, and thorough multi-device testing."
+    question: "What projects am I currently building?",
+    answer: "I am actively developing MedConsults (a clinic management system for multi-doctor practices), LeadFlow (a structured lead qualification and CRM platform), and exploring NavGenie AI (an AI-powered local discovery and travel itinerary assistant)."
+  },
+  {
+    question: "What am I interested in learning?",
+    answer: "I am actively exploring vector search embeddings, semantic retrieval architectures, agentic LLM orchestration workflows, and advanced WebGL/GLSL shader techniques to create richer browser experiences without performance compromises."
+  },
+  {
+    question: "How can someone contact me?",
+    answer: "You can reach out through the contact section below via direct email or connect through my GitHub and LinkedIn profiles. I am open to discussing full-time opportunities, engineering collaborations, and interesting product challenges."
   }
 ]

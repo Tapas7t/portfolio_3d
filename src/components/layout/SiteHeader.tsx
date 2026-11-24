@@ -1,65 +1,78 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { siteConfig } from '../../config/site'
-import { navigationLinks } from '../../config/navigation'
-import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { MobileMenu } from '../navigation/MobileMenu'
+import { ArrowUpRight } from 'lucide-react'
 
 export const SiteHeader: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40)
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 px-6 sm:px-12 py-6 flex items-center justify-between backdrop-blur-md bg-[#100E10]/70 border-b border-[#350D19]/30 transition-all">
-      {/* Brand / Identity */}
-      <a 
-        href="#hero" 
-        className="group flex flex-col focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
-        aria-label="Back to top"
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 px-6 sm:px-12 py-5 transition-all duration-300 flex items-center justify-between ${
+          scrolled
+            ? 'bg-[#100E10]/85 backdrop-blur-md border-b border-[#350D19]/40 shadow-lg'
+            : 'bg-transparent border-b border-transparent'
+        }`}
       >
-        <span className="font-serif italic text-2xl sm:text-3xl tracking-tight text-[#F7F5F2] group-hover:text-[#FFFFFF] transition-colors">
-          {siteConfig.developer.name}
-        </span>
-        <span className="font-sans text-[11px] uppercase tracking-[0.25em] text-[#858187] -mt-1">
-          {siteConfig.developer.role}
-        </span>
-      </a>
-
-      {/* Desktop Quick Nav Links */}
-      <nav className="hidden lg:flex items-center gap-8 font-sans text-xs uppercase tracking-widest text-[#858187]">
-        {navigationLinks.slice(0, 4).map((link) => (
+        {/* Left: Work & Menu Actions */}
+        <div className="flex items-center gap-6 sm:gap-8">
           <a
-            key={link.href}
-            href={link.href}
-            className="hover:text-[#F7F5F2] transition-colors flex items-center gap-1.5 focus:outline-none focus-visible:text-[#FFFFFF]"
+            href="#projects"
+            className="font-sans text-xs uppercase tracking-[0.2em] text-[#E8E6E4] hover:text-[#FFFFFF] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
           >
-            <span className="text-[10px] text-[#581526] font-mono">{link.number}</span>
-            <span>{link.label}</span>
+            Work
           </a>
-        ))}
-      </nav>
+          <button
+            onClick={() => setMobileMenuOpen(true)}
+            className="font-sans text-xs uppercase tracking-[0.2em] text-[#858187] hover:text-[#FFFFFF] transition-colors flex items-center gap-1.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
+            aria-label="Open full site navigation menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#581526]" />
+            <span>Menu</span>
+          </button>
+        </div>
 
-      {/* Right Action & Mobile Toggle */}
-      <div className="flex items-center gap-4">
-        <a
-          href="#contact"
-          className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#350D19] bg-[#100E10] text-[#F7F5F2] hover:border-[#581526] hover:bg-[#350D19]/20 transition-all font-sans text-xs uppercase tracking-wider group focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
-        >
-          <span>Initiate Contact</span>
-          <ArrowUpRight className="w-3.5 h-3.5 text-[#858187] group-hover:text-[#F7F5F2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-        </a>
+        {/* Center: Personal Wordmark */}
+        <div className="absolute left-1/2 -translate-x-1/2 text-center">
+          <a
+            href="#hero"
+            className="group flex flex-col items-center focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
+            aria-label={`${siteConfig.developer.name} - Return to Top`}
+          >
+            <span className="font-serif italic text-2xl sm:text-3xl text-[#F7F5F2] group-hover:text-[#FFFFFF] transition-colors tracking-tight">
+              {siteConfig.developer.name}
+            </span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-[#858187] -mt-1 hidden sm:block">
+              {siteConfig.developer.role}
+            </span>
+          </a>
+        </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="p-2 text-[#F7F5F2] hover:text-[#FFFFFF] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526] lg:hidden"
-          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileMenuOpen}
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </div>
+        {/* Right: Contact / Let's Talk CTA */}
+        <div className="flex items-center gap-3">
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#350D19] bg-[#100E10]/80 hover:bg-[#350D19]/40 hover:border-[#581526] text-[#F7F5F2] hover:text-[#FFFFFF] transition-all font-sans text-xs uppercase tracking-wider group focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
+          >
+            <span>Let's talk</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#858187] group-hover:text-[#FFFFFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </a>
+        </div>
+      </header>
 
-      {/* Mobile Drawer */}
+      {/* Accessible Full Navigation Drawer */}
       <MobileMenu isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
-    </header>
+    </>
   )
 }

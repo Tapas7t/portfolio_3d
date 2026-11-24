@@ -2,26 +2,26 @@ import type { SiteConfig } from '../types'
 
 export const siteConfig: SiteConfig = {
   developer: {
-    name: "Alex Vance", // Editable developer name
+    name: "Tapas",
+    wordmark: "TAPAS",
     role: "Full-Stack Developer",
     location: "Global / Remote",
-    availabilityStatus: "Open for Select Full-Stack & Engineering Collaborations",
-    headline: "Building resilient backend systems, fluid web applications & cinematic digital experiences.",
-    editorialStatement: "I approach software engineering with architectural precision and creative curiosity — translating complex logic into seamless, high-performance web applications and intelligent interfaces.",
-    narrativeBio: [
-      "As a Full-Stack Developer, I build digital products from database schemas up to responsive, tactile user interfaces. I bridge rigorous systems design with creative frontend engineering.",
-      "My work spans web application architecture, API development, interactive visual interfaces, and AI-enabled product workflows. I prioritize clean domain separation, type safety, and thoughtful human-centered interactions."
+    availabilityStatus: "Open for Full-Stack & Engineering Roles",
+    heroHeadline: "Building beyond the ordinary.",
+    heroSupporting: "Full-Stack Developer creating thoughtful digital products, interactive experiences and AI-powered applications.",
+    narrativeHeadline: "Curiosity turns ideas into experiences.",
+    narrativeStatement: "I approach software engineering as both a science of resilience and an art of human interaction — transforming complex logic into intuitive, high-performance web systems.",
+    aboutStatement: "Spanning deep backend systems, tactile frontend engineering, and intelligent AI features.",
+    aboutBio: [
+      "I am a Full-Stack Developer dedicated to building end-to-end digital products from the ground up. My focus spans scalable web applications, reliable backend architectures, and tactile user interfaces.",
+      "I work across modern JavaScript and TypeScript ecosystems, designing robust schemas in MongoDB and SQLite, engineering performant RESTful APIs with Node.js and Express, and constructing responsive client applications in React and Next.js.",
+      "I am deeply motivated by how AI-powered features and interactive interfaces can transform routine software into engaging, high-utility tools for real-world problems."
     ],
-    primaryInterests: [
-      "Full-Stack Web Development",
-      "Frontend Engineering",
-      "Backend Development",
-      "Interactive UI/UX",
-      "AI-powered Applications"
-    ]
+    approachHeadline: "How I approach building."
   },
   contact: {
-    email: "contact@alexvance.dev",
-    locationNotice: "Based in UTC+0 / Available for worldwide remote collaboration"
+    email: null, // Configure your actual contact email here
+    resumeUrl: null, // Link to your PDF resume when ready
+    locationNotice: "Open for remote full-time positions and select technical contracts"
   }
 }

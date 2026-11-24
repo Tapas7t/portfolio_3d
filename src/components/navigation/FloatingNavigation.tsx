@@ -4,11 +4,16 @@ import { cn } from '../../utils/cn'
 
 export const FloatingNavigation: React.FC = () => {
   const [activeSection, setActiveSection] = useState('hero')
+  const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
+      // Reveal the pale capsule only after scrolling past the first 250px
+      const currentScrollY = window.scrollY
+      setIsVisible(currentScrollY > 250)
+
       const sections = navigationLinks.map((link) => link.href.substring(1))
-      const scrollPosition = window.scrollY + window.innerHeight * 0.35
+      const scrollPosition = currentScrollY + window.innerHeight * 0.35
 
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId)
@@ -28,12 +33,14 @@ export const FloatingNavigation: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  if (!isVisible) return null
+
   return (
-    <nav 
-      aria-label="Floating section navigation"
-      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30 hidden md:flex items-center gap-1 p-1.5 rounded-full backdrop-blur-xl bg-[#100E10]/80 border border-[#350D19]/60 shadow-2xl"
+    <nav
+      aria-label="Floating capsule navigation"
+      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#F7F5F2]/90 text-[#100E10] backdrop-blur-xl border border-[#E8E6E4] shadow-2xl transition-all duration-500 animate-in fade-in slide-in-from-bottom-3"
     >
-      {navigationLinks.map((link) => {
+      {navigationLinks.slice(0, 6).map((link) => {
         const isActive = activeSection === link.href.substring(1)
         return (
           <a
@@ -41,10 +48,10 @@ export const FloatingNavigation: React.FC = () => {
             href={link.href}
             aria-current={isActive ? 'true' : undefined}
             className={cn(
-              "px-3.5 py-1.5 rounded-full font-sans text-xs tracking-wider transition-all duration-300 flex items-center gap-1.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]",
+              "px-3 py-1 rounded-full font-sans text-xs tracking-wider transition-all duration-300 flex items-center gap-1.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#350D19]",
               isActive
-                ? "bg-[#350D19] text-[#FFFFFF] shadow-sm"
-                : "text-[#858187] hover:text-[#F7F5F2] hover:bg-[#350D19]/30"
+                ? "bg-[#100E10] text-[#F7F5F2] shadow-sm font-medium"
+                : "text-[#581526] hover:bg-[#100E10]/10 hover:text-[#100E10]"
             )}
           >
             <span className="font-mono text-[10px] opacity-70">{link.number}</span>

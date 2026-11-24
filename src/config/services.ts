@@ -1,48 +1,46 @@
-import type { ServiceItemData } from '../types'
+import type { CapabilityItem } from '../types'
 
-export const servicesConfig: ServiceItemData[] = [
+export const capabilitiesConfig: CapabilityItem[] = [
   {
-    number: "01",
-    title: "Full-Stack Web Architecture",
-    tagline: "End-to-end web applications engineered for scalability and longevity",
-    description: "Designing and developing robust web applications from relational/document database schemas through performant API layers to responsive client applications.",
-    deliverables: [
-      "Clean architecture & domain-driven service modularity",
-      "RESTful API design, validation & error handling",
-      "State management & optimized client data fetching"
-    ]
+    id: "frontend",
+    title: "Frontend Engineering",
+    tagline: "Responsive, accessible, high-performance web applications",
+    description: "Architecting component systems in React and Next.js with strict TypeScript typing, state management, and semantic HTML.",
+    position: "top-left"
   },
   {
-    number: "02",
-    title: "Interactive & Spatial Web Interfaces",
-    tagline: "Bridging the gap between engineering rigor and creative expression",
-    description: "Crafting tactile, memorable user interfaces using modern web graphics, smooth transitions, and subtle spatial depth that amplify narrative engagement without sacrificing accessibility.",
-    deliverables: [
-      "WebGL & Three.js canvas integration",
-      "Scroll-driven storytelling & choreographed transitions",
-      "Responsive design systems & accessible typography"
-    ]
+    id: "backend",
+    title: "Backend Development",
+    tagline: "Resilient server runtimes and dependable API contracts",
+    description: "Building RESTful services and micro-endpoints with Node.js and Express, emphasizing validation, rate limiting, and structured error handling.",
+    position: "top-right"
   },
   {
-    number: "03",
-    title: "Backend Systems & Database Design",
-    tagline: "Resilient data modeling and dependable server runtimes",
-    description: "Implementing performant server architectures using Node.js, Express, and Python, paired with structured data models in MongoDB or SQLite.",
-    deliverables: [
-      "Data modeling, indexing & query optimization",
-      "Authentication, authorization & security hygiene",
-      "Third-party integrations & webhook handlers"
-    ]
+    id: "fullstack",
+    title: "Full-Stack Applications",
+    tagline: "End-to-end coherence from database schemas to client UX",
+    description: "Designing database models in MongoDB and SQLite that align cleanly with client data requirements and user workflows.",
+    position: "mid-left"
   },
   {
-    number: "04",
-    title: "AI-Augmented Product Development",
-    tagline: "Integrating intelligent reasoning into practical digital workflows",
-    description: "Architecting applications that harness modern LLM APIs and intelligent processing to automate complex tasks, parse unstructured data, and enhance user productivity.",
-    deliverables: [
-      "Model API integration & prompt orchestration",
-      "Streaming data processing & asynchronous job queues",
-      "Intuitive human-in-the-loop interfaces"
-    ]
+    id: "interactive",
+    title: "Interactive Experiences",
+    tagline: "Fluid transitions and tactile visual storytelling",
+    description: "Crafting engaging web interfaces using smooth scrolling, micro-interactions, and 3D WebGL accents that respect accessibility.",
+    position: "mid-right"
+  },
+  {
+    id: "apis",
+    title: "API Integration",
+    tagline: "Seamless third-party connectivity and webhooks",
+    description: "Connecting diverse services, payment gateways, messaging systems, and data pipelines into unified application workflows.",
+    position: "bot-left"
+  },
+  {
+    id: "ai",
+    title: "AI-powered Features",
+    tagline: "Practical intelligent capabilities within everyday software",
+    description: "Integrating modern LLM APIs and prompt workflows with Python and Node.js to assist users, process text, and surface insights.",
+    position: "bot-right"
   }
 ]
