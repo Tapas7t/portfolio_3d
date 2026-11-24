@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { siteConfig } from '../../config/site'
 import { HeroScene, type HeroViewMode } from '../../scenes/hero/HeroScene'
 import { ArrowInspectorModal } from '../../scenes/arrow/ArrowInspectorModal'
@@ -7,6 +7,14 @@ import { ArrowDown } from 'lucide-react'
 export const HeroSection: React.FC = () => {
   const [viewMode, setViewMode] = useState<HeroViewMode>('arrow')
   const [isInspectorOpen, setIsInspectorOpen] = useState(false)
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      if (window.location.hash === '#inspector' || window.location.search.includes('inspector')) {
+        setIsInspectorOpen(true)
+      }
+    }
+  }, [])
 
   return (
     <section 
