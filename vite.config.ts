@@ -14,6 +14,25 @@ export default defineConfig({
     },
   },
   build: {
-    chunkSizeWarningLimit: 1200,
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (id.includes('node_modules/three/')) {
+            return 'vendor-three'
+          }
+          if (id.includes('node_modules/@react-three/')) {
+            return 'vendor-r3f'
+          }
+          if (
+            id.includes('node_modules/gsap/') ||
+            id.includes('node_modules/lenis/') ||
+            id.includes('node_modules/framer-motion/')
+          ) {
+            return 'vendor-motion'
+          }
+        },
+      },
+    },
   },
 })
