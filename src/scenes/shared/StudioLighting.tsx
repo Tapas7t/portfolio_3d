@@ -1,19 +1,54 @@
 import React from 'react'
-import { Environment, ContactShadows } from '@react-three/drei'
+import { Environment, Lightformer, ContactShadows } from '@react-three/drei'
 
 export const StudioLighting: React.FC = () => {
   return (
     <>
-      {/* Studio Environment Map for Mirror-Like Chrome & Titanium Reflections */}
-      <Environment preset="studio" environmentIntensity={0.8} />
+      {/* 100% Procedural In-Memory Environment Map (Zero network fetch, zero CDN failure) */}
+      <Environment resolution={256}>
+        <group rotation={[-Math.PI / 4, -0.3, 0]}>
+          {/* Key Overhead Softbox */}
+          <Lightformer
+            form="rect"
+            intensity={3.5}
+            position={[-5, 5, -5]}
+            scale={[12, 6, 1]}
+            color="#FFFFFF"
+          />
+          {/* Burgundy Dramatic Rim Lightformer */}
+          <Lightformer
+            form="rect"
+            intensity={5.0}
+            position={[5, -2, -4]}
+            scale={[10, 4, 1]}
+            color="#721D32"
+          />
+          {/* Cool White/Silver Fill Strip */}
+          <Lightformer
+            form="rect"
+            intensity={2.0}
+            position={[0, 8, 2]}
+            scale={[8, 3, 1]}
+            color="#CCD8E8"
+          />
+          {/* Subtle Burgundy Specular Accent Ring */}
+          <Lightformer
+            form="ring"
+            intensity={3.0}
+            position={[2, -4, 3]}
+            scale={5}
+            color="#581526"
+          />
+        </group>
+      </Environment>
 
       {/* Ambient Baseline - Low intensity so shadows remain deep and cinematic */}
-      <ambientLight intensity={0.25} color="#F7F5F2" />
+      <ambientLight intensity={0.4} color="#F7F5F2" />
 
       {/* Primary Key Light - Crisp focused studio beam from top-left */}
       <directionalLight
         position={[-5, 7, 4]}
-        intensity={2.2}
+        intensity={2.4}
         color="#FFFFFF"
         castShadow
         shadow-mapSize={[1024, 1024]}
