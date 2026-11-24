@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 
 export type FlightMilestone = 'launch' | 'release' | 'midflight' | 'approach' | 'impact'
+export type ViewportTier = 'desktop' | 'tablet' | 'mobile'
 
 export interface FlightEvaluation {
   arrowPosition: THREE.Vector3
@@ -14,14 +15,8 @@ export interface FlightEvaluation {
 }
 
 // ============================================================================
-// 1. 3D ARROW TRAJECTORY SPLINE WAYPOINTS
+// 1. 3D ARROW TRAJECTORY SPLINE WAYPOINTS (DESKTOP MASTER)
 // ============================================================================
-// Traversing real 3D space:
-// Milestone 1 (Hero): Launch stance in upper right foreground
-// Milestone 2 (Narrative/Release): Shoots down & left past the narrative
-// Milestone 3 (About/Mid-Flight): Sweeping curve through right mid-depth
-// Milestone 4 (Projects/Approach): Swoops center-left, aligning with destination
-// Milestone 5 (Contact/Impact): Seats directly into the FuturisticTarget socket
 export const ARROW_WAYPOINTS: THREE.Vector3[] = [
   new THREE.Vector3(0.35, 0.05, 0.2),    // 0.00: Hero Launch Stance
   new THREE.Vector3(0.15, -0.25, -0.8),  // 0.12: Initial Forward Acceleration
@@ -34,7 +29,6 @@ export const ARROW_WAYPOINTS: THREE.Vector3[] = [
   new THREE.Vector3(0.0, -5.20, -12.5),  // 1.00: Milestone 5: Target Socket Impact
 ]
 
-// Precomputed Centripetal Catmull-Rom Spline for the Arrow (prevents overshoot & loops)
 export const arrowSpline = new THREE.CatmullRomCurve3(
   ARROW_WAYPOINTS,
   false,
@@ -81,34 +75,53 @@ const _spinQuat = new THREE.Quaternion()
 const _bankQuat = new THREE.Quaternion()
 
 /**
- * Deterministically evaluates the arrow, camera, and impact state at any progress u ∈ [0, 1].
- * 100% reversible, continuous, and memory-efficient.
+ * Deterministically evaluates the arrow, camera, and impact state at any progress u ∈ [0, 1],
+ * dynamically adapting trajectory geometry and camera offsets for Desktop, Tablet, and Mobile.
  */
-export function evaluateFlightPath(rawProgress: number): FlightEvaluation {
+export function evaluateFlightPath(
+  rawProgress: number,
+  tier: ViewportTier = 'desktop'
+): FlightEvaluation {
   const u = Math.max(0, Math.min(1, rawProgress))
 
-  // 1. Calculate Arrow Position along Spline
+  // 1. Calculate Base Arrow Position along Spline
   arrowSpline.getPointAt(u, _pos)
+
+  // Responsive Trajectory Adjustments:
+  // - Tablet: lateral X compressed by 0.75x to fit 768px-820px
+  // - Mobile: lateral X compressed by 0.40x to stay inside vertical corridor and not obstruct full-width copy
+  if (tier === 'mobile') {
+    _pos.x *= 0.40
+    // In Hero (u < 0.10), elevate arrow higher in the upper screen so it never covers mobile headline
+    if (u < 0.12) {
+      const elevate = (1 - u / 0.12) * 0.28
+      _pos.y += elevate
+      _pos.x -= 0.12 * (1 - u / 0.12)
+    }
+  } else if (tier === 'tablet') {
+    _pos.x *= 0.75
+    if (u < 0.12) {
+      _pos.y += 0.08 * (1 - u / 0.12)
+    }
+  }
 
   // 2. Calculate Flight Tangent Vector
   arrowSpline.getTangentAt(u, _tangent)
   _tangent.normalize()
 
-  // Terminal trajectory snap: As u approaches 1.0 (last 6%), smoothly blend
-  // the tangent into the target's normal vector to guarantee perfect broadhead seating
+  // Terminal trajectory snap: In last 6% of flight, blend tangent into target socket
   if (u > 0.94) {
     const blend = (u - 0.94) / 0.06
     _tangent.lerp(TARGET_ARRIVAL_TANGENT, blend).normalize()
   }
 
   // 3. Natural Aerodynamic Banking around Flight Axis
-  // Lateral curvature is cross product of tangent and world UP
   _lateral.crossVectors(_tangent, _up).normalize()
-  // Banking angle proportional to lateral acceleration
-  const bankAngle = _lateral.x * 0.45
+  // Responsive banking: subtle on mobile to avoid disorientation
+  const bankScale = tier === 'mobile' ? 0.25 : tier === 'tablet' ? 0.35 : 0.45
+  const bankAngle = _lateral.x * bankScale
 
   // 4. Base Forward Orientation (Aligning arrow's +Z with flight tangent)
-  // Arrow model points along +Z in local coordinates
   _rotationMatrix.lookAt(new THREE.Vector3(0, 0, 0), _tangent, _up)
   _finalQuat.setFromRotationMatrix(_rotationMatrix)
 
@@ -121,16 +134,26 @@ export function evaluateFlightPath(rawProgress: number): FlightEvaluation {
   _bankQuat.setFromAxisAngle(new THREE.Vector3(0, 0, 1), bankAngle)
   _finalQuat.multiply(_bankQuat)
 
-  // 6. Longitudinal Rifling Spin (Arrow spins smoothly as it cuts through the air)
-  // Only spins while in flight (damped at launch and locked at impact)
-  const flightSpinRads = u < 0.95 ? u * Math.PI * 8 : (0.95 * Math.PI * 8)
+  // 6. Longitudinal Rifling Spin
+  const flightSpinRads = u < 0.95 ? u * Math.PI * 8 : 0.95 * Math.PI * 8
   _spinQuat.setFromAxisAngle(new THREE.Vector3(0, 0, 1), flightSpinRads)
   _finalQuat.multiply(_spinQuat)
 
   // 7. Cinematic Camera Position & LookAt Target
   cameraSpline.getPointAt(u, _camPos)
 
-  // Camera looks primarily at the arrow, with subtle leading bias towards the target
+  // Responsive Camera Adjustments:
+  // - Pull camera back on mobile/tablet to account for portrait aspect ratio
+  if (tier === 'mobile') {
+    _camPos.z += 1.4
+    _camPos.x *= 0.45
+    _camPos.y += 0.20
+  } else if (tier === 'tablet') {
+    _camPos.z += 0.70
+    _camPos.x *= 0.75
+  }
+
+  // Camera look-at target interpolation
   _targetLook.copy(TARGET_WORLD_POSITION)
   _camLookAt.copy(_pos).lerp(_targetLook, u * 0.35)
 

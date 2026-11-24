@@ -1,26 +1,26 @@
 import React, { useRef, useMemo } from 'react'
 import * as THREE from 'three'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { MetallicArrow } from './MetallicArrow'
 import { FuturisticTarget } from '../target/FuturisticTarget'
-import { evaluateFlightPath, TARGET_WORLD_POSITION } from './flightTrajectory'
+import { evaluateFlightPath, TARGET_WORLD_POSITION, type ViewportTier } from './flightTrajectory'
 import { globalFlightScroll } from '../../hooks/usePersistentFlightScroll'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 /**
  * Aerodynamic Slipstream Particles
- * Emitted dynamically behind the arrow during active flight (0.05 < u < 0.95)
+ * Emitted dynamically behind the arrow during active flight (0.08 < u < 0.94)
  */
-const ArrowSlipstream: React.FC<{ progress: number }> = ({ progress }) => {
+const ArrowSlipstream: React.FC<{ progress: number; tier: ViewportTier }> = ({ progress, tier }) => {
   const pointsRef = useRef<THREE.Points>(null)
-  const count = 48
+  const count = tier === 'mobile' ? 18 : tier === 'tablet' ? 32 : 48
 
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3)
     for (let i = 0; i < count; i++) {
-      arr[i * 3 + 0] = (Math.random() - 0.5) * 0.18
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 0.18
-      arr[i * 3 + 2] = -Math.random() * 1.8 - 0.2
+      arr[i * 3 + 0] = (Math.random() - 0.5) * 0.16
+      arr[i * 3 + 1] = (Math.random() - 0.5) * 0.16
+      arr[i * 3 + 2] = -Math.random() * 1.6 - 0.2
     }
     return arr
   }, [count])
@@ -28,12 +28,12 @@ const ArrowSlipstream: React.FC<{ progress: number }> = ({ progress }) => {
   // Fade in slipstream during flight, fade out at hero and contact
   const opacity = useMemo(() => {
     if (progress < 0.08 || progress > 0.94) return 0
-    return Math.min(0.65, Math.sin((progress - 0.08) / (0.94 - 0.08) * Math.PI) * 0.65)
+    return Math.min(0.60, Math.sin((progress - 0.08) / (0.94 - 0.08) * Math.PI) * 0.60)
   }, [progress])
 
   useFrame((_, delta) => {
     if (pointsRef.current && opacity > 0.01) {
-      pointsRef.current.rotation.z += delta * 2.0
+      pointsRef.current.rotation.z += delta * 1.8
     }
   })
 
@@ -45,7 +45,7 @@ const ArrowSlipstream: React.FC<{ progress: number }> = ({ progress }) => {
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.035}
+        size={tier === 'mobile' ? 0.025 : 0.035}
         color="#E8305A"
         transparent
         opacity={opacity}
@@ -59,13 +59,14 @@ const ArrowSlipstream: React.FC<{ progress: number }> = ({ progress }) => {
 /**
  * Atmospheric Micro-Particles across the flight corridor
  */
-const AtmosphericDust: React.FC<{ count?: number }> = ({ count = 75 }) => {
+const AtmosphericDust: React.FC<{ tier: ViewportTier }> = ({ tier }) => {
   const pointsRef = useRef<THREE.Points>(null)
+  const count = tier === 'mobile' ? 24 : tier === 'tablet' ? 45 : 75
 
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3)
     for (let i = 0; i < count; i++) {
-      arr[i * 3 + 0] = (Math.random() - 0.5) * 8
+      arr[i * 3 + 0] = (Math.random() - 0.5) * 7
       arr[i * 3 + 1] = -Math.random() * 9
       arr[i * 3 + 2] = -Math.random() * 15 + 2
     }
@@ -84,10 +85,10 @@ const AtmosphericDust: React.FC<{ count?: number }> = ({ count = 75 }) => {
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.04}
+        size={0.035}
         color="#721D32"
         transparent
-        opacity={0.35}
+        opacity={tier === 'mobile' ? 0.25 : 0.35}
         blending={THREE.AdditiveBlending}
         sizeAttenuation
       />
@@ -96,14 +97,27 @@ const AtmosphericDust: React.FC<{ count?: number }> = ({ count = 75 }) => {
 }
 
 /**
- * ArrowJourneyController (Stage 5 Refinement)
+ * ArrowJourneyController (Stage 6: Responsive & Motion-Adapted)
  * 
  * Synchronizes the 3D Metallic Arrow, cinematic pursuit camera, and destination
- * Futuristic Target across section-based GSAP ScrollTrigger milestones.
+ * Futuristic Target across section-based GSAP ScrollTrigger milestones, dynamically
+ * adapting framing and effects for Desktop, Tablet, and Mobile viewports.
  */
 export const ArrowJourneyController: React.FC = () => {
   const arrowRef = useRef<THREE.Group>(null)
   const prefersReducedMotion = useReducedMotion()
+  const { size } = useThree()
+
+  // Detect Viewport Tier from real canvas pixel width
+  const tier: ViewportTier = useMemo(() => {
+    if (size.width < 768) return 'mobile'
+    if (size.width < 1024) return 'tablet'
+    return 'desktop'
+  }, [size.width])
+
+  // Responsive scale factors
+  const arrowScale = tier === 'mobile' ? 0.58 : tier === 'tablet' ? 0.72 : 0.82
+  const targetScale = tier === 'mobile' ? 0.90 : tier === 'tablet' ? 1.05 : 1.20
 
   // Smoothed internal progress for silky, non-stuttering motion
   const smoothedProgress = useRef(0)
@@ -119,23 +133,23 @@ export const ArrowJourneyController: React.FC = () => {
   useFrame((state, delta) => {
     const rawTarget = prefersReducedMotion ? 0 : globalFlightScroll.progress
 
-    // Track smoothed mouse for hero depth
-    if (!prefersReducedMotion && rawTarget < 0.08) {
+    // Track smoothed mouse for hero depth on non-touch devices
+    if (!prefersReducedMotion && tier === 'desktop' && rawTarget < 0.08) {
       mouseTilt.current.x = THREE.MathUtils.damp(
         mouseTilt.current.x,
-        state.pointer.x * 0.25,
+        state.pointer.x * 0.22,
         3.0,
         delta
       )
       mouseTilt.current.y = THREE.MathUtils.damp(
         mouseTilt.current.y,
-        state.pointer.y * 0.18,
+        state.pointer.y * 0.16,
         3.0,
         delta
       )
     }
 
-    // High-responsiveness damping: eliminated lag while keeping continuous $C^1$ smoothness
+    // High-responsiveness damping
     smoothedProgress.current = THREE.MathUtils.damp(
       smoothedProgress.current,
       rawTarget,
@@ -145,14 +159,14 @@ export const ArrowJourneyController: React.FC = () => {
 
     const u = smoothedProgress.current
 
-    // Evaluate 3D Spline Path at current progress
-    const evalData = evaluateFlightPath(u)
+    // Evaluate 3D Spline Path at current progress using active viewport tier
+    const evalData = evaluateFlightPath(u, tier)
     targetImpactRef.current = evalData.impactProgress
 
     // Subtle idle floating in hero (fades out as scroll starts)
     const idleWeight = Math.max(0, 1 - u * 15) // Active only when u < 0.067
-    const idleHoverY = Math.sin(state.clock.elapsedTime * 1.5) * 0.025 * idleWeight
-    const idleHoverRotX = Math.cos(state.clock.elapsedTime * 1.2) * 0.02 * idleWeight
+    const idleHoverY = Math.sin(state.clock.elapsedTime * 1.5) * 0.02 * idleWeight
+    const idleHoverRotX = Math.cos(state.clock.elapsedTime * 1.2) * 0.015 * idleWeight
 
     // Update Arrow Transform
     if (arrowRef.current) {
@@ -161,8 +175,8 @@ export const ArrowJourneyController: React.FC = () => {
 
       arrowRef.current.quaternion.copy(evalData.arrowQuaternion)
 
-      // Apply subtle mouse tilt in hero
-      if (idleWeight > 0.01) {
+      // Apply subtle mouse tilt in hero (desktop only)
+      if (tier === 'desktop' && idleWeight > 0.01) {
         const tiltEuler = new THREE.Euler(
           idleHoverRotX + mouseTilt.current.y * idleWeight,
           mouseTilt.current.x * idleWeight,
@@ -181,23 +195,28 @@ export const ArrowJourneyController: React.FC = () => {
       state.camera.position.copy(currentCamPos.current)
       state.camera.lookAt(currentLookAt.current)
     } else {
-      state.camera.position.set(0.35, 0.15, 4.4)
+      // Accessible static framing if user prefers reduced motion
+      const staticZ = tier === 'mobile' ? 5.6 : tier === 'tablet' ? 5.0 : 4.4
+      const staticY = tier === 'mobile' ? 0.35 : 0.15
+      state.camera.position.set(0.35, staticY, staticZ)
       state.camera.lookAt(0.2, 0.05, 0.2)
     }
   })
 
   return (
     <>
-      {/* 1. Subtle Atmospheric Particles */}
-      <AtmosphericDust count={80} />
+      {/* 1. Subtle Atmospheric Particles (Disabled under reduced-motion) */}
+      {!prefersReducedMotion && <AtmosphericDust tier={tier} />}
 
       {/* 2. The Persistent 3D Metallic Arrow & Trailing Slipstream */}
       <group ref={arrowRef}>
-        <MetallicArrow scale={0.82} />
+        <MetallicArrow scale={arrowScale} />
         {/* Dynamic Specular Point Light moving with arrow */}
-        <pointLight color="#E8305A" intensity={1.4} distance={3.5} />
-        {/* Aerodynamic slipstream during flight */}
-        <ArrowSlipstream progress={smoothedProgress.current} />
+        <pointLight color="#E8305A" intensity={1.3} distance={3.2} />
+        {/* Aerodynamic slipstream during active flight */}
+        {!prefersReducedMotion && (
+          <ArrowSlipstream progress={smoothedProgress.current} tier={tier} />
+        )}
       </group>
 
       {/* 3. The Destination Futuristic Target (Positioned in world space at Contact) */}
@@ -206,9 +225,9 @@ export const ArrowJourneyController: React.FC = () => {
         rotation={[0.28, 0, 0]}
       >
         <FuturisticTarget
-          scale={1.2}
+          scale={targetScale}
           impactProgress={targetImpactRef.current}
-          idleRotation={smoothedProgress.current < 0.94}
+          idleRotation={!prefersReducedMotion && smoothedProgress.current < 0.94}
         />
       </group>
     </>

@@ -23,15 +23,25 @@ function checkWebGLSupport(): boolean {
  * 
  * The single, unified 3D Canvas mounted once at the application root:
  * - Positioned `fixed inset-0 pointer-events-none z-0`
- * - Stays active across the entire portfolio journey
- * - Houses the 3D Metallic Arrow, cinematic camera pursuit, and Futuristic Target
+ * - Demand-based tab visibility pausing (GPU consumption drops to 0 when tab hidden)
+ * - Houses the responsive 3D Metallic Arrow, cinematic camera pursuit, and Futuristic Target
  * - Guaranteed zero obstruction of user clicks, navigation, or text selection
  */
 export const PersistentSceneContainer: React.FC = () => {
   const [hasWebGL, setHasWebGL] = useState(true)
+  const [isVisible, setIsVisible] = useState(true)
 
   useEffect(() => {
     setHasWebGL(checkWebGLSupport())
+  }, [])
+
+  // Performance optimization: pause WebGL RAF loop when tab is hidden/minimized
+  useEffect(() => {
+    const handleVisibility = () => {
+      setIsVisible(!document.hidden)
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
+    return () => document.removeEventListener('visibilitychange', handleVisibility)
   }, [])
 
   if (!hasWebGL) {
@@ -49,7 +59,7 @@ export const PersistentSceneContainer: React.FC = () => {
       <Canvas
         camera={{ position: [0.35, 0.15, 4.4], fov: 38 }}
         dpr={[1, 1.75]}
-        frameloop="always"
+        frameloop={isVisible ? "always" : "never"}
         gl={{
           antialias: true,
           alpha: true,
