@@ -4,6 +4,7 @@ import { SectionLabel } from '../ui/SectionLabel'
 import { EditorialHeading } from '../ui/EditorialHeading'
 import { TiltCard } from '../ui/TiltCard'
 import { useCardGridReveal } from '../../hooks/useCardGridReveal'
+import { ArrowUpRight } from 'lucide-react'
 
 export const ServicesSection: React.FC = () => {
   const cardGridRef = useCardGridReveal<HTMLDivElement>({
@@ -67,16 +68,21 @@ export const ServicesSection: React.FC = () => {
               }`}
             >
               <TiltCard
-                maxTilt={5}
-                scaleOnHover={1.02}
+                maxTilt={4}
+                scaleOnHover={1.018}
                 spotlightColor="rgba(226, 74, 111, 0.09)"
                 data-animate="cap-node"
-                className="p-6 border border-[#350D19]/60 bg-[#100E10]/95 backdrop-blur-md hover:border-[#581526] flex flex-col justify-between group h-full transition-colors"
+                className="p-6 border border-[#350D19]/60 bg-gradient-to-b from-[#100E10]/95 to-[#12080D]/95 backdrop-blur-md hover:border-[#581526] hover:from-[#140A10] hover:to-[#1A0C14] flex flex-col justify-between group h-full transition-all duration-500"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-mono text-xs text-[#E24A6F] font-semibold">[0{idx + 1}]</span>
-                    <span className="w-2 h-2 rounded-full bg-[#350D19] group-hover:bg-[#E24A6F] transition-colors" />
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[10px] font-mono text-[#9E98A3] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                        Explore
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#9E98A3] group-hover:text-[#E24A6F] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
                   </div>
                   <h3 className="font-serif text-2xl text-[#F7F5F2] group-hover:text-[#FFFFFF] transition-colors mb-1">
                     {cap.title}

@@ -17,17 +17,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       <div data-reveal="card" className="h-full will-change-transform">
         <TiltCard
           maxTilt={5}
-          scaleOnHover={1.015}
-          spotlightColor="rgba(226, 74, 111, 0.08)"
+          scaleOnHover={1.018}
+          spotlightColor="rgba(226, 74, 111, 0.09)"
           data-animate="project-card"
-          className="group relative border border-[#350D19]/60 bg-gradient-to-b from-[#100E10] via-[#120B0F] to-[#100E10] p-6 sm:p-10 hover:border-[#581526] hover:shadow-2xl hover:shadow-[#350D19]/20 flex flex-col justify-between h-full transition-colors"
+          className="group relative border border-[#350D19]/60 bg-gradient-to-b from-[#100E10] via-[#120B0F] to-[#100E10] hover:from-[#130B11] hover:via-[#160D14] hover:to-[#110A10] p-6 sm:p-10 hover:border-[#581526] hover:shadow-2xl hover:shadow-[#350D19]/25 flex flex-col justify-between h-full transition-all duration-500"
         >
           <div>
             {/* Visual Cover Slot - Clickable to open modal with gentle zoom */}
             <div 
               data-animate="project-visual"
               onClick={() => setModalOpen(true)}
-              className="relative w-full aspect-[16/9] mb-8 bg-gradient-to-br from-[#1A0A10] via-[#100E10] to-[#250B15] border border-[#350D19]/60 flex flex-col items-center justify-center p-6 text-center overflow-hidden will-change-transform cursor-pointer group-hover:border-[#581526]/80"
+              className="relative w-full aspect-[16/9] mb-8 bg-gradient-to-br from-[#1A0A10] via-[#100E10] to-[#250B15] border border-[#350D19]/60 flex flex-col items-center justify-center p-6 text-center overflow-hidden will-change-transform cursor-pointer group-hover:border-[#581526]/80 transition-colors duration-500"
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
@@ -48,8 +48,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
               </div>
 
               <div className="relative z-10 space-y-2 pointer-events-none transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#E24A6F] font-semibold px-2.5 py-1 bg-[#100E10]/90 border border-[#350D19]/80 shadow-sm">
-                  Inspect Case Study
+                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#E24A6F] font-semibold px-2.5 py-1 bg-[#100E10]/90 border border-[#350D19]/80 shadow-sm inline-flex items-center gap-1.5 transition-colors duration-300 group-hover:border-[#E24A6F]/50">
+                  <span>Inspect Case Study</span>
+                  <ArrowUpRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
                 <p className="font-serif italic text-2xl sm:text-3xl text-[#F7F5F2] group-hover:text-[#FFFFFF] transition-colors">
                   {project.title}

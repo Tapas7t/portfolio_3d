@@ -89,25 +89,34 @@ export const AboutSection: React.FC = () => {
               ref={pillarsRef}
               className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 sm:pt-8 border-t border-[#350D19]/15"
             >
-              <div data-reveal="card" className="space-y-2 will-change-transform">
-                <span className="font-mono text-xs text-[#581526] font-medium">[ 01 / FRONTEND ]</span>
-                <h4 className="font-serif italic text-xl text-[#100E10]">Interface Precision</h4>
+              <div data-reveal="card" className="group space-y-2 will-change-transform p-3 -m-3 rounded transition-all duration-300 hover:bg-[#581526]/5 hover:-translate-y-0.5">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-[#581526] font-medium">[ 01 / FRONTEND ]</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#581526]/20 group-hover:bg-[#581526] transition-colors" />
+                </div>
+                <h4 className="font-serif italic text-xl text-[#100E10] group-hover:text-[#581526] transition-colors">Interface Precision</h4>
                 <p className="text-xs text-[#350D19]/80 leading-relaxed font-light">
                   React, Next.js, and TypeScript architectures centered around responsive state, layout stability, and accessibility.
                 </p>
               </div>
 
-              <div data-reveal="card" className="space-y-2 will-change-transform">
-                <span className="font-mono text-xs text-[#581526] font-medium">[ 02 / BACKEND ]</span>
-                <h4 className="font-serif italic text-xl text-[#100E10]">Dependable Core</h4>
+              <div data-reveal="card" className="group space-y-2 will-change-transform p-3 -m-3 rounded transition-all duration-300 hover:bg-[#581526]/5 hover:-translate-y-0.5">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-[#581526] font-medium">[ 02 / BACKEND ]</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#581526]/20 group-hover:bg-[#581526] transition-colors" />
+                </div>
+                <h4 className="font-serif italic text-xl text-[#100E10] group-hover:text-[#581526] transition-colors">Dependable Core</h4>
                 <p className="text-xs text-[#350D19]/80 leading-relaxed font-light">
                   Node.js and Express REST APIs with predictable validation, normalized MongoDB/SQLite models, and explicit security rules.
                 </p>
               </div>
 
-              <div data-reveal="card" className="space-y-2 will-change-transform">
-                <span className="font-mono text-xs text-[#581526] font-medium">[ 03 / AI ]</span>
-                <h4 className="font-serif italic text-xl text-[#100E10]">Intelligent Utility</h4>
+              <div data-reveal="card" className="group space-y-2 will-change-transform p-3 -m-3 rounded transition-all duration-300 hover:bg-[#581526]/5 hover:-translate-y-0.5">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-[#581526] font-medium">[ 03 / AI ]</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#581526]/20 group-hover:bg-[#581526] transition-colors" />
+                </div>
+                <h4 className="font-serif italic text-xl text-[#100E10] group-hover:text-[#581526] transition-colors">Intelligent Utility</h4>
                 <p className="text-xs text-[#350D19]/80 leading-relaxed font-light">
                   Integrating Python/FastAPI workflows and LLM reasoning into practical software that saves users genuine time.
                 </p>

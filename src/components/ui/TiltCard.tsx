@@ -54,6 +54,11 @@ export const TiltCard: React.FC<TiltCardProps> = ({
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (prefersReducedMotion || !cardRef.current) return
 
+    // Coarse pointer / touch guard: prevent tilt calculations if touch device
+    if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
+      return
+    }
+
     const rect = cardRef.current.getBoundingClientRect()
     const width = rect.width
     const height = rect.height
@@ -74,6 +79,9 @@ export const TiltCard: React.FC<TiltCardProps> = ({
   }
 
   const handleMouseEnter = () => {
+    if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
+      return
+    }
     setIsHovered(true)
   }
 
@@ -99,7 +107,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
         scale: prefersReducedMotion || !isHovered ? 1 : scaleOnHover,
       }}
       className={cn(
-        "relative will-change-transform transition-shadow duration-300",
+        "relative will-change-transform transition-all duration-300 focus-within:border-[#581526] focus-within:shadow-xl focus-within:shadow-[#350D19]/25",
         isHovered ? "z-20 shadow-2xl shadow-[#350D19]/30" : "z-10",
         className
       )}

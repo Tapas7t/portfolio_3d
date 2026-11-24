@@ -36,16 +36,19 @@ export const PhilosophySection: React.FC = () => {
             className="h-full will-change-transform"
           >
             <TiltCard
-              maxTilt={5}
-              scaleOnHover={1.02}
+              maxTilt={4}
+              scaleOnHover={1.018}
               spotlightColor="rgba(226, 74, 111, 0.08)"
               data-animate="philosophy-step"
-              className="p-6 border border-[#350D19]/60 bg-gradient-to-b from-[#100E10] to-[#140A0F]/60 flex flex-col justify-between hover:border-[#581526] transition-colors group h-full"
+              className="p-6 border border-[#350D19]/60 bg-gradient-to-b from-[#100E10] to-[#140A0F]/60 hover:from-[#130B11] hover:to-[#190C16] flex flex-col justify-between hover:border-[#581526] hover:shadow-xl hover:shadow-[#350D19]/20 transition-all duration-500 group h-full"
             >
               <div>
-                <span className="font-mono text-sm text-[#E24A6F] font-semibold block mb-4">
-                  /{stage.number}
-                </span>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="font-mono text-sm text-[#E24A6F] font-semibold block">
+                    /{stage.number}
+                  </span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#350D19] group-hover:bg-[#E24A6F] transition-all duration-300 group-hover:scale-125" />
+                </div>
                 <h3 className="font-serif text-2xl text-[#F7F5F2] group-hover:text-[#FFFFFF] transition-colors mb-2 leading-tight">
                   {stage.title}
                 </h3>
