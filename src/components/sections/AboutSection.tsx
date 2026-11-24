@@ -1,10 +1,17 @@
 import React from 'react'
-import { motion } from 'framer-motion'
 import { siteConfig } from '../../config/site'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useTextReveal } from '../../hooks/useTextReveal'
 
 export const AboutSection: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion()
+  const aboutLeftRef = useTextReveal<HTMLDivElement>({
+    start: 'top 85%',
+    toggleActions: 'play reverse play reverse',
+  })
+  const aboutRightRef = useTextReveal<HTMLDivElement>({
+    start: 'top 82%',
+    toggleActions: 'play reverse play reverse',
+  })
+
   return (
     <section 
       id="about" 
@@ -12,81 +19,69 @@ export const AboutSection: React.FC = () => {
       aria-label="About and Background"
     >
       <div className="max-w-[1360px] mx-auto">
-        {/* Section Label in Warm Tone */}
-        <div className="inline-flex items-center gap-3 font-sans text-xs uppercase tracking-[0.2em] text-[#581526] mb-8 sm:mb-12">
-          <span className="font-mono font-medium">[03]</span>
-          <span className="w-8 h-px bg-[#581526]/30" aria-hidden="true" />
-          <span>About / Background</span>
-        </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Left Column: Oversized Serif Headline with Line Reveals */}
-          <div className="lg:col-span-5 space-y-5 sm:space-y-6">
+          <div ref={aboutLeftRef} className="lg:col-span-5 space-y-5 sm:space-y-6">
+            {/* Section Label in Warm Tone */}
+            <div data-reveal="label" className="inline-flex items-center gap-3 font-sans text-xs uppercase tracking-[0.2em] text-[#581526] mb-2 sm:mb-4 will-change-transform">
+              <span className="font-mono font-medium">[03]</span>
+              <span className="w-8 h-px bg-[#581526]/30" aria-hidden="true" />
+              <span>About / Background</span>
+            </div>
+
             <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl xl:text-7xl text-[#100E10] font-normal leading-[1.04] tracking-tight break-words">
-              <span className="block overflow-hidden pb-1">
-                <motion.span
-                  initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
-                  whileInView={{ y: '0%', opacity: 1 }}
-                  viewport={{ once: true, amount: 0.35 }}
-                  transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              <span className="block overflow-hidden py-0.5">
+                <span
+                  data-reveal="line"
                   className="inline-block will-change-transform"
                 >
                   Bridging the gap between
-                </motion.span>
+                </span>
               </span>
-              <span className="block overflow-hidden pb-1">
-                <motion.span
-                  initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
-                  whileInView={{ y: '0%', opacity: 1 }}
-                  viewport={{ once: true, amount: 0.35 }}
-                  transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.12 }}
+              <span className="block overflow-hidden py-0.5">
+                <span
+                  data-reveal="line"
                   className="italic text-[#581526] inline-block will-change-transform"
                 >
                   systems logic
-                </motion.span>
+                </span>
               </span>
-              <span className="block overflow-hidden pb-1">
-                <motion.span
-                  initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
-                  whileInView={{ y: '0%', opacity: 1 }}
-                  viewport={{ once: true, amount: 0.35 }}
-                  transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.24 }}
+              <span className="block overflow-hidden py-0.5">
+                <span
+                  data-reveal="line"
                   className="inline-block will-change-transform"
                 >
                   and user intuition.
-                </motion.span>
+                </span>
               </span>
             </h2>
-            <motion.p
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
+            <p
+              data-reveal="paragraph"
               className="font-sans text-xs sm:text-sm text-[#581526] uppercase tracking-wider font-semibold will-change-transform"
             >
               {siteConfig.developer.aboutStatement}
-            </motion.p>
+            </p>
           </div>
 
           {/* Right Column: Narrative Paragraphs & Focus Pillars */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-8 font-sans">
+          <div ref={aboutRightRef} className="lg:col-span-7 space-y-6 sm:space-y-8 font-sans">
             <div className="space-y-4 text-sm sm:text-base lg:text-lg text-[#350D19]/90 font-light leading-relaxed">
               {siteConfig.developer.aboutBio.map((paragraph, idx) => (
-                <motion.p
+                <p
                   key={idx}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.15 * idx }}
+                  data-reveal="paragraph"
                   className="will-change-transform"
                 >
                   {paragraph}
-                </motion.p>
+                </p>
               ))}
             </div>
 
             {/* 3 Core Engineering Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 sm:pt-8 border-t border-[#350D19]/15">
+            <div
+              data-reveal="paragraph"
+              className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 sm:pt-8 border-t border-[#350D19]/15 will-change-transform"
+            >
               <div className="space-y-2">
                 <span className="font-mono text-xs text-[#581526] font-medium">[ 01 / FRONTEND ]</span>
                 <h4 className="font-serif italic text-xl text-[#100E10]">Interface Precision</h4>
