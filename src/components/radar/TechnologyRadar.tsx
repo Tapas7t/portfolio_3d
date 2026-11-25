@@ -4,6 +4,7 @@ import { RadarCharacterCanvas } from './RadarCharacterCanvas'
 import { RadarCategoryNode } from './RadarCategoryNode'
 import { RadarLaserOverlay, type LaserCoordinates } from './RadarLaserOverlay'
 import { FullViewportAtmosphere } from './FullViewportAtmosphere'
+import { TechnologyDetailPanel } from './TechnologyDetailPanel'
 import { useTechnologyRadar } from './useTechnologyRadar'
 import { setRadarDarkState, useRadarDarkState } from './radarState'
 import type { EyeNDC } from './ProceduralRobotCharacter'
@@ -206,16 +207,61 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
   const {
     activeCategory,
     lockedCategory,
+    isLocked,
     handleCategoryHover,
     handleCategoryLeave,
     handleCategoryClick,
     handleCategoryFocus,
     handleCategoryBlur,
+    clearSelection,
   } = useTechnologyRadar()
 
   const containerRef = useRef<HTMLDivElement>(null)
   const canvasWrapperRef = useRef<HTMLDivElement>(null)
   const latestNDC = useRef<EyeNDC>({ ndcX: 0, ndcY: 0.10 })
+
+  // Find currently targeted category object
+  const currentCategoryObj = radarCategories.find((c) => c.id === activeCategory) || null
+
+  // Grace period when moving cursor between category node and detail panel
+  const hoverLeaveTimerRef = useRef<number | null>(null)
+  const isPanelHoveredRef = useRef(false)
+
+  const handleCategoryLeaveWithGrace = useCallback(() => {
+    if (hoverLeaveTimerRef.current) {
+      window.clearTimeout(hoverLeaveTimerRef.current)
+    }
+    hoverLeaveTimerRef.current = window.setTimeout(() => {
+      if (!isPanelHoveredRef.current) {
+        handleCategoryLeave()
+      }
+    }, 280)
+  }, [handleCategoryLeave])
+
+  const handlePanelHoverEnter = useCallback(() => {
+    isPanelHoveredRef.current = true
+    if (hoverLeaveTimerRef.current) {
+      window.clearTimeout(hoverLeaveTimerRef.current)
+    }
+  }, [])
+
+  const handlePanelHoverLeave = useCallback(() => {
+    isPanelHoveredRef.current = false
+    if (!lockedCategory) {
+      handleCategoryLeave()
+    }
+  }, [handleCategoryLeave, lockedCategory])
+
+  // Keyboard accessibility: Escape key releases targeting lock
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && activeCategory) {
+        clearSelection()
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [activeCategory, clearSelection])
 
   // Cursor tracking state
   const [cursorPos, setCursorPos] = useState<{ x: number; y: number } | null>(null)
@@ -424,7 +470,7 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
   const characterScale = isMobile ? 0.82 : isTablet ? 0.92 : 1.02
 
   // Mobile split: Col 1 (left side) and Col 2 (right side)
-  const mobileLeftCol = [radarCategories[5], radarCategories[4], radarCategories[3]] // DEVOPS, TOOLS, AI/ML
+  const mobileLeftCol = [radarCategories[5], radarCategories[4], radarCategories[3]] // TOOLS & INFRA, AI & ML, PROGRAMMING
   const mobileRightCol = [radarCategories[0], radarCategories[1], radarCategories[2]] // FRONTEND, BACKEND, DATABASE
 
   const renderCategoryNode = (cat: (typeof radarCategories)[number], isMobileLayout = false) => (
@@ -439,7 +485,7 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
       burnProgress={activeCategory === cat.id ? burnProgress : 0}
       onClick={() => handleCategoryClick(cat.id)}
       onMouseEnter={() => handleCategoryHover(cat.id)}
-      onMouseLeave={handleCategoryLeave}
+      onMouseLeave={handleCategoryLeaveWithGrace}
       onFocus={() => handleCategoryFocus(cat.id)}
       onBlur={handleCategoryBlur}
     />
@@ -616,6 +662,18 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
           </div>
         </div>
       )}
+
+      {/* ================================================================= */}
+      {/* 3. INTERACTIVE TECHNOLOGY DETAILS & SKILL INTELLIGENCE PANEL      */}
+      {/* ================================================================= */}
+      <TechnologyDetailPanel
+        category={currentCategoryObj}
+        isDarkTheme={isDark}
+        isLocked={isLocked}
+        onUnlock={clearSelection}
+        onHoverEnter={handlePanelHoverEnter}
+        onHoverLeave={handlePanelHoverLeave}
+      />
 
       {/* Editorial Footer Legend */}
       <div
