@@ -54,12 +54,15 @@ export const FloatingNavigation: React.FC = () => {
             href={link.href}
             aria-current={isActive ? 'true' : undefined}
             className={cn(
-              "px-3 py-1 rounded-full font-sans text-xs tracking-wider transition-all duration-300 flex items-center gap-1.5 whitespace-nowrap focus:outline-none focus-visible:ring-1 focus-visible:ring-[#350D19]",
+              "px-3 py-1 rounded-full font-sans text-xs tracking-wider transition-all duration-300 flex items-center gap-1.5 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#581526] active:scale-95",
               isActive
-                ? "bg-[#100E10] text-[#F7F5F2] shadow-sm font-medium"
-                : "text-[#581526] hover:bg-[#100E10]/10 hover:text-[#100E10]"
+                ? "bg-[#100E10] text-[#F7F5F2] shadow-sm font-medium scale-[1.02]"
+                : "text-[#581526] hover:bg-[#100E10]/10 hover:text-[#100E10] hover:-translate-y-0.5"
             )}
           >
+            {isActive && (
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E24A6F] animate-pulse" aria-hidden="true" />
+            )}
             <span className="font-mono text-[10px] opacity-75">{link.number}</span>
             <span className="capitalize">{link.label}</span>
           </a>

@@ -27,13 +27,13 @@ export const SiteHeader: React.FC = () => {
         <div className="flex items-center gap-6 sm:gap-8">
           <a
             href="#projects"
-            className="font-sans text-xs uppercase tracking-[0.2em] text-[#E8E6E4] hover:text-[#FFFFFF] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
+            className="font-sans text-xs uppercase tracking-[0.2em] text-[#E8E6E4] hover:text-[#FFFFFF] hover:-translate-y-0.5 active:translate-y-0 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#581526] rounded px-1"
           >
             Work
           </a>
           <button
             onClick={() => setMobileMenuOpen(true)}
-            className="font-sans text-xs uppercase tracking-[0.2em] text-[#B9B2B2] hover:text-[#FFFFFF] transition-colors flex items-center gap-1.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
+            className="font-sans text-xs uppercase tracking-[0.2em] text-[#B9B2B2] hover:text-[#FFFFFF] hover:-translate-y-0.5 active:scale-95 transition-all flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#581526] rounded px-1 cursor-pointer"
             aria-label="Open full site navigation menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -62,7 +62,7 @@ export const SiteHeader: React.FC = () => {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#350D19] bg-[#100E10]/80 hover:bg-[#350D19]/40 hover:border-[#581526] text-[#F7F5F2] hover:text-[#FFFFFF] transition-all font-sans text-xs uppercase tracking-wider group focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#350D19] bg-[#100E10]/80 hover:bg-[#350D19]/40 hover:border-[#581526] hover:-translate-y-0.5 active:scale-[0.97] text-[#F7F5F2] hover:text-[#FFFFFF] transition-all font-sans text-xs uppercase tracking-wider group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E24A6F]"
           >
             <span>Let's talk</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-[#B9B2B2] group-hover:text-[#FFFFFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

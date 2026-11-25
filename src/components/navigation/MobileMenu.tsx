@@ -65,7 +65,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
         <button
           ref={closeButtonRef}
           onClick={onClose}
-          className="p-2.5 rounded-full border border-[#350D19] bg-[#100E10] text-[#E8E6E4] hover:text-[#FFFFFF] hover:border-[#581526] hover:bg-[#350D19]/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526]"
+          className="p-2.5 rounded-full border border-[#350D19] bg-[#100E10] text-[#E8E6E4] hover:text-[#FFFFFF] hover:border-[#581526] hover:bg-[#350D19]/30 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526]"
           aria-label="Close navigation menu (Escape)"
         >
           <X className="w-5 h-5" />
@@ -124,10 +124,10 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
                 href={item.url!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#E8E6E4] hover:text-[#FFFFFF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526] rounded px-1"
+                className="group/soc inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#E8E6E4] hover:text-[#FFFFFF] hover:-translate-y-0.5 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526] rounded px-1 py-0.5"
               >
                 <span>{item.label}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#B9B2B2]" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#B9B2B2] group-hover/soc:text-[#FFFFFF] group-hover/soc:translate-x-0.5 group-hover/soc:-translate-y-0.5 transition-transform" />
               </a>
             ))}
         </div>

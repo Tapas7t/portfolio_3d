@@ -55,21 +55,21 @@ export const HeroSection: React.FC = () => {
         <div className="flex items-center gap-2 sm:gap-3">
           <button
             onClick={() => setIsFlightModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#721D32] bg-[#581526] hover:bg-[#721D32] text-white text-xs font-mono transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#721D32] bg-[#581526] hover:bg-[#721D32] hover:-translate-y-0.5 active:scale-[0.97] text-white text-xs font-mono transition-all duration-300 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E24A6F] cursor-pointer"
           >
             <span>🚀 3D Flight Journey</span>
           </button>
 
           <button
             onClick={() => setIsInspectorOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#721D32] bg-[#581526]/30 hover:bg-[#581526]/60 text-[#F7F5F2] text-xs font-mono transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#721D32] bg-[#581526]/30 hover:bg-[#581526]/60 hover:-translate-y-0.5 active:scale-[0.97] text-[#F7F5F2] text-xs font-mono transition-all duration-300 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E24A6F] cursor-pointer"
           >
             <span>🏹 Arrow</span>
           </button>
 
           <button
             onClick={() => setIsTargetModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#721D32] bg-[#581526]/30 hover:bg-[#581526]/60 text-[#F7F5F2] text-xs font-mono transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#721D32] bg-[#581526]/30 hover:bg-[#581526]/60 hover:-translate-y-0.5 active:scale-[0.97] text-[#F7F5F2] text-xs font-mono transition-all duration-300 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E24A6F] cursor-pointer"
           >
             <span>🎯 Target</span>
           </button>
