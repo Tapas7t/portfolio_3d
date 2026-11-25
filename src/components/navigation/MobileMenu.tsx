@@ -47,17 +47,17 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#100E10]/98 backdrop-blur-2xl px-6 sm:px-12 py-8 flex flex-col justify-between overflow-y-auto animate-in fade-in duration-300"
+      className="fixed inset-0 z-50 bg-[#FBF8F3]/98 backdrop-blur-2xl px-6 sm:px-12 py-8 flex flex-col justify-between overflow-y-auto animate-in fade-in duration-300 text-[#191615]"
       role="dialog"
       aria-modal="true"
       aria-label="Navigation Menu Drawer"
     >
       {/* Top Header Bar */}
-      <div className="flex items-center justify-between pb-6 border-b border-[#350D19]/50">
+      <div className="flex items-center justify-between pb-6 border-b border-[#E0D5C1]">
         <a
           href="#hero"
           onClick={onClose}
-          className="font-serif italic text-2xl sm:text-3xl text-[#F7F5F2] hover:text-[#FFFFFF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526] rounded px-1"
+          className="font-serif italic text-2xl sm:text-3xl text-[#461B22] hover:text-[#5A232C] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] rounded px-1"
         >
           {siteConfig.developer.name}
         </a>
@@ -65,7 +65,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
         <button
           ref={closeButtonRef}
           onClick={onClose}
-          className="p-2.5 rounded-full border border-[#350D19] bg-[#100E10] text-[#E8E6E4] hover:text-[#FFFFFF] hover:border-[#581526] hover:bg-[#350D19]/30 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526]"
+          className="p-2.5 rounded-full border border-[#E0D5C1] bg-[#FBF8F3] text-[#523828] hover:text-[#461B22] hover:border-[#461B22] hover:bg-[#F0E6D6] active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22]"
           aria-label="Close navigation menu (Escape)"
         >
           <X className="w-5 h-5" />
@@ -74,7 +74,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
 
       {/* Main Navigation Links */}
       <div className="space-y-6 my-auto py-8">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#B9B2B2]">
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#73503B]">
           Index Sitemap
         </p>
         <nav className="flex flex-col space-y-4">
@@ -83,9 +83,9 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
               key={link.href}
               href={link.href}
               onClick={onClose}
-              className="group flex items-baseline gap-4 text-[#F7F5F2] hover:text-[#FFFFFF] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526] rounded px-2 py-1"
+              className="group flex items-baseline gap-4 text-[#191615] hover:text-[#461B22] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] rounded px-2 py-1"
             >
-              <span className="font-mono text-xs text-[#D98A9D] font-medium">{link.number}</span>
+              <span className="font-mono text-xs text-[#C88A58] font-medium">{link.number}</span>
               <span className="font-serif italic text-3xl sm:text-5xl group-hover:translate-x-3 transition-transform duration-300">
                 {link.label}
               </span>
@@ -95,20 +95,20 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
       </div>
 
       {/* Footer Direct Inquiries */}
-      <div className="pt-8 border-t border-[#350D19]/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div className="pt-8 border-t border-[#E0D5C1] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="space-y-1">
-          <p className="font-sans text-[11px] uppercase tracking-wider text-[#B9B2B2]">
+          <p className="font-sans text-[11px] uppercase tracking-wider text-[#73503B]">
             Direct Inquiries
           </p>
           {siteConfig.contact.email ? (
             <a
               href={`mailto:${siteConfig.contact.email}`}
-              className="font-mono text-xs text-[#E8E6E4] hover:text-[#FFFFFF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526]"
+              className="font-mono text-xs text-[#461B22] hover:text-[#5A232C] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22]"
             >
               {siteConfig.contact.email}
             </a>
           ) : (
-            <span className="font-mono text-xs text-[#B9B2B2]">
+            <span className="font-mono text-xs text-[#73503B]">
               Configurable in src/config/site.ts
             </span>
           )}
@@ -124,10 +124,10 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
                 href={item.url!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/soc inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#E8E6E4] hover:text-[#FFFFFF] hover:-translate-y-0.5 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526] rounded px-1 py-0.5"
+                className="group/soc inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#523828] hover:text-[#461B22] hover:-translate-y-0.5 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] rounded px-1 py-0.5"
               >
                 <span>{item.label}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#B9B2B2] group-hover/soc:text-[#FFFFFF] group-hover/soc:translate-x-0.5 group-hover/soc:-translate-y-0.5 transition-transform" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#C88A58] group-hover/soc:text-[#461B22] group-hover/soc:translate-x-0.5 group-hover/soc:-translate-y-0.5 transition-transform" />
               </a>
             ))}
         </div>

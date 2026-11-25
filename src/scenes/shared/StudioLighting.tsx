@@ -10,45 +10,45 @@ export const StudioLighting: React.FC = () => {
           {/* Key Overhead Softbox */}
           <Lightformer
             form="rect"
-            intensity={3.5}
+            intensity={3.2}
             position={[-5, 5, -5]}
             scale={[12, 6, 1]}
             color="#FFFFFF"
           />
-          {/* Burgundy Dramatic Rim Lightformer */}
+          {/* Subtle Burgundy Rim Lightformer */}
           <Lightformer
             form="rect"
-            intensity={5.0}
+            intensity={4.2}
             position={[5, -2, -4]}
             scale={[10, 4, 1]}
-            color="#721D32"
+            color="#461B22"
           />
-          {/* Cool White/Silver Fill Strip */}
+          {/* Warm Ivory Fill Strip */}
           <Lightformer
             form="rect"
-            intensity={2.0}
+            intensity={2.2}
             position={[0, 8, 2]}
             scale={[8, 3, 1]}
-            color="#CCD8E8"
+            color="#FBF8F3"
           />
-          {/* Subtle Burgundy Specular Accent Ring */}
+          {/* Warm Amber / Burgundy Specular Accent Ring */}
           <Lightformer
             form="ring"
-            intensity={3.0}
+            intensity={2.8}
             position={[2, -4, 3]}
             scale={5}
-            color="#581526"
+            color="#5A232C"
           />
         </group>
       </Environment>
 
-      {/* Ambient Baseline - Low intensity so shadows remain deep and cinematic */}
-      <ambientLight intensity={0.4} color="#F7F5F2" />
+      {/* Ambient Baseline - Warm ivory ambient fill ensuring clear arrow silhouette on cream */}
+      <ambientLight intensity={0.55} color="#FBF8F3" />
 
-      {/* Primary Key Light - Crisp focused studio beam from top-left */}
+      {/* Primary Key Light - Crisp studio beam from top-left */}
       <directionalLight
         position={[-5, 7, 4]}
-        intensity={2.4}
+        intensity={2.2}
         color="#FFFFFF"
         castShadow
         shadow-mapSize={[1024, 1024]}
@@ -61,38 +61,38 @@ export const StudioLighting: React.FC = () => {
         shadow-bias={-0.0005}
       />
 
-      {/* Dramatic Rim Light 1 - Deep burgundy rim from behind-right */}
+      {/* Subtle Burgundy Rim Spotlight */}
       <spotLight
         position={[6, -2, -4]}
-        intensity={6.0}
-        color="#581526"
+        intensity={4.5}
+        color="#461B22"
         angle={0.65}
         penumbra={0.85}
       />
 
-      {/* Dramatic Rim Light 2 - Dark wine accent from bottom-left */}
+      {/* Deep Wine Accent Point Light from bottom-left */}
       <pointLight
         position={[-4, -5, -3]}
-        intensity={4.5}
-        color="#350D19"
+        intensity={3.2}
+        color="#2C0D13"
         distance={15}
       />
 
       {/* Top Specular Glint - Highlights top metallic curvature */}
       <directionalLight
         position={[1, 5, 2]}
-        intensity={1.2}
-        color="#E8E6E4"
+        intensity={1.0}
+        color="#F0E6D6"
       />
 
       {/* Soft Ground Contact Shadow */}
       <ContactShadows
         position={[0, -2.2, 0]}
-        opacity={0.75}
+        opacity={0.65}
         scale={10}
         blur={2.4}
         far={4.5}
-        color="#20070E"
+        color="#191615"
       />
     </>
   )

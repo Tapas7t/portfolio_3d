@@ -3,62 +3,83 @@ import { philosophyConfig } from '../../config/philosophy'
 import { SectionLabel } from '../ui/SectionLabel'
 import { EditorialHeading } from '../ui/EditorialHeading'
 import { TiltCard } from '../ui/TiltCard'
-import { useCardGridReveal } from '../../hooks/useCardGridReveal'
+import { useCinematicSectionTransition } from '../../hooks/useCinematicSectionTransition'
 
 export const PhilosophySection: React.FC = () => {
-  const cardsRef = useCardGridReveal<HTMLDivElement>({
+  const sectionRef = useCinematicSectionTransition<HTMLElement>({
     start: 'top 85%',
-    stagger: 0.08,
-    scaleFrom: 0.98,
+    end: 'top 15%',
+    headingScale: 1.55,
+    headingOrigin: 'left center',
+    entranceStyle: 'alternating',
+    cardSelector: '[data-cinematic="card"]',
+    headerSelector: '[data-cinematic="header"]',
+    titleSelector: '[data-cinematic="title"]',
+    subtitleSelector: '[data-cinematic="subtitle"]',
+    layeredChildrenSelector: '[data-reveal="principle-item"]',
+    scrub: 0.9,
   })
 
   return (
     <section 
       id="philosophy" 
-      className="py-28 sm:py-36 px-6 sm:px-12 max-w-[1440px] mx-auto border-t border-[#350D19]/40 scroll-mt-20"
+      ref={sectionRef}
+      data-animate="philosophy-surface"
+      className="py-28 sm:py-36 px-6 sm:px-12 max-w-[1440px] mx-auto border-t border-[#73503B]/20 scroll-mt-20 text-[#191615] overflow-hidden will-change-transform"
       aria-label="Engineering Philosophy"
     >
-      <div className="space-y-6 mb-16 max-w-4xl">
-        <SectionLabel number="06" label="Methodology / Process" />
-        <EditorialHeading
-          title="How I approach"
-          italicWord="building."
-          subtitle="A five-stage engineering discipline transforming ambiguities into reliable, maintainable software."
-        />
+      {/* Cinematic Heading Focus Block */}
+      <div data-cinematic="header" className="space-y-6 mb-16 max-w-4xl will-change-transform">
+        <div data-cinematic="subtitle" className="will-change-transform">
+          <SectionLabel number="05" label="Methodology / Process" />
+        </div>
+        <div data-cinematic="title" className="will-change-transform">
+          <EditorialHeading
+            disableReveal
+            title="How I approach"
+            italicWord="building."
+            style="scale-settle"
+            subtitle="A five-stage engineering discipline transforming ambiguities into reliable, maintainable software."
+          />
+        </div>
       </div>
 
-      {/* 5 Sequential Philosophy Stages with 3D Tilt & Staggered Reveal */}
-      <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+      {/* 5 Sequential Philosophy Stages with Restrained Alternating Entrance */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
         {philosophyConfig.map((stage) => (
           <div
             key={stage.number}
-            data-reveal="card"
+            data-cinematic="card"
             className="h-full will-change-transform"
           >
             <TiltCard
               maxTilt={4}
               scaleOnHover={1.018}
-              spotlightColor="rgba(226, 74, 111, 0.08)"
+              spotlightColor="rgba(200, 138, 88, 0.10)"
               data-animate="philosophy-step"
-              className="p-6 border border-[#350D19]/60 bg-gradient-to-b from-[#100E10] to-[#140A0F]/60 hover:from-[#130B11] hover:to-[#190C16] flex flex-col justify-between hover:border-[#581526] hover:shadow-xl hover:shadow-[#350D19]/20 transition-all duration-500 group h-full"
+              className="p-6 border border-[#E0D5C1] bg-[#FBF8F3] hover:border-[#461B22] flex flex-col justify-between hover:shadow-xl transition-all duration-500 group h-full shadow-sm"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono text-sm text-[#E24A6F] font-semibold block">
+                  <span className="font-mono text-sm text-[#C88A58] font-semibold block">
                     /{stage.number}
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#350D19] group-hover:bg-[#E24A6F] transition-all duration-300 group-hover:scale-125" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#E0D5C1] group-hover:bg-[#C88A58] transition-all duration-300 group-hover:scale-125" />
                 </div>
-                <h3 className="font-serif text-2xl text-[#F7F5F2] group-hover:text-[#FFFFFF] transition-colors mb-2 leading-tight">
+                <h3 className="font-serif text-2xl text-[#461B22] group-hover:text-[#5A232C] transition-colors mb-2 leading-tight">
                   {stage.title}
                 </h3>
-                <p className="font-sans text-xs uppercase tracking-wider text-[#9E98A3] mb-4">
+                <p className="font-sans text-xs uppercase tracking-wider text-[#73503B] mb-4 font-medium">
                   {stage.summary}
                 </p>
-                <ul className="space-y-2 text-xs text-[#E8E6E4] font-light leading-relaxed border-t border-[#350D19]/30 pt-4">
+                <ul className="space-y-2 text-xs text-[#523828] font-normal leading-relaxed border-t border-[#73503B]/20 pt-4">
                   {stage.principles.map((point, pIdx) => (
-                    <li key={pIdx} className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#E24A6F] mt-1.5 flex-shrink-0" />
+                    <li
+                      key={pIdx}
+                      data-reveal="principle-item"
+                      className="flex items-start gap-2 will-change-transform"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58] mt-1.5 flex-shrink-0" />
                       <span>{point}</span>
                     </li>
                   ))}

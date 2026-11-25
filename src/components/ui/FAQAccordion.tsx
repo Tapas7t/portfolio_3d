@@ -44,9 +44,11 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({ items }) => {
         return (
           <div
             key={idx}
+            data-cinematic="card"
+            data-reveal="faq-item"
             className={cn(
-              "border bg-[#100E10] transition-all duration-300",
-              isOpen ? "border-[#581526] shadow-lg shadow-[#350D19]/10" : "border-[#350D19]/40 hover:border-[#581526]/60"
+              "border bg-[#FBF8F3] transition-[border-color,box-shadow] duration-300 will-change-transform",
+              isOpen ? "border-[#461B22] shadow-md" : "border-[#E0D5C1] hover:border-[#461B22]/60"
             )}
           >
             <button
@@ -58,16 +60,16 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({ items }) => {
               onKeyDown={(e) => handleKeyDown(e, idx)}
               aria-expanded={isOpen}
               aria-controls={panelId}
-              className="w-full px-6 py-5 flex items-center justify-between text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526] focus-visible:ring-inset group"
+              className="w-full px-6 py-5 flex items-center justify-between text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] focus-visible:ring-inset group cursor-pointer"
             >
-              <span className="font-serif text-xl sm:text-2xl text-[#F7F5F2] group-hover:text-[#FFFFFF] transition-colors pr-4">
+              <span className="font-serif text-xl sm:text-2xl text-[#461B22] group-hover:text-[#5A232C] transition-colors pr-4">
                 {item.question}
               </span>
-              <div className="p-1 rounded-full border border-[#350D19] group-hover:border-[#581526] transition-colors flex-shrink-0">
+              <div className="p-1 rounded-full border border-[#E0D5C1] group-hover:border-[#461B22] transition-colors flex-shrink-0">
                 <ChevronDown
                   className={cn(
-                    "w-4 h-4 text-[#B9B2B2] transition-transform duration-300",
-                    isOpen && "rotate-180 text-[#FFFFFF]"
+                    "w-4 h-4 text-[#73503B] transition-transform duration-300",
+                    isOpen && "rotate-180 text-[#461B22]"
                   )}
                   aria-hidden="true"
                 />
@@ -80,9 +82,9 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({ items }) => {
               role="region"
               aria-labelledby={buttonId}
               className={cn(
-                "grid transition-all duration-300 ease-in-out px-6 text-[#B9B2B2] text-sm sm:text-base font-light leading-relaxed font-sans",
+                "grid transition-all duration-300 ease-in-out px-6 text-[#523828] text-sm sm:text-base font-normal leading-relaxed font-sans",
                 isOpen
-                  ? "grid-rows-[1fr] opacity-100 pb-6 pt-2 border-t border-[#350D19]/30"
+                  ? "grid-rows-[1fr] opacity-100 pb-6 pt-2 border-t border-[#73503B]/15"
                   : "grid-rows-[0fr] opacity-0 pb-0 pt-0"
               )}
             >

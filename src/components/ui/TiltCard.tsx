@@ -27,7 +27,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
   maxTilt = 6,
   scaleOnHover = 1.018,
   spotlight = true,
-  spotlightColor = 'rgba(226, 74, 111, 0.08)',
+  spotlightColor = 'rgba(200, 138, 88, 0.12)',
   onClick,
   'data-animate': dataAnimate,
 }) => {

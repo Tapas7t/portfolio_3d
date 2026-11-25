@@ -55,13 +55,13 @@ export const SectionLabel: React.FC<SectionLabelProps> = ({
       ref={labelRef}
       data-reveal="label"
       className={cn(
-        "inline-flex items-center gap-3 font-sans text-xs uppercase tracking-[0.2em] text-[#9E98A3] will-change-transform",
+        "inline-flex items-center gap-3 font-sans text-xs uppercase tracking-[0.2em] text-[#73503B] will-change-transform",
         className
       )}
     >
-      <span className="text-[#E24A6F] font-mono font-semibold tracking-wider">[{number}]</span>
-      <span className="w-6 h-px bg-[#581526]/70" aria-hidden="true" />
-      <span className="tracking-[0.22em] text-[#E8E6E4]">{label}</span>
+      <span className="text-[#461B22] font-mono font-semibold tracking-wider">[{number}]</span>
+      <span className="w-6 h-px bg-[#73503B]/30" aria-hidden="true" />
+      <span className="tracking-[0.22em] text-[#523828] font-medium">{label}</span>
     </div>
   )
 }

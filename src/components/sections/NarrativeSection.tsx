@@ -19,30 +19,30 @@ export const NarrativeSection: React.FC = () => {
   return (
     <section
       id="narrative"
-      className="relative py-24 sm:py-36 px-5 sm:px-12 max-w-[1440px] mx-auto border-t border-[#350D19]/40 overflow-hidden scroll-mt-20"
+      className="relative py-24 sm:py-36 px-5 sm:px-12 max-w-[1440px] mx-auto border-t border-[#73503B]/20 overflow-hidden scroll-mt-20 text-[#191615]"
       aria-label="Narrative Statement"
     >
       {/* Decorative ambient backdrop shapes */}
-      <div className="absolute right-8 top-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-[#581526]/10 blur-3xl pointer-events-none" aria-hidden="true" />
-      <div className="absolute left-12 bottom-8 w-64 h-64 rounded-full bg-[#350D19]/20 blur-2xl pointer-events-none" aria-hidden="true" />
+      <div className="absolute right-8 top-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-[#C88A58]/5 blur-3xl pointer-events-none" aria-hidden="true" />
+      <div className="absolute left-12 bottom-8 w-64 h-64 rounded-full bg-[#461B22]/5 blur-2xl pointer-events-none" aria-hidden="true" />
 
       {/* Floating circular editorial badge (Desktop only) */}
       <div 
-        className="absolute right-12 top-16 hidden lg:flex items-center justify-center w-24 h-24 rounded-full border border-[#581526]/50 bg-[#100E10]/80 backdrop-blur-md animate-[spin_20s_linear_infinite]"
+        className="absolute right-12 top-16 hidden lg:flex items-center justify-center w-24 h-24 rounded-full border border-[#E0D5C1] bg-[#FBF8F3]/80 backdrop-blur-md animate-[spin_20s_linear_infinite]"
         aria-hidden="true"
       >
-        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#E8E6E4]">
+        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#73503B]">
           • CONTINUUM •
         </span>
       </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto space-y-10 sm:space-y-12">
+      <div data-animate="narrative-content" className="relative z-10 max-w-5xl mx-auto space-y-10 sm:space-y-12 will-change-transform">
         <div ref={narrativeHeaderRef} className="space-y-6">
           <SectionLabel number="02" label="Narrative / Mindset" />
 
           {/* Large Editorial Statement with Line-by-Line Reveal */}
           <div data-animate="narrative-headline" className="space-y-5 sm:space-y-6 will-change-transform">
-            <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-[#F7F5F2] font-normal leading-[1.05] tracking-tight break-words">
+            <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-[#461B22] font-normal leading-[1.05] tracking-tight break-words">
               <span className="block overflow-hidden py-0.5">
                 <span
                   data-reveal="line"
@@ -54,7 +54,7 @@ export const NarrativeSection: React.FC = () => {
               <span className="block overflow-hidden py-0.5">
                 <span
                   data-reveal="line"
-                  className="italic text-[#E8E6E4] inline-block underline decoration-[#E24A6F] decoration-1 underline-offset-8 will-change-transform"
+                  className="italic text-[#5A232C] inline-block underline decoration-[#C88A58] decoration-1 underline-offset-8 will-change-transform"
                 >
                   ideas into experiences.
                 </span>
@@ -62,7 +62,7 @@ export const NarrativeSection: React.FC = () => {
             </h2>
             <p
               data-reveal="paragraph"
-              className="font-sans text-sm sm:text-lg md:text-xl text-[#9E98A3] font-light max-w-3xl leading-relaxed will-change-transform"
+              className="font-sans text-sm sm:text-lg md:text-xl text-[#523828] font-normal max-w-3xl leading-relaxed will-change-transform"
             >
               {siteConfig.developer.narrativeStatement}
             </p>
@@ -96,13 +96,13 @@ export const NarrativeSection: React.FC = () => {
               <TiltCard
                 maxTilt={6}
                 scaleOnHover={1.02}
-                spotlightColor="rgba(226, 74, 111, 0.09)"
+                spotlightColor="rgba(200, 138, 88, 0.10)"
                 data-animate="narrative-card"
-                className="h-full p-6 border border-[#350D19]/60 bg-gradient-to-b from-[#100E10] to-[#160B11]/70 space-y-3 transition-colors hover:border-[#581526]"
+                className="h-full p-6 border border-[#E0D5C1] bg-[#FBF8F3] space-y-3 transition-colors hover:border-[#461B22] shadow-sm hover:shadow-md"
               >
-                <span className="font-mono text-xs text-[#E24A6F] font-semibold">{card.num}</span>
-                <h3 className="font-serif italic text-2xl text-[#F7F5F2]">{card.title}</h3>
-                <p className="font-sans text-xs sm:text-sm text-[#9E98A3] leading-relaxed font-light">
+                <span className="font-mono text-xs text-[#C88A58] font-semibold">{card.num}</span>
+                <h3 className="font-serif italic text-2xl text-[#461B22]">{card.title}</h3>
+                <p className="font-sans text-xs sm:text-sm text-[#523828] leading-relaxed font-normal">
                   {card.desc}
                 </p>
               </TiltCard>

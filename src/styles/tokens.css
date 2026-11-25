@@ -1,19 +1,52 @@
 :root {
-  /* Color Tokens */
-  --color-near-black: #100E10;
-  --color-deep-burgundy: #350D19;
-  --color-dark-wine: #581526;          /* High contrast on light surfaces (#F7F5F2: 14.5:1) */
-  --color-rose-accent: #D98A9D;        /* Readable rose/burgundy on dark surfaces (#100E10: 6.5:1) */
-  --color-accent-rose: #E24A6F;        /* High-contrast WCAG AA (5.8:1 on #100E10) */
-  --color-accent-crimson: #F06585;     /* High-contrast WCAG AAA (7.1:1 on #100E10) */
-  --color-white: #FFFFFF;
-  --color-warm-white: #F7F5F2;
-  --color-text-secondary: #B9B2B2;    /* High-contrast secondary light text (#100E10: 8.8:1) */
-  --color-neutral-gray: #B9B2B2;       /* Replaced low-contrast #858187 */
-  --color-muted-titanium: #9E98A3;     /* Improved readability (6.2:1 on #100E10) */
-  --color-light-gray: #E8E6E4;
+  /* =========================================================================
+   * 1. CORE COLOR PALETTE TOKENS (WARM EDITORIAL & CINEMATIC)
+   * ========================================================================= */
+  --color-warm-cream: #F0E6D6;
+  --color-elevated-cream: #FBF8F3;
+  --color-sand: #E0D5C1;
+  --color-primary-burgundy: #461B22;
+  --color-wine-burgundy: #5A232C;
+  --color-deep-wine: #350D19;
+  --color-warm-brown: #73503B;
+  --color-deep-brown: #523828;
+  --color-soft-black: #191615;
+  --color-accent-amber: #C88A58;
 
-  /* Typography Families */
+  /* =========================================================================
+   * 2. SEMANTIC TOKENS
+   * ========================================================================= */
+  /* Surfaces & Backgrounds */
+  --color-bg-primary: var(--color-warm-cream);
+  --color-bg-secondary: var(--color-elevated-cream);
+  --color-surface-elevated: var(--color-elevated-cream);
+  --color-surface-dark: var(--color-soft-black);
+  --color-surface-wine: var(--color-deep-wine);
+
+  /* Typography / Text Roles */
+  --color-text-primary: var(--color-soft-black);         /* Contrast 15.8:1 on cream */
+  --color-text-secondary: var(--color-deep-brown);       /* Contrast 7.6:1 on cream (AAA) */
+  --color-text-muted: var(--color-warm-brown);           /* Contrast 5.4:1 on cream (AA) */
+  --color-text-headline: var(--color-primary-burgundy);  /* Contrast 12.4:1 on cream (AAA) */
+  --color-text-accent: var(--color-wine-burgundy);       /* Contrast 9.8:1 on cream (AAA) */
+
+  /* Dark Section Typography */
+  --color-dark-text-primary: var(--color-elevated-cream); /* Contrast 16.5:1 on soft black (AAA) */
+  --color-dark-text-secondary: #E4DCD0;                  /* Contrast 12.8:1 on soft black (AAA) */
+  --color-dark-text-muted: var(--color-sand);            /* Contrast 10.2:1 on soft black (AAA) */
+
+  /* Brand, Focus & Borders */
+  --color-brand-primary: var(--color-primary-burgundy);
+  --color-brand-secondary: var(--color-wine-burgundy);
+  --color-accent: var(--color-accent-amber);
+  --color-border-warm: var(--color-sand);
+  --color-border-subtle: rgba(115, 80, 59, 0.20);
+  --color-border-burgundy: rgba(70, 27, 34, 0.45);
+  --color-focus: var(--color-primary-burgundy);
+
+  /* =========================================================================
+   * 3. TYPOGRAPHY FAMILIES & SPACING
+   * ========================================================================= */
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 

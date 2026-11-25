@@ -27,9 +27,9 @@ export interface MetallicArrowProps {
  */
 export const MetallicArrow: React.FC<MetallicArrowProps> = ({
   scale = 1,
-  accentColor = '#581526',
+  accentColor = '#461B22',
   chromeColor = '#FFFFFF',
-  titaniumColor = '#161418',
+  titaniumColor = '#191615',
   idleSpin = false,
   spinSpeed = 0.5,
 }) => {
@@ -199,7 +199,7 @@ export const MetallicArrow: React.FC<MetallicArrowProps> = ({
           <torusGeometry args={[0.025, 0.005, 16, 32]} />
           <meshPhysicalMaterial
             color={accentColor}
-            emissive="#350D19"
+            emissive="#2C0D13"
             emissiveIntensity={0.5}
             metalness={0.92}
             roughness={0.15}
@@ -235,7 +235,7 @@ export const MetallicArrow: React.FC<MetallicArrowProps> = ({
           <torusGeometry args={[0.026, 0.004, 16, 32]} />
           <meshPhysicalMaterial
             color={accentColor}
-            emissive="#350D19"
+            emissive="#2C0D13"
             emissiveIntensity={0.5}
             metalness={0.92}
             roughness={0.15}
@@ -247,7 +247,7 @@ export const MetallicArrow: React.FC<MetallicArrowProps> = ({
           <torusGeometry args={[0.026, 0.004, 16, 32]} />
           <meshPhysicalMaterial
             color={accentColor}
-            emissive="#350D19"
+            emissive="#2C0D13"
             emissiveIntensity={0.5}
             metalness={0.92}
             roughness={0.15}
@@ -263,7 +263,7 @@ export const MetallicArrow: React.FC<MetallicArrowProps> = ({
           <torusGeometry args={[0.026, 0.004, 16, 32]} />
           <meshPhysicalMaterial
             color={accentColor}
-            emissive="#350D19"
+            emissive="#2C0D13"
             emissiveIntensity={0.5}
             metalness={0.92}
             roughness={0.15}
@@ -356,7 +356,7 @@ export const MetallicArrow: React.FC<MetallicArrowProps> = ({
           <torusGeometry args={[0.022, 0.004, 16, 32]} />
           <meshPhysicalMaterial
             color={accentColor}
-            emissive="#350D19"
+            emissive="#2C0D13"
             emissiveIntensity={0.6}
             metalness={0.92}
             roughness={0.14}

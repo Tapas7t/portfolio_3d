@@ -49,7 +49,7 @@ const ArrowSlipstream: React.FC<{ tier: ViewportTier }> = ({ tier }) => {
       </bufferGeometry>
       <pointsMaterial
         size={tier === 'mobile' ? 0.025 : 0.035}
-        color="#E8305A"
+        color="#C88A58"
         transparent
         opacity={0}
         blending={THREE.AdditiveBlending}
@@ -92,9 +92,9 @@ const AtmosphericDust: React.FC<{ tier: ViewportTier }> = ({ tier }) => {
       </bufferGeometry>
       <pointsMaterial
         size={0.035}
-        color="#721D32"
+        color="#5A232C"
         transparent
-        opacity={tier === 'mobile' ? 0.25 : 0.35}
+        opacity={tier === 'mobile' ? 0.22 : 0.30}
         blending={THREE.AdditiveBlending}
         sizeAttenuation
       />
@@ -112,6 +112,7 @@ const AtmosphericDust: React.FC<{ tier: ViewportTier }> = ({ tier }) => {
 export const ArrowJourneyController: React.FC = () => {
   const arrowRef = useRef<THREE.Group>(null)
   const targetGroupRef = useRef<THREE.Group>(null)
+  const specularLightRef = useRef<THREE.PointLight>(null)
   const prefersReducedMotion = useReducedMotion()
   const { size } = useThree()
 
@@ -128,6 +129,8 @@ export const ArrowJourneyController: React.FC = () => {
 
   // Smoothed internal progress for silky, non-stuttering motion
   const smoothedProgress = useRef(0)
+  const smoothedIntroScroll = useRef(0)
+  const introEntranceTime = useRef(0)
   const targetImpactRef = useRef(0)
 
   // Camera tracking vectors
@@ -139,6 +142,7 @@ export const ArrowJourneyController: React.FC = () => {
 
   useFrame((state, delta) => {
     const rawTarget = prefersReducedMotion ? 0 : globalFlightScroll.progress
+    const rawIntroTarget = prefersReducedMotion ? 1.0 : globalFlightScroll.introProgress
 
     // Track smoothed mouse for hero depth on non-touch devices
     if (!prefersReducedMotion && tier === 'desktop' && rawTarget < 0.08) {
@@ -156,37 +160,101 @@ export const ArrowJourneyController: React.FC = () => {
       )
     }
 
-    // High-responsiveness damping
+    // High-responsiveness damping for scroll signals
     smoothedProgress.current = THREE.MathUtils.damp(
       smoothedProgress.current,
       rawTarget,
       8.0,
       delta
     )
+    smoothedIntroScroll.current = THREE.MathUtils.damp(
+      smoothedIntroScroll.current,
+      rawIntroTarget,
+      7.0,
+      delta
+    )
 
     const u = smoothedProgress.current
+    const introS = smoothedIntroScroll.current
 
     // Evaluate 3D Spline Path at current progress using active viewport tier
     const evalData = evaluateFlightPath(u, tier)
     targetImpactRef.current = evalData.impactProgress
 
-    // Subtle idle floating in hero (fades out as scroll starts)
-    const idleWeight = Math.max(0, 1 - u * 15) // Active only when u < 0.067
-    const idleHoverY = Math.sin(state.clock.elapsedTime * 1.5) * 0.02 * idleWeight
-    const idleHoverRotX = Math.cos(state.clock.elapsedTime * 1.2) * 0.015 * idleWeight
+    // ------------------------------------------------------------------------
+    // PRE-FLIGHT MOTION LAYER (SCENE 00: ARRIVAL, HOLD, SCROLL LAUNCH & HANDOFF)
+    // ------------------------------------------------------------------------
 
-    // Update Arrow Transform
+    // Phase 1: Initial Arrival Entrance (Glide smoothly into frame along flight vector over first 1.8s)
+    if (!prefersReducedMotion) {
+      introEntranceTime.current += delta
+    }
+    const arrivalT = prefersReducedMotion ? 1.0 : Math.min(1.0, introEntranceTime.current / 1.8)
+    const arrivalEase = 1 - Math.pow(1 - arrivalT, 3)
+
+    // Arrives smoothly along the flight tangent from the rear-upward aerodynamic corridor
+    const arrivalGlideOffset = evalData.arrowTangent.clone().multiplyScalar(-0.50 * (1 - arrivalEase))
+
+    // Phase 2: Cinematic Hold & Anticipation Breathing
+    // Active during Scene 00 (introS < 0.8), blends out as user scrolls toward Hero
+    const introIdleWeight = prefersReducedMotion
+      ? 0
+      : Math.max(0, 1 - introS * 1.25) * arrivalEase
+    const idleHoverY = Math.sin(state.clock.elapsedTime * 1.1) * 0.020 * introIdleWeight
+    const idleHoverRotX = Math.cos(state.clock.elapsedTime * 0.85) * 0.010 * introIdleWeight
+    const idleHoverRotZ = Math.sin(state.clock.elapsedTime * 0.70) * 0.008 * introIdleWeight
+
+    // Subtle metallic highlight shift on specular point light
+    if (specularLightRef.current && !prefersReducedMotion) {
+      specularLightRef.current.intensity = 0.85 + Math.sin(state.clock.elapsedTime * 1.2) * 0.25 * introIdleWeight
+      specularLightRef.current.position.x = Math.cos(state.clock.elapsedTime * 0.6) * 0.35 * introIdleWeight
+      specularLightRef.current.position.y = 0.15 + Math.sin(state.clock.elapsedTime * 0.8) * 0.15 * introIdleWeight
+    }
+
+    // Phase 3 & 4: Tangent-Aligned Launch & Seamless Spline Handoff
+    // In Scene 00, arrow is drawn back along -Tangent (like a drawn bowstring).
+    // As user scrolls, it accelerates strictly FORWARD along its tangent into Hero stance (P0, Q0).
+    // Lateral camera panning is eliminated to guarantee zero sideways slide or crab-walking on screen.
+    const d_draw = tier === 'mobile' ? 0.18 : tier === 'tablet' ? 0.22 : 0.28
+    const launchT = prefersReducedMotion
+      ? introS
+      : THREE.MathUtils.smoothstep(introS, 0.0, 1.0)
+
+    // Linear draw-back offset along tangent vanishes completely when launchT = 1.0 (at Hero)
+    const launchPosOffset = evalData.arrowTangent.clone().multiplyScalar(-d_draw * (1 - launchT))
+
+    // Subtle aerodynamic anticipation pitch along heading
+    const launchPitch = !prefersReducedMotion
+      ? Math.sin(launchT * Math.PI) * 0.04
+      : 0
+
+    // Poised Intro orientation: subtle aerodynamic attitude in Scene 00
+    // Blends to strictly 0 at Hero so arrow matches spline orientation exactly
+    const introEuler = new THREE.Euler(
+      -0.03 * (1 - launchT) + launchPitch + idleHoverRotX,
+      -0.04 * (1 - launchT),
+      idleHoverRotZ
+    )
+    const introQuatOffset = new THREE.Quaternion().setFromEuler(introEuler)
+
+    // Update Arrow Transform (Single Authority)
     if (arrowRef.current) {
+      // 1. Position = evalData.arrowPosition + launchPosOffset + arrivalGlideOffset + idle hover
       arrowRef.current.position.copy(evalData.arrowPosition)
+      arrowRef.current.position.add(launchPosOffset)
+      arrowRef.current.position.add(arrivalGlideOffset)
       arrowRef.current.position.y += idleHoverY
 
+      // 2. Quaternion = evalData.arrowQuaternion * pre-flight rotation
       arrowRef.current.quaternion.copy(evalData.arrowQuaternion)
+      arrowRef.current.quaternion.multiply(introQuatOffset)
 
-      // Apply subtle mouse tilt in hero (desktop only)
-      if (tier === 'desktop' && idleWeight > 0.01) {
+      // 3. Subtle desktop mouse tilt in Scene 00 and Hero
+      if (tier === 'desktop' && !prefersReducedMotion && (introIdleWeight > 0.01 || u < 0.08)) {
+        const mouseTiltWeight = Math.max(introIdleWeight, Math.max(0, 1 - u * 15))
         const tiltEuler = new THREE.Euler(
-          idleHoverRotX + mouseTilt.current.y * idleWeight,
-          mouseTilt.current.x * idleWeight,
+          mouseTilt.current.y * 0.12 * mouseTiltWeight,
+          mouseTilt.current.x * 0.18 * mouseTiltWeight,
           0
         )
         const tiltQuat = new THREE.Quaternion().setFromEuler(tiltEuler)
@@ -209,9 +277,17 @@ export const ArrowJourneyController: React.FC = () => {
     }
 
     // Update Cinematic Pursuit Camera
+    // In Scene 00, camera maintains stable horizontal alignment (ZERO lateral X offset)
+    // with subtle depth breathing along Z, completely eliminating sideways slide artifacts.
     if (!prefersReducedMotion) {
-      currentCamPos.current.lerp(evalData.cameraPosition, 0.14)
-      currentLookAt.current.lerp(evalData.cameraLookAt, 0.14)
+      const depthOffset = (tier === 'mobile' ? 0.10 : tier === 'tablet' ? 0.12 : 0.15) * (1 - launchT)
+      const targetCamPos = evalData.cameraPosition.clone()
+      targetCamPos.z += depthOffset
+
+      const targetCamLookAt = evalData.cameraLookAt
+
+      currentCamPos.current.lerp(targetCamPos, 0.14)
+      currentLookAt.current.lerp(targetCamLookAt, 0.14)
 
       state.camera.position.copy(currentCamPos.current)
       state.camera.lookAt(currentLookAt.current)
@@ -233,8 +309,8 @@ export const ArrowJourneyController: React.FC = () => {
       {/* 2. The Persistent 3D Metallic Arrow & Trailing Slipstream */}
       <group ref={arrowRef}>
         <MetallicArrow scale={arrowScale} />
-        {/* Dynamic Specular Point Light moving with arrow */}
-        <pointLight color="#E8305A" intensity={1.3} distance={3.2} />
+        {/* Dynamic Specular Point Light moving with arrow and shifting during Scene 00 */}
+        <pointLight ref={specularLightRef} color="#C88A58" intensity={0.9} distance={3.2} />
         {/* Aerodynamic slipstream during active flight */}
         {!prefersReducedMotion && (
           <ArrowSlipstream tier={tier} />

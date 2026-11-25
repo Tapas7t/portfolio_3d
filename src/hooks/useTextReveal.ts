@@ -16,13 +16,15 @@ export interface UseTextRevealOptions {
   paragraphDelay?: number
   /** Whether the trigger runs once or bidirectional (default: false) */
   once?: boolean
+  /** Visual reveal choreography style (default: 'mask') */
+  style?: 'mask' | 'fade-up' | 'scale-settle'
 }
 
 /**
  * useTextReveal
  * 
  * Reusable GSAP ScrollTrigger hook for line-by-line heading reveals,
- * subtle section label upward fades, and delayed paragraph entrances.
+ * subtle section label upward fades, horizontal rule draws, and delayed paragraph entrances.
  * Fully integrated with Lenis smooth scroll and respects prefers-reduced-motion.
  */
 export function useTextReveal<T extends HTMLElement = HTMLDivElement>(
@@ -37,6 +39,7 @@ export function useTextReveal<T extends HTMLElement = HTMLDivElement>(
     stagger = 0.12,
     paragraphDelay = 0.18,
     once = false,
+    style = 'mask',
   } = options
 
   useEffect(() => {
@@ -48,23 +51,35 @@ export function useTextReveal<T extends HTMLElement = HTMLDivElement>(
     // Accessibility: Immediately reveal text if user prefers reduced motion
     if (prefersReducedMotion) {
       const labels = el.querySelectorAll('[data-reveal="label"]')
+      const rules = el.querySelectorAll('[data-reveal="rule"]')
       const lines = el.querySelectorAll('[data-reveal="line"]')
       const paragraphs = el.querySelectorAll('[data-reveal="paragraph"]')
+      const targets = [...labels, ...rules, ...lines, ...paragraphs]
 
-      gsap.set([...labels, ...lines, ...paragraphs], {
-        opacity: 1,
-        y: 0,
-        yPercent: 0,
-        clearProps: 'transform,opacity',
-      })
+      if (targets.length > 0) {
+        gsap.set(targets, {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          scaleX: 1,
+          yPercent: 0,
+          clearProps: 'transform,opacity',
+        })
+      }
+      return
+    }
+
+    const labels = el.querySelectorAll<HTMLElement>('[data-reveal="label"]')
+    const rules = el.querySelectorAll<HTMLElement>('[data-reveal="rule"]')
+    const lines = el.querySelectorAll<HTMLElement>('[data-reveal="line"]')
+    const paragraphs = el.querySelectorAll<HTMLElement>('[data-reveal="paragraph"]')
+
+    // Avoid initializing empty ScrollTrigger timeline if container has no marked text targets
+    if (labels.length === 0 && rules.length === 0 && lines.length === 0 && paragraphs.length === 0) {
       return
     }
 
     const ctx = gsap.context(() => {
-      const labels = el.querySelectorAll<HTMLElement>('[data-reveal="label"]')
-      const lines = el.querySelectorAll<HTMLElement>('[data-reveal="line"]')
-      const paragraphs = el.querySelectorAll<HTMLElement>('[data-reveal="paragraph"]')
-
       // Master timeline controlled by ScrollTrigger
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -91,26 +106,74 @@ export function useTextReveal<T extends HTMLElement = HTMLDivElement>(
         )
       }
 
-      // 2. Heading Lines: masked line-by-line reveal from yPercent: 110%
-      if (lines.length > 0) {
+      // 2. Horizontal Rules: progressive scaleX draw from left
+      if (rules.length > 0) {
         tl.fromTo(
-          lines,
-          { yPercent: 110, opacity: 0 },
+          rules,
+          { scaleX: 0, opacity: 0.3, transformOrigin: 'left center' },
           {
-            yPercent: 0,
+            scaleX: 1,
             opacity: 1,
-            duration: 0.85,
-            ease: 'power3.out',
-            stagger,
+            duration: 0.75,
+            ease: 'power2.out',
+            stagger: 0.1,
           },
-          labels.length > 0 ? 0.08 : 0
+          0.04
         )
       }
 
-      // 3. Supporting Paragraphs: slight delay, gentle 16px upward rise
+      // 3. Heading Lines: choreographed by style ('mask', 'fade-up', 'scale-settle')
+      if (lines.length > 0) {
+        const lineStartTime = (labels.length > 0 || rules.length > 0) ? 0.08 : 0
+
+        if (style === 'fade-up') {
+          tl.fromTo(
+            lines,
+            { opacity: 0, y: 32 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              ease: 'power2.out',
+              stagger,
+            },
+            lineStartTime
+          )
+        } else if (style === 'scale-settle') {
+          tl.fromTo(
+            lines,
+            { opacity: 0, scale: 0.96, y: 22 },
+            {
+              opacity: 1,
+              scale: 1,
+              y: 0,
+              duration: 0.85,
+              ease: 'power2.out',
+              stagger,
+            },
+            lineStartTime
+          )
+        } else {
+          // Default: masked line-by-line reveal from yPercent: 110%
+          tl.fromTo(
+            lines,
+            { yPercent: 110, opacity: 0 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.85,
+              ease: 'power3.out',
+              stagger,
+            },
+            lineStartTime
+          )
+        }
+      }
+
+      // 4. Supporting Paragraphs: slight delay, gentle 16px upward rise
       if (paragraphs.length > 0) {
         const paragraphStartTime = lines.length > 0
-          ? (labels.length > 0 ? 0.08 : 0) + paragraphDelay + (lines.length - 1) * (stagger * 0.5)
+          ? ((labels.length > 0 || rules.length > 0) ? 0.08 : 0) + paragraphDelay + (lines.length - 1) * (stagger * 0.5)
           : 0.15
 
         tl.fromTo(
@@ -131,7 +194,7 @@ export function useTextReveal<T extends HTMLElement = HTMLDivElement>(
     return () => {
       ctx.revert()
     }
-  }, [prefersReducedMotion, start, toggleActions, stagger, paragraphDelay, once])
+  }, [prefersReducedMotion, start, toggleActions, stagger, paragraphDelay, once, style])
 
   return containerRef
 }

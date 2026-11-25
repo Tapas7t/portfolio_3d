@@ -9,6 +9,7 @@ import { SiteHeader } from './components/layout/SiteHeader'
 import { FloatingNavigation } from './components/navigation/FloatingNavigation'
 import { SiteFooter } from './components/layout/SiteFooter'
 
+import { IntroSection } from './components/sections/IntroSection'
 import { HeroSection } from './components/sections/HeroSection'
 import { NarrativeSection } from './components/sections/NarrativeSection'
 import { AboutSection } from './components/sections/AboutSection'
@@ -35,7 +36,7 @@ export function App() {
   }, [prefersReducedMotion])
 
   return (
-    <div className="min-h-screen bg-[#100E10] text-[#F7F5F2] selection:bg-[#581526] selection:text-[#FFFFFF] relative">
+    <div className="min-h-screen bg-gradient-to-b from-[#F0E6D6] via-[#F0E6D6] via-[85%] to-[#191615] text-[#191615] selection:bg-[#461B22] selection:text-[#FBF8F3] relative">
       {/* Persistent Full-Page 3D Background Canvas (Single Unified Canvas) */}
       <PersistentSceneContainer />
 
@@ -47,6 +48,9 @@ export function App() {
 
       {/* Main Semantic Page Flow */}
       <main id="content" className="relative z-10 flex flex-col">
+        {/* 00. Scene 00: 3D Arrow Prologue (Arrow-Only Intro) */}
+        <IntroSection />
+
         {/* 01. Hero Section */}
         <HeroSection />
 
@@ -59,14 +63,14 @@ export function App() {
         {/* 04. Services & Capabilities (Central Visual Core) */}
         <ServicesSection />
 
-        {/* 05. Selected Projects Showcase (Parallax & Image Reveal) */}
-        <ProjectsSection />
-
-        {/* 06. Engineering Philosophy (Staggered Steps) */}
+        {/* 05. Engineering Philosophy (Staggered Steps) */}
         <PhilosophySection />
 
-        {/* 07. Technical Facts & Ruled Columns */}
+        {/* 06. Technical Facts & Ruled Columns */}
         <TechnicalFactsSection />
+
+        {/* 07. Selected Projects Showcase (Parallax & Image Reveal) */}
+        <ProjectsSection />
 
         {/* 08. Accessible FAQ Accordion */}
         <FAQSection />

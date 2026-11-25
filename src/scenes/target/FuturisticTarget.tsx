@@ -35,8 +35,8 @@ export const FuturisticTarget: React.FC<FuturisticTargetProps> = ({
   rotation = [0, 0, 0],
   impactProgress = 0,
   idleRotation = true,
-  coreColor = '#581526',
-  titaniumColor = '#18161B',
+  coreColor = '#461B22',
+  titaniumColor = '#191615',
   chromeColor = '#FFFFFF',
 }) => {
   const rootGroupRef = useRef<THREE.Group>(null)
@@ -127,7 +127,7 @@ export const FuturisticTarget: React.FC<FuturisticTargetProps> = ({
       }),
       coreBurgundy: new THREE.MeshPhysicalMaterial({
         color: coreColor,
-        emissive: '#4D1222',
+        emissive: '#2C0D13',
         emissiveIntensity: 0.5,
         roughness: 0.15,
         metalness: 0.85,
@@ -142,7 +142,7 @@ export const FuturisticTarget: React.FC<FuturisticTargetProps> = ({
         roughness: 0.2,
       }),
       shockwave: new THREE.MeshBasicMaterial({
-        color: '#D44265',
+        color: '#C88A58',
         transparent: true,
         opacity: 0,
         side: THREE.DoubleSide,
@@ -201,7 +201,7 @@ export const FuturisticTarget: React.FC<FuturisticTargetProps> = ({
         <pointLight
           ref={coreLightRef}
           position={[0, 0, 0.15]}
-          color="#E8305A"
+          color="#C88A58"
           intensity={1.2}
           distance={5.0}
         />
