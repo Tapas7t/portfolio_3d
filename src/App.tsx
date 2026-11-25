@@ -47,7 +47,7 @@ export function App() {
       <FloatingNavigation />
 
       {/* Main Semantic Page Flow */}
-      <main id="content" className="relative z-10 flex flex-col">
+      <main id="content" className="relative flex flex-col">
         {/* 00. Scene 00: 3D Arrow Prologue (Arrow-Only Intro) */}
         <IntroSection />
 

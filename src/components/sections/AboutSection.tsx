@@ -89,34 +89,34 @@ export const AboutSection: React.FC = () => {
               ref={pillarsRef}
               className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 sm:pt-8 border-t border-[#73503B]/20"
             >
-              <div data-reveal="card" className="group space-y-2 will-change-transform p-3 -m-3 rounded border border-transparent hover:border-[#E0D5C1] hover:bg-[#FBF8F3] transition-all duration-300 hover:-translate-y-0.5 shadow-none hover:shadow-sm">
+              <div data-reveal="card" className="group space-y-2 will-change-transform p-4 rounded border border-[#E0D5C1]/60 bg-[#FBF8F3]/60 hover:border-[#461B22] hover:bg-[#FBF8F3] transition-all duration-300 hover:-translate-y-0.5 shadow-none hover:shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs text-[#461B22] font-semibold">[ 01 / FRONTEND ]</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58] transition-colors" />
                 </div>
-                <h4 className="font-serif italic text-xl text-[#461B22] group-hover:text-[#5A232C] transition-colors">Interface Precision</h4>
+                <h3 className="font-serif italic text-xl text-[#461B22] group-hover:text-[#5A232C] transition-colors">Interface Precision</h3>
                 <p className="text-xs text-[#523828] leading-relaxed font-normal">
                   React, Next.js, and TypeScript architectures centered around responsive state, layout stability, and accessibility.
                 </p>
               </div>
 
-              <div data-reveal="card" className="group space-y-2 will-change-transform p-3 -m-3 rounded border border-transparent hover:border-[#E0D5C1] hover:bg-[#FBF8F3] transition-all duration-300 hover:-translate-y-0.5 shadow-none hover:shadow-sm">
+              <div data-reveal="card" className="group space-y-2 will-change-transform p-4 rounded border border-[#E0D5C1]/60 bg-[#FBF8F3]/60 hover:border-[#461B22] hover:bg-[#FBF8F3] transition-all duration-300 hover:-translate-y-0.5 shadow-none hover:shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs text-[#461B22] font-semibold">[ 02 / BACKEND ]</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58] transition-colors" />
                 </div>
-                <h4 className="font-serif italic text-xl text-[#461B22] group-hover:text-[#5A232C] transition-colors">Dependable Core</h4>
+                <h3 className="font-serif italic text-xl text-[#461B22] group-hover:text-[#5A232C] transition-colors">Dependable Core</h3>
                 <p className="text-xs text-[#523828] leading-relaxed font-normal">
                   Node.js and Express REST APIs with predictable validation, normalized MongoDB/SQLite models, and explicit security rules.
                 </p>
               </div>
 
-              <div data-reveal="card" className="group space-y-2 will-change-transform p-3 -m-3 rounded border border-transparent hover:border-[#E0D5C1] hover:bg-[#FBF8F3] transition-all duration-300 hover:-translate-y-0.5 shadow-none hover:shadow-sm">
+              <div data-reveal="card" className="group space-y-2 will-change-transform p-4 rounded border border-[#E0D5C1]/60 bg-[#FBF8F3]/60 hover:border-[#461B22] hover:bg-[#FBF8F3] transition-all duration-300 hover:-translate-y-0.5 shadow-none hover:shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs text-[#461B22] font-semibold">[ 03 / AI ]</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58] transition-colors" />
                 </div>
-                <h4 className="font-serif italic text-xl text-[#461B22] group-hover:text-[#5A232C] transition-colors">Intelligent Utility</h4>
+                <h3 className="font-serif italic text-xl text-[#461B22] group-hover:text-[#5A232C] transition-colors">Intelligent Utility</h3>
                 <p className="text-xs text-[#523828] leading-relaxed font-normal">
                   Integrating Python/FastAPI workflows and LLM reasoning into practical software that saves users genuine time.
                 </p>

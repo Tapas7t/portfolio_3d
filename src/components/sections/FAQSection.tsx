@@ -7,24 +7,22 @@ import { useCinematicSectionTransition } from '../../hooks/useCinematicSectionTr
 
 export const FAQSection: React.FC = () => {
   const sectionRef = useCinematicSectionTransition<HTMLElement>({
-    start: 'top 85%',
-    end: 'top 15%',
-    headingScale: 1.45,
+    visibilityFirst: true,
+    headingScale: 1.25,
     headingOrigin: 'left center',
     entranceStyle: 'accordion',
     cardSelector: '[data-cinematic="card"]',
     headerSelector: '[data-cinematic="header"]',
     titleSelector: '[data-cinematic="title"]',
     subtitleSelector: '[data-cinematic="subtitle"]',
-    scrub: 0.8,
+    motionScale: 0.85,
   })
 
   return (
     <section 
       id="faq" 
       ref={sectionRef}
-      data-animate="faq-surface"
-      className="py-24 sm:py-36 px-5 sm:px-12 max-w-[1440px] mx-auto border-t border-[#73503B]/20 scroll-mt-20 overflow-hidden text-[#191615] will-change-transform"
+      className="py-24 sm:py-32 px-5 sm:px-12 max-w-[1440px] mx-auto border-t border-[#73503B]/20 scroll-mt-20 overflow-hidden text-[#191615] will-change-transform"
       aria-label="Frequently Asked Questions"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">

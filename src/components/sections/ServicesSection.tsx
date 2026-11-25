@@ -7,16 +7,17 @@ import { ArrowUpRight } from 'lucide-react'
 
 export const ServicesSection: React.FC = () => {
   const sectionRef = useCinematicSectionTransition<HTMLElement>({
-    start: 'top 85%',
-    end: 'top 15%',
-    headingScale: 1.75,
+    start: 'top 75%',
+    end: 'bottom 45%',
+    headingScale: 1.45,
     headingOrigin: 'left center',
     entranceStyle: 'stagger-depth',
     cardSelector: '[data-cinematic="card"]',
     headerSelector: '[data-cinematic="header"]',
     titleSelector: '[data-cinematic="title"]',
     subtitleSelector: '[data-cinematic="subtitle"]',
-    scrub: 0.8,
+    scrub: 1.0,
+    motionScale: 1.1,
   })
 
   return (
@@ -55,8 +56,8 @@ export const ServicesSection: React.FC = () => {
           aria-label="Central Architectural Core"
         >
           {/* Inner Geometric Rings */}
-          <div className="w-40 h-40 sm:w-56 sm:h-56 rounded-full border border-[#C88A58]/30 flex items-center justify-center animate-[spin_25s_linear_infinite]">
-            <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-[#E0D5C1]/40 border-dashed animate-[spin_18s_linear_infinite_reverse]" />
+          <div className="w-40 h-40 sm:w-56 sm:h-56 rounded-full border border-[#C88A58]/30 flex items-center justify-center animate-[spin_25s_linear_infinite] motion-reduce:animate-none">
+            <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-[#E0D5C1]/40 border-dashed animate-[spin_18s_linear_infinite_reverse] motion-reduce:animate-none" />
           </div>
           
           {/* Central Emblem */}

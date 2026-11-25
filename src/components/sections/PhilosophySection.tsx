@@ -7,9 +7,9 @@ import { useCinematicSectionTransition } from '../../hooks/useCinematicSectionTr
 
 export const PhilosophySection: React.FC = () => {
   const sectionRef = useCinematicSectionTransition<HTMLElement>({
-    start: 'top 85%',
-    end: 'top 15%',
-    headingScale: 1.55,
+    start: 'top 75%',
+    end: 'bottom 45%',
+    headingScale: 1.35,
     headingOrigin: 'left center',
     entranceStyle: 'alternating',
     cardSelector: '[data-cinematic="card"]',
@@ -17,7 +17,8 @@ export const PhilosophySection: React.FC = () => {
     titleSelector: '[data-cinematic="title"]',
     subtitleSelector: '[data-cinematic="subtitle"]',
     layeredChildrenSelector: '[data-reveal="principle-item"]',
-    scrub: 0.9,
+    scrub: 1.0,
+    motionScale: 1.0,
   })
 
   return (
@@ -45,7 +46,7 @@ export const PhilosophySection: React.FC = () => {
       </div>
 
       {/* 5 Sequential Philosophy Stages with Restrained Alternating Entrance */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
         {philosophyConfig.map((stage) => (
           <div
             key={stage.number}

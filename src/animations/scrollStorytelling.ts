@@ -141,22 +141,8 @@ export function initScrollStorytelling(prefersReducedMotion = false) {
     // -------------------------------------------------------------
     // 7. PROJECTS TO FAQ (CALM EDITORIAL SURFACE)
     // -------------------------------------------------------------
-    const faqTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: '#faq',
-        start: 'top 88%',
-        end: 'top 45%',
-        scrub: 1.0,
-      },
-    })
-
-    if (document.querySelector('[data-animate="faq-surface"]')) {
-      faqTl.fromTo(
-        '[data-animate="faq-surface"]',
-        { opacity: 0.85, y: 18 },
-        { opacity: 1.0, y: 0, ease: 'power2.out' }
-      )
-    }
+    // FAQ heading and accordion entrance is orchestrated natively inside FAQSection
+    // via useCinematicSectionTransition in visibility-first mode.
 
     // -------------------------------------------------------------
     // 8. FAQ TO CONTACT (WARM CREAM -> DARK CINEMATIC FINALE)

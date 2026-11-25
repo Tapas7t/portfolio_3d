@@ -45,7 +45,7 @@ export const SiteFooter: React.FC = () => {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="hover:text-[#FBF8F3] hover:-translate-y-0.5 active:scale-95 transition-all py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58] rounded px-1"
+                  className="hover:text-[#FBF8F3] hover:-translate-y-0.5 active:scale-95 transition-all min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58] rounded px-1.5"
                 >
                   {link.label}
                 </a>

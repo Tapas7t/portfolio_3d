@@ -23,12 +23,12 @@ export const NarrativeSection: React.FC = () => {
       aria-label="Narrative Statement"
     >
       {/* Decorative ambient backdrop shapes */}
-      <div className="absolute right-8 top-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-[#C88A58]/5 blur-3xl pointer-events-none" aria-hidden="true" />
-      <div className="absolute left-12 bottom-8 w-64 h-64 rounded-full bg-[#461B22]/5 blur-2xl pointer-events-none" aria-hidden="true" />
+      <div className="absolute right-0 sm:right-8 top-1/2 -translate-y-1/2 w-64 sm:w-96 h-64 sm:h-96 rounded-full bg-[#C88A58]/5 blur-3xl pointer-events-none motion-reduce:hidden" aria-hidden="true" />
+      <div className="absolute left-0 sm:left-12 bottom-8 w-48 sm:w-64 h-48 sm:h-64 rounded-full bg-[#461B22]/5 blur-2xl pointer-events-none motion-reduce:hidden" aria-hidden="true" />
 
       {/* Floating circular editorial badge (Desktop only) */}
       <div 
-        className="absolute right-12 top-16 hidden lg:flex items-center justify-center w-24 h-24 rounded-full border border-[#E0D5C1] bg-[#FBF8F3]/80 backdrop-blur-md animate-[spin_20s_linear_infinite]"
+        className="absolute right-12 top-16 hidden lg:flex items-center justify-center w-24 h-24 rounded-full border border-[#E0D5C1] bg-[#FBF8F3]/80 backdrop-blur-md animate-[spin_20s_linear_infinite] motion-reduce:animate-none"
         aria-hidden="true"
       >
         <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#73503B]">

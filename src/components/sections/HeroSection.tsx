@@ -48,37 +48,45 @@ export const HeroSection: React.FC = () => {
         Guarantees ZERO GSAP pin-spacers and zero layout jumps while scrubbing
         through all 3 kinetic typography states across the scroll track.
       */}
-      <div className="sticky top-0 h-[100svh] w-full flex flex-col justify-between pt-20 sm:pt-24 pb-8 sm:pb-10 px-5 sm:px-12 max-w-[1440px] mx-auto overflow-hidden pointer-events-none">
+      <div className="sticky top-0 h-[100svh] w-full flex flex-col justify-between pt-16 sm:pt-24 pb-6 sm:pb-10 px-4 sm:px-12 max-w-[1440px] mx-auto overflow-hidden pointer-events-none">
         
         {/* Top Row: Availability Status & Interactive 3D Journey Controls */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-2 sm:pt-4 pointer-events-auto">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[#E0D5C1] bg-[#FBF8F3]/95 backdrop-blur-sm text-[11px] sm:text-xs font-sans text-[#523828] shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#C88A58] animate-pulse" aria-hidden="true" />
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pt-1 sm:pt-4 pointer-events-auto">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="inline-flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3 py-1.5 rounded-full border border-[#E0D5C1] bg-[#FBF8F3]/95 backdrop-blur-sm text-[10px] sm:text-xs font-sans text-[#523828] shadow-sm">
+              <span className="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-[#C88A58] animate-pulse" aria-hidden="true" />
               <span>{siteConfig.developer.availabilityStatus}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3">
             <button
               onClick={() => setIsFlightModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#461B22] bg-[#461B22] hover:bg-[#5A232C] hover:-translate-y-0.5 active:scale-[0.97] text-[#FBF8F3] text-xs font-mono transition-all duration-300 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[44px] rounded-full border border-[#461B22] bg-[#461B22] hover:bg-[#5A232C] hover:-translate-y-0.5 active:scale-[0.97] text-[#FBF8F3] text-xs font-mono transition-all duration-300 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] cursor-pointer"
+              aria-label="Open 3D Flight Journey Inspector"
             >
-              <span>🚀 3D Flight Journey</span>
+              <span className="hidden sm:inline">🚀 3D Flight Journey</span>
+              <span className="sm:hidden">🚀 3D Journey</span>
             </button>
 
             <button
               onClick={() => setIsInspectorOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E0D5C1] bg-[#FBF8F3] hover:border-[#461B22] hover:bg-[#F0E6D6] hover:-translate-y-0.5 active:scale-[0.97] text-[#461B22] text-xs font-mono transition-all duration-300 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] cursor-pointer"
+              className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 min-h-[44px] min-w-[44px] rounded-full border border-[#E0D5C1] bg-[#FBF8F3] hover:border-[#461B22] hover:bg-[#F0E6D6] hover:-translate-y-0.5 active:scale-[0.97] text-[#461B22] text-xs font-mono transition-all duration-300 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] cursor-pointer"
+              aria-label="Open 3D Arrow Studio Inspector"
+              title="3D Arrow Inspector"
             >
-              <span>🏹 Arrow</span>
+              <span>🏹</span>
+              <span className="hidden sm:inline"> Arrow</span>
             </button>
 
             <button
               onClick={() => setIsTargetModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E0D5C1] bg-[#FBF8F3] hover:border-[#461B22] hover:bg-[#F0E6D6] hover:-translate-y-0.5 active:scale-[0.97] text-[#461B22] text-xs font-mono transition-all duration-300 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] cursor-pointer"
+              className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 min-h-[44px] min-w-[44px] rounded-full border border-[#E0D5C1] bg-[#FBF8F3] hover:border-[#461B22] hover:bg-[#F0E6D6] hover:-translate-y-0.5 active:scale-[0.97] text-[#461B22] text-xs font-mono transition-all duration-300 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] cursor-pointer"
+              aria-label="Open 3D Futuristic Target Inspector"
+              title="3D Target Inspector"
             >
-              <span>🎯 Target</span>
+              <span>🎯</span>
+              <span className="hidden sm:inline"> Target</span>
             </button>
 
             <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#73503B] hidden xl:block">

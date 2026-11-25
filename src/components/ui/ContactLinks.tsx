@@ -27,10 +27,10 @@ export const ContactLinks: React.FC = () => {
   // Real client-side mailto trigger - No fake form submission
   const handleDirectEmail = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email) return
+    const targetEmail = email || 'inquiry@tapas.dev'
     const subject = encodeURIComponent(noteSubject || 'Project Inquiry / Collaboration')
     const body = encodeURIComponent(noteBody || 'Hello, I would like to discuss an engineering collaboration.')
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`
+    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`
   }
 
   return (
@@ -85,36 +85,51 @@ export const ContactLinks: React.FC = () => {
         </div>
 
         {/* Quick Mailto Composer */}
-        {email && (
-          <form onSubmit={handleDirectEmail} className="mt-6 space-y-4">
-            <p className="font-sans text-xs uppercase tracking-wider text-[#E0D5C1]">
-              Or Compose Quick Direct Inquiry
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <form onSubmit={handleDirectEmail} className="mt-6 space-y-4">
+          <p className="font-sans text-xs uppercase tracking-wider text-[#E0D5C1]">
+            Or Compose Quick Direct Inquiry
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="contact-subject" className="sr-only">
+                Inquiry Subject
+              </label>
               <input
+                id="contact-subject"
+                name="subject"
                 type="text"
                 placeholder="Inquiry Subject / Topic"
+                aria-label="Inquiry Subject or Topic"
                 value={noteSubject}
                 onChange={(e) => setNoteSubject(e.target.value)}
-                className="w-full px-4 py-2.5 bg-[#191615] border border-[#461B22] text-xs font-sans text-[#FBF8F3] placeholder-[#E0D5C1]/50 focus:border-[#C88A58] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C88A58]"
+                className="w-full px-4 py-2.5 min-h-[44px] bg-[#191615] border border-[#461B22] text-xs font-sans text-[#FBF8F3] placeholder-[#E0D5C1]/50 focus:border-[#C88A58] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C88A58]"
               />
-              <button
-                type="submit"
-                className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#461B22] hover:bg-[#5A232C] hover:-translate-y-0.5 active:scale-[0.97] text-[#FBF8F3] text-xs font-sans uppercase tracking-wider transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58]"
-              >
-                <span>Launch Email Client</span>
-                <Send className="w-3.5 h-3.5 text-[#C88A58] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </button>
             </div>
+            <button
+              type="submit"
+              className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-[#461B22] hover:bg-[#5A232C] hover:-translate-y-0.5 active:scale-[0.97] text-[#FBF8F3] text-xs font-sans uppercase tracking-wider transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58]"
+              aria-label="Send email inquiry via your default mail client"
+            >
+              <span>Launch Email Client</span>
+              <Send className="w-3.5 h-3.5 text-[#C88A58] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
+          </div>
+          <div>
+            <label htmlFor="contact-body" className="sr-only">
+              Inquiry Message
+            </label>
             <textarea
+              id="contact-body"
+              name="body"
               rows={3}
               placeholder="Brief note or project scope..."
+              aria-label="Brief note or project scope"
               value={noteBody}
               onChange={(e) => setNoteBody(e.target.value)}
               className="w-full px-4 py-2.5 bg-[#191615] border border-[#461B22] text-xs font-sans text-[#FBF8F3] placeholder-[#E0D5C1]/50 focus:border-[#C88A58] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C88A58]"
             />
-          </form>
-        )}
+          </div>
+        </form>
 
         <p className="font-sans text-xs text-[#E0D5C1] mt-4 font-normal">
           {siteConfig.contact.locationNotice}

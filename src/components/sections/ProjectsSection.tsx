@@ -7,9 +7,8 @@ import { useCinematicSectionTransition } from '../../hooks/useCinematicSectionTr
 
 export const ProjectsSection: React.FC = () => {
   const sectionRef = useCinematicSectionTransition<HTMLElement>({
-    start: 'top 85%',
-    end: 'top 12%',
-    headingScale: 1.85,
+    visibilityFirst: true,
+    headingScale: 1.35,
     headingOrigin: 'left center',
     entranceStyle: 'showcase',
     cardSelector: '[data-cinematic="card"]',
@@ -17,18 +16,18 @@ export const ProjectsSection: React.FC = () => {
     titleSelector: '[data-cinematic="title"]',
     subtitleSelector: '[data-cinematic="subtitle"]',
     layeredChildrenSelector: '[data-animate="project-visual"], [data-animate="project-info"]',
-    scrub: 0.85,
+    motionScale: 0.9,
   })
 
   return (
     <section 
       id="projects" 
       ref={sectionRef}
-      className="py-24 sm:py-36 px-5 sm:px-12 max-w-[1440px] mx-auto border-t border-[#73503B]/20 scroll-mt-20 overflow-hidden text-[#191615]"
+      className="pt-16 sm:pt-20 lg:pt-24 pb-20 sm:pb-28 px-5 sm:px-10 lg:px-12 max-w-[1440px] mx-auto border-t border-[#73503B]/20 scroll-mt-20 overflow-hidden text-[#191615]"
       aria-label="Selected Projects Showcase"
     >
       {/* Cinematic Heading Focus Block */}
-      <div data-cinematic="header" className="space-y-6 mb-12 sm:mb-16 max-w-4xl will-change-transform">
+      <div data-cinematic="header" className="space-y-4 sm:space-y-5 mb-8 sm:mb-10 lg:mb-12 max-w-4xl will-change-transform">
         <div data-cinematic="subtitle" className="will-change-transform">
           <SectionLabel number="07" label="Selected Works / Case Studies" />
         </div>
@@ -43,8 +42,8 @@ export const ProjectsSection: React.FC = () => {
         </div>
       </div>
 
-      {/* 3 Large Editorial Project Showcases */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      {/* 3 Balanced Editorial Project Showcases (All 3 simultaneously fit desktop viewport; stacked on mobile/tablet) */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         {projectsConfig.map((project, idx) => (
           <ProjectCard key={project.id} project={project} index={idx} />
         ))}
