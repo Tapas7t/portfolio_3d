@@ -4,7 +4,7 @@ import { RadarCharacterCanvas } from './RadarCharacterCanvas'
 import { RadarCategoryNode } from './RadarCategoryNode'
 import { RadarLaserOverlay, type LaserCoordinates } from './RadarLaserOverlay'
 import { FullViewportAtmosphere } from './FullViewportAtmosphere'
-import { TechnologyDetailPanel } from './TechnologyDetailPanel'
+import { FloatingTechnologyCards } from './FloatingTechnologyCards'
 import { useTechnologyRadar } from './useTechnologyRadar'
 import { setRadarDarkState, useRadarDarkState } from './radarState'
 import type { EyeNDC } from './ProceduralRobotCharacter'
@@ -220,36 +220,78 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
   const canvasWrapperRef = useRef<HTMLDivElement>(null)
   const latestNDC = useRef<EyeNDC>({ ndcX: 0, ndcY: 0.10 })
 
-  // Find currently targeted category object
-  const currentCategoryObj = radarCategories.find((c) => c.id === activeCategory) || null
-
-  // Grace period when moving cursor between category node and detail panel
+  // Combined hover zone tracking: category node + floating cards
   const hoverLeaveTimerRef = useRef<number | null>(null)
-  const isPanelHoveredRef = useRef(false)
+  const isCardsHoveredRef = useRef(false)
+  const isNodeHoveredRef = useRef(false)
+
+  const handleCategoryHoverWithGrace = useCallback(
+    (id: string) => {
+      isNodeHoveredRef.current = true
+      if (hoverLeaveTimerRef.current) {
+        window.clearTimeout(hoverLeaveTimerRef.current)
+        hoverLeaveTimerRef.current = null
+      }
+      handleCategoryHover(id)
+    },
+    [handleCategoryHover]
+  )
 
   const handleCategoryLeaveWithGrace = useCallback(() => {
+    isNodeHoveredRef.current = false
     if (hoverLeaveTimerRef.current) {
       window.clearTimeout(hoverLeaveTimerRef.current)
     }
     hoverLeaveTimerRef.current = window.setTimeout(() => {
-      if (!isPanelHoveredRef.current) {
+      if (!isCardsHoveredRef.current && !isNodeHoveredRef.current && !lockedCategory) {
         handleCategoryLeave()
       }
     }, 280)
-  }, [handleCategoryLeave])
+  }, [handleCategoryLeave, lockedCategory])
 
-  const handlePanelHoverEnter = useCallback(() => {
-    isPanelHoveredRef.current = true
+  const handleCategoryFocusWithGrace = useCallback(
+    (id: string) => {
+      isNodeHoveredRef.current = true
+      if (hoverLeaveTimerRef.current) {
+        window.clearTimeout(hoverLeaveTimerRef.current)
+        hoverLeaveTimerRef.current = null
+      }
+      handleCategoryFocus(id)
+    },
+    [handleCategoryFocus]
+  )
+
+  const handleCategoryBlurWithGrace = useCallback(() => {
+    isNodeHoveredRef.current = false
     if (hoverLeaveTimerRef.current) {
       window.clearTimeout(hoverLeaveTimerRef.current)
     }
+    hoverLeaveTimerRef.current = window.setTimeout(() => {
+      if (!isCardsHoveredRef.current && !isNodeHoveredRef.current && !lockedCategory) {
+        handleCategoryBlur()
+      }
+    }, 280)
+  }, [handleCategoryBlur, lockedCategory])
+
+  const handleCardsHoverEnter = useCallback(() => {
+    isCardsHoveredRef.current = true
+    isNodeHoveredRef.current = false
+    if (hoverLeaveTimerRef.current) {
+      window.clearTimeout(hoverLeaveTimerRef.current)
+      hoverLeaveTimerRef.current = null
+    }
   }, [])
 
-  const handlePanelHoverLeave = useCallback(() => {
-    isPanelHoveredRef.current = false
-    if (!lockedCategory) {
-      handleCategoryLeave()
+  const handleCardsHoverLeave = useCallback(() => {
+    isCardsHoveredRef.current = false
+    if (hoverLeaveTimerRef.current) {
+      window.clearTimeout(hoverLeaveTimerRef.current)
     }
+    hoverLeaveTimerRef.current = window.setTimeout(() => {
+      if (!isCardsHoveredRef.current && !isNodeHoveredRef.current && !lockedCategory) {
+        handleCategoryLeave()
+      }
+    }, 280)
   }, [handleCategoryLeave, lockedCategory])
 
   // Keyboard accessibility: Escape key releases targeting lock
@@ -461,6 +503,18 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
     if (cursorMotionTimerRef.current) {
       window.clearTimeout(cursorMotionTimerRef.current)
     }
+    if (!lockedCategory) {
+      isCardsHoveredRef.current = false
+      isNodeHoveredRef.current = false
+      if (hoverLeaveTimerRef.current) {
+        window.clearTimeout(hoverLeaveTimerRef.current)
+      }
+      hoverLeaveTimerRef.current = window.setTimeout(() => {
+        if (!isCardsHoveredRef.current && !isNodeHoveredRef.current && !lockedCategory) {
+          handleCategoryLeave()
+        }
+      }, 280)
+    }
   }
 
   const isMobile = viewportTier === 'mobile'
@@ -484,10 +538,10 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
       isDarkTheme={isDark}
       burnProgress={activeCategory === cat.id ? burnProgress : 0}
       onClick={() => handleCategoryClick(cat.id)}
-      onMouseEnter={() => handleCategoryHover(cat.id)}
+      onMouseEnter={() => handleCategoryHoverWithGrace(cat.id)}
       onMouseLeave={handleCategoryLeaveWithGrace}
-      onFocus={() => handleCategoryFocus(cat.id)}
-      onBlur={handleCategoryBlur}
+      onFocus={() => handleCategoryFocusWithGrace(cat.id)}
+      onBlur={handleCategoryBlurWithGrace}
     />
   )
 
@@ -622,6 +676,18 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
               )
             })}
           </div>
+
+          {/* Floating Technology Cards (Cluster around active category) */}
+          <FloatingTechnologyCards
+            categoryId={activeCategory}
+            isDarkTheme={isDark}
+            isMobile={false}
+            scale={isTablet ? 0.78 : 1.0}
+            isLocked={isLocked}
+            onUnlock={clearSelection}
+            onCardHoverEnter={handleCardsHoverEnter}
+            onCardHoverLeave={handleCardsHoverLeave}
+          />
         </div>
       ) : (
         /* =============================================================== */
@@ -660,20 +726,17 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
               {mobileRightCol.map((cat) => renderCategoryNode(cat, true))}
             </div>
           </div>
+
+          {/* Mobile Viewport: Floating Cards Deck Modal */}
+          <FloatingTechnologyCards
+            categoryId={activeCategory}
+            isDarkTheme={isDark}
+            isMobile={true}
+            isLocked={isLocked}
+            onUnlock={clearSelection}
+          />
         </div>
       )}
-
-      {/* ================================================================= */}
-      {/* 3. INTERACTIVE TECHNOLOGY DETAILS & SKILL INTELLIGENCE PANEL      */}
-      {/* ================================================================= */}
-      <TechnologyDetailPanel
-        category={currentCategoryObj}
-        isDarkTheme={isDark}
-        isLocked={isLocked}
-        onUnlock={clearSelection}
-        onHoverEnter={handlePanelHoverEnter}
-        onHoverLeave={handlePanelHoverLeave}
-      />
 
       {/* Editorial Footer Legend */}
       <div
