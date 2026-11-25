@@ -1,31 +1,36 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
-import { radarCategories, RADAR_RADIUS } from './radarConfig'
+import { radarCategories, RADAR_RADIUS, ENCLOSED_BACKGROUND_EXPERIMENT } from './radarConfig'
 import { RadarCharacterCanvas } from './RadarCharacterCanvas'
 import { RadarCategoryNode } from './RadarCategoryNode'
 import { RadarLaserOverlay, type LaserCoordinates } from './RadarLaserOverlay'
 import { FullViewportAtmosphere } from './FullViewportAtmosphere'
 import { useTechnologyRadar } from './useTechnologyRadar'
-import { setRadarDarkState } from './radarState'
+import { setRadarDarkState, useRadarDarkState } from './radarState'
 import type { EyeNDC } from './ProceduralRobotCharacter'
 
 /**
  * RadarReticleGraphics
  * 
  * Delicate, translucent editorial vector radar system:
- * - Subtle concentric orbital guide rings that do not obscure the background arrow
+ * - Subtle concentric orbital guide rings supporting the central mascot
  * - Hairline crosshair axes with precision measurement tick marks
- * - Transitions to illuminated wine & warm amber in dark targeting mode
+ * - Transitions smoothly between Light Editorial theme and Laser-Impact Dark Theme
  */
 const RadarReticleGraphics: React.FC<{
   radius: number
   isMobile?: boolean
   isActive?: boolean
-}> = ({ radius, isMobile = false, isActive = false }) => {
-  const primaryStroke = isActive ? '#8A2E3D' : '#523B2F'
-  const tickStroke = isActive ? '#DDA066' : '#C88A58'
-  const ringOpacity1 = isActive ? 0.18 : 0.08
-  const ringOpacity2 = isActive ? 0.28 : 0.14
-  const tickOpacity = isActive ? 0.45 : 0.22
+  isDarkTheme?: boolean
+}> = ({ radius, isMobile = false, isActive = false, isDarkTheme = false }) => {
+  const primaryStroke = isDarkTheme
+    ? (isActive ? '#FF4A5A' : '#8A5240')
+    : (isActive ? '#8A2E3D' : '#73503B')
+  const tickStroke = isDarkTheme
+    ? (isActive ? '#FF808C' : '#C88A58')
+    : (isActive ? '#DDA066' : '#C88A58')
+  const ringOpacity1 = isDarkTheme ? (isActive ? 0.30 : 0.20) : (isActive ? 0.18 : 0.10)
+  const ringOpacity2 = isDarkTheme ? (isActive ? 0.40 : 0.26) : (isActive ? 0.26 : 0.14)
+  const tickOpacity = isDarkTheme ? (isActive ? 0.55 : 0.35) : (isActive ? 0.40 : 0.22)
 
   if (isMobile) {
     return (
@@ -188,8 +193,15 @@ const RadarReticleGraphics: React.FC<{
  * - Dark cinematic targeting atmosphere (translucent radial darkening) preserving background arrow
  * - Active category burn and impact energy ripple styling
  */
-export const TechnologyRadar: React.FC = () => {
+export interface TechnologyRadarProps {
+  isEnclosed?: boolean
+}
+
+export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
+  isEnclosed: _isEnclosed = ENCLOSED_BACKGROUND_EXPERIMENT,
+}) => {
   const [viewportTier, setViewportTier] = useState<'desktop' | 'tablet' | 'mobile'>('desktop')
+  const { isDark } = useRadarDarkState()
 
   const {
     activeCategory,
@@ -240,7 +252,7 @@ export const TechnologyRadar: React.FC = () => {
     return () => window.removeEventListener('resize', handleResize)
   }, [])
 
-  // 1. Traveling Laser Animation Lifecycle
+  // 1. Traveling Laser Animation Lifecycle & Laser-Triggered Dark Mode
   useEffect(() => {
     if (!activeCategory) {
       setRadarDarkState(false, null)
@@ -249,12 +261,17 @@ export const TechnologyRadar: React.FC = () => {
       return
     }
 
-    // Set full-viewport darkness across navigation and sections
-    setRadarDarkState(true, activeCategory)
+    // If already in dark mode (e.g. switching between categories while locked/active),
+    // keep dark state continuous without abrupt flashing.
+    // If starting from idle (light mode), keep dark state FALSE until laser impacts the target tag!
+    const wasAlreadyDark = document.documentElement.getAttribute('data-radar-dark') === 'true'
+    if (wasAlreadyDark) {
+      setRadarDarkState(true, activeCategory)
+    }
 
-    // Smooth laser extension over ~260ms with cubic ease-out
+    // Smooth laser extension over ~280ms with cubic ease-out
     const startTime = performance.now()
-    const DURATION = 260
+    const DURATION = 280
     let rafId: number
 
     const animateSequence = (now: number) => {
@@ -262,13 +279,16 @@ export const TechnologyRadar: React.FC = () => {
       const linear = Math.min(1, elapsed / DURATION)
       const eased = 1 - Math.pow(1 - linear, 3)
       setTravelProgress(eased)
-      setBurnProgress(eased)
 
       if (linear < 1) {
+        setBurnProgress(0)
         rafId = requestAnimationFrame(animateSequence)
       } else {
+        // LASER IMPACT EVENT: Endpoint reaches target tag!
         setTravelProgress(1.0)
         setBurnProgress(1.0)
+        // Trigger dark theme transition ONLY upon laser impact
+        setRadarDarkState(true, activeCategory)
       }
     }
 
@@ -415,6 +435,7 @@ export const TechnologyRadar: React.FC = () => {
       isActive={activeCategory === cat.id}
       isLocked={lockedCategory === cat.id}
       isMuted={activeCategory !== null && activeCategory !== cat.id}
+      isDarkTheme={isDark}
       burnProgress={activeCategory === cat.id ? burnProgress : 0}
       onClick={() => handleCategoryClick(cat.id)}
       onMouseEnter={() => handleCategoryHover(cat.id)}
@@ -436,7 +457,7 @@ export const TechnologyRadar: React.FC = () => {
       {/* ================================================================= */}
       {/* 0. FULL-VIEWPORT CINEMATIC TARGETING ATMOSPHERE                   */}
       {/* ================================================================= */}
-      <FullViewportAtmosphere isActive={activeCategory !== null} />
+      <FullViewportAtmosphere isActive={isDark} />
 
       {/* Precision Dual-Core SVG Laser Beam Overlay */}
       <RadarLaserOverlay
@@ -448,12 +469,18 @@ export const TechnologyRadar: React.FC = () => {
         isCursorScanning={!activeCategory && isCursorOver && isCursorMoving}
       />
 
-      {/* Editorial Header Status Strip (Transparent with subtle hairlines) */}
-      <div className="relative z-10 flex items-center justify-between pb-3 sm:pb-4 border-b border-[#73503B]/20 mb-4 sm:mb-6 text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#73503B]">
+      {/* Editorial Header Status Strip (Transitions dynamically from Light to Dark) */}
+      <div
+        className={`relative z-10 flex items-center justify-between pb-3 sm:pb-4 border-b mb-4 sm:mb-6 text-[10px] sm:text-xs font-mono uppercase tracking-widest transition-colors duration-700 ${
+          isDark
+            ? 'border-[#73503B]/35 text-[#E0D5C1]/75'
+            : 'border-[#73503B]/20 text-[#73503B]'
+        }`}
+      >
         <div className="flex items-center gap-2">
           <span
             className={`w-2 h-2 rounded-full transition-colors duration-300 ${
-              activeCategory
+              isDark
                 ? 'bg-[#FF2638] shadow-[0_0_8px_#FF2638]'
                 : isCursorMoving
                 ? 'bg-[#DDA066] animate-pulse'
@@ -463,22 +490,38 @@ export const TechnologyRadar: React.FC = () => {
           />
           <span
             className={`font-semibold transition-colors duration-300 ${
-              activeCategory ? 'text-[#FF4A5A]' : 'text-[#461B22]'
+              isDark
+                ? 'text-[#FF4A5A]'
+                : activeCategory
+                ? 'text-[#461B22]'
+                : 'text-[#461B22]'
             }`}
           >
-            {activeCategory
+            {activeCategory && isDark
               ? `TARGET ACQUIRED: ${activeCategory.toUpperCase()}`
+              : activeCategory
+              ? `TARGETING: ${activeCategory.toUpperCase()}`
               : isCursorMoving
               ? 'AUTONOMOUS SCANNING: TRACKING CURSOR'
               : 'RADAR TELEMETRY'}
           </span>
-          <span className="hidden sm:inline text-[#73503B]/60">
-            {activeCategory ? '| TARGET LOCKED' : '| ACTIVE OBSERVABILITY'}
+          <span
+            className={`hidden sm:inline ${
+              isDark ? 'text-[#C88A58]/70' : 'text-[#73503B]/60'
+            }`}
+          >
+            {activeCategory && isDark ? '| TARGET LOCKED' : '| ACTIVE OBSERVABILITY'}
           </span>
         </div>
         <div className="flex items-center gap-3">
           <span className="text-[#C88A58] font-semibold">[06 SECTORS]</span>
-          <span className="hidden sm:inline text-[#523828]">360° COVERAGE</span>
+          <span
+            className={`hidden sm:inline ${
+              isDark ? 'text-[#E0D5C1]/60' : 'text-[#523828]'
+            }`}
+          >
+            360° COVERAGE
+          </span>
         </div>
       </div>
 
@@ -488,7 +531,11 @@ export const TechnologyRadar: React.FC = () => {
       {!isMobile ? (
         <div className="relative w-full h-[520px] lg:h-[580px] flex items-center justify-center">
           {/* Subtle Background Vector Radar Reticle */}
-          <RadarReticleGraphics radius={activeRadius} isActive={activeCategory !== null} />
+          <RadarReticleGraphics
+            radius={activeRadius}
+            isActive={isDark}
+            isDarkTheme={isDark}
+          />
 
           {/* Central 3D Robotic Character Canvas (Transparent background) */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
@@ -537,7 +584,12 @@ export const TechnologyRadar: React.FC = () => {
         <div className="relative z-10 flex flex-col items-center gap-5">
           {/* Prominent Central Robot Canvas with Compact Orbital Backing */}
           <div className="relative w-full h-[230px] flex items-center justify-center">
-            <RadarReticleGraphics radius={100} isMobile isActive={activeCategory !== null} />
+            <RadarReticleGraphics
+              radius={100}
+              isMobile
+              isActive={isDark}
+              isDarkTheme={isDark}
+            />
             <div
               ref={canvasWrapperRef}
               className="w-[240px] h-[240px] pointer-events-none z-10"
@@ -565,10 +617,18 @@ export const TechnologyRadar: React.FC = () => {
         </div>
       )}
 
-      {/* Editorial Footer Legend (Transparent with subtle hairline) */}
-      <div className="relative z-10 mt-5 sm:mt-6 pt-3 sm:pt-4 border-t border-[#73503B]/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left font-mono text-[10px] sm:text-xs text-[#73503B]">
+      {/* Editorial Footer Legend */}
+      <div
+        className={`relative z-10 mt-5 sm:mt-6 pt-3 sm:pt-4 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left font-mono text-[10px] sm:text-xs transition-colors duration-700 ${
+          isDark
+            ? 'border-[#73503B]/30 text-[#E0D5C1]/60'
+            : 'border-[#73503B]/15 text-[#73503B]'
+        }`}
+      >
         <span>CENTRAL SYSTEM: AUTONOMOUS OCULAR GUIDANCE</span>
-        <span className="text-[#C88A58] font-semibold">VERIFIED STACK ARCHITECTURE</span>
+        <span className={isDark ? 'text-[#DDA066]' : 'text-[#8A5240]'}>
+          VERIFIED STACK ARCHITECTURE
+        </span>
       </div>
     </div>
   )

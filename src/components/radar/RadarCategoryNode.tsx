@@ -9,6 +9,7 @@ interface RadarCategoryNodeProps {
   isActive?: boolean
   isLocked?: boolean
   isMuted?: boolean
+  isDarkTheme?: boolean
   burnProgress?: number
   onClick?: () => void
   onMouseEnter?: () => void
@@ -20,12 +21,11 @@ interface RadarCategoryNodeProps {
 /**
  * RadarCategoryNode
  * 
- * Cinematic editorial category pill inspired by reference:
- * - Idle: Warm cream surface (#FBF8F3), subtle border (#73503B/35), crisp burgundy text (#461B22)
- * - Active (Targeted): Deep wine/burgundy surface (#3A121A), glowing crimson border (#FF2638),
- *   bright ivory/white text with a subtle red optical glow (#FFFDF8), and concentrated docking flare at endpoint
- * - Unselected (Muted): Significantly dimmed and subdued (opacity-25) into the dark atmosphere,
- *   focusing all viewer attention on the actively targeted category
+ * Cinematic editorial category pill:
+ * - Default Light Theme: Warm elevated cream surface (#FBF8F3/90), subtle border (#73503B/25), deep burgundy text (#461B22)
+ * - Active Impact Dark Theme: Rich wine/crimson plate (#2E0E16/95), glowing crimson border (#FF2638),
+ *   bright ivory/white text (#FFFDF8) with controlled optical glow, and white-hot docking pip at laser impact
+ * - Muted State: Subdued opacity into the respective theme background, keeping focus on targeted category
  */
 export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
   category,
@@ -35,6 +35,8 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
   isActive = false,
   isLocked = false,
   isMuted = false,
+  isDarkTheme = false,
+  burnProgress = 0,
   onClick,
   onMouseEnter,
   onMouseLeave,
@@ -53,9 +55,12 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
   // - Left-side labels face the robot on their right -> pip on RIGHT
   const pipOnLeft = isRightSide
 
+  // Laser has impacted when burnProgress is active and dark theme has engaged
+  const hasImpacted = isActive && (isDarkTheme || burnProgress >= 0.8)
+
   const targetReticle = (
     <div className="relative z-10 shrink-0 flex items-center justify-center w-4 h-4">
-      {isActive ? (
+      {hasImpacted ? (
         // Concentrated Energetic Light Flare at Laser Termination Endpoint
         <div className="relative flex items-center justify-center">
           {/* Crimson atmospheric aura */}
@@ -74,6 +79,14 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
             className="relative z-10 w-2.5 h-2.5 rounded-full bg-[#FFFFFF] shadow-[0_0_10px_#FFFFFF,0_0_18px_#FF2638]"
           />
         </div>
+      ) : isActive ? (
+        // Targeting in progress (laser in flight)
+        <div className="relative flex items-center justify-center">
+          <span
+            data-radar-pip={category.id}
+            className="w-2.5 h-2.5 rounded-full bg-[#FF2638] shadow-[0_0_6px_#FF2638] animate-pulse"
+          />
+        </div>
       ) : (
         // Idle / Subdued Precision Target Reticle
         <div className="relative flex items-center justify-center">
@@ -81,7 +94,9 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
             data-radar-pip={category.id}
             className={`w-2 h-2 rounded-full transition-all duration-300 ${
               isMuted
-                ? 'bg-[#73503B]/40'
+                ? isDarkTheme
+                  ? 'bg-[#73503B]/40'
+                  : 'bg-[#73503B]/30'
                 : 'bg-[#C88A58] group-hover:bg-[#FF2638] group-hover:scale-125'
             }`}
           />
@@ -106,16 +121,20 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
         onMouseLeave={onMouseLeave}
         onFocus={onFocus}
         onBlur={onBlur}
-        className={`relative w-full text-left transition-all duration-400 flex items-center gap-2.5 sm:gap-3 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-md border cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2638] focus-visible:ring-offset-2 overflow-hidden ${
-          isActive
-            ? 'bg-[#2B0D14]/95 border-[#FF2638] text-[#FFFDF8] shadow-[0_0_24px_rgba(255,38,56,0.45),0_4px_16px_rgba(0,0,0,0.60)] ring-1 ring-[#FFC488]/40 -translate-y-0.5'
+        className={`relative w-full text-left transition-all duration-500 flex items-center gap-2.5 sm:gap-3 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-md border cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2638] focus-visible:ring-offset-2 overflow-hidden ${
+          hasImpacted
+            ? 'bg-[#2E0E16]/95 border-[#FF2638] text-[#FFFDF8] shadow-[0_0_24px_rgba(255,38,56,0.50),0_4px_16px_rgba(0,0,0,0.65)] ring-1 ring-[#FFC488]/40 -translate-y-0.5'
+            : isActive
+            ? 'bg-[#FBF8F3] border-[#FF2638]/70 text-[#461B22] shadow-[0_2px_12px_rgba(255,38,56,0.20)] -translate-y-0.5'
             : isMuted
-            ? 'border-[#73503B]/20 bg-[#161214]/60 text-[#A89084] opacity-45 hover:opacity-80 hover:border-[#FF2638]/40 hover:text-[#E0D5C1]'
+            ? isDarkTheme
+              ? 'border-[#73503B]/20 bg-[#160B0E]/60 text-[#8E7870] opacity-35 hover:opacity-75 hover:text-[#E0D5C1]'
+              : 'border-[#73503B]/20 bg-[#FBF8F3]/60 text-[#73503B] opacity-55 hover:opacity-85'
             : 'border-[#73503B]/25 bg-[#FBF8F3]/90 text-[#461B22] shadow-[0_2px_8px_rgba(115,80,59,0.06)] hover:bg-[#461B22] hover:border-[#461B22] hover:text-[#FBF8F3] hover:-translate-y-0.5'
         } ${isMobileLayout ? 'py-2.5 sm:py-3' : ''}`}
       >
         {/* Subtle Warm Wine Sheen across active label */}
-        {isActive && (
+        {hasImpacted && (
           <div
             className="absolute inset-0 rounded-md bg-gradient-to-r from-[#FF2638]/20 via-[#DDA066]/15 to-[#FF2638]/20 pointer-events-none"
             aria-hidden="true"
@@ -129,8 +148,10 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
         <div className="relative z-10 flex items-center gap-2 min-w-0 flex-1">
           <span
             className={`font-mono text-[10px] sm:text-xs font-semibold tracking-wider transition-colors duration-300 shrink-0 ${
-              isActive
+              hasImpacted
                 ? 'text-[#FFC488] font-bold'
+                : isActive
+                ? 'text-[#FF4A5A] font-bold'
                 : isMuted
                 ? 'text-[#8C766B]/60'
                 : 'text-[#C88A58] group-hover:text-[#E0D5C1]'
@@ -146,14 +167,18 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
           <span
             aria-hidden="true"
             className={`font-mono text-[11px] sm:text-xs tracking-wider uppercase transition-all duration-300 select-none ${
-              isActive
+              hasImpacted
                 ? 'text-[#FFFDF8] font-bold tracking-widest'
+                : isActive
+                ? 'text-[#461B22] font-bold'
                 : isMuted
-                ? 'text-[#A89084] font-medium'
+                ? isDarkTheme
+                  ? 'text-[#A89084] font-medium'
+                  : 'text-[#73503B] font-medium'
                 : 'text-[#461B22] font-semibold group-hover:text-[#FBF8F3]'
             }`}
             style={
-              isActive
+              hasImpacted
                 ? {
                     textShadow:
                       '0 0 10px rgba(255, 38, 56, 0.70), 0 0 20px rgba(255, 38, 56, 0.35)',
@@ -171,3 +196,4 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
     </div>
   )
 }
+export default RadarCategoryNode

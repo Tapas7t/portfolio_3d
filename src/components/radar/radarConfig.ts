@@ -81,3 +81,11 @@ export const RADAR_RADIUS = {
   desktop: 215, // px from center (leaves comfortable 48px breathing room in 520px container)
   tablet: 168,  // px from center
 } as const
+
+/**
+ * Stage 7.2.7 Experiment Flag: Enclosed Dark Background Environment
+ * When true: renders the self-contained, fully opaque deep burgundy/espresso environment.
+ * When false: renders the original Stage 7.2.6 transparent layout.
+ */
+export const ENCLOSED_BACKGROUND_EXPERIMENT = true
+
