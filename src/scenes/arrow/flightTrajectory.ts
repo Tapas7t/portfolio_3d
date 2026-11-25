@@ -18,8 +18,8 @@ export interface FlightEvaluation {
 // 1. 3D ARROW TRAJECTORY SPLINE WAYPOINTS (DESKTOP MASTER)
 // ============================================================================
 export const ARROW_WAYPOINTS: THREE.Vector3[] = [
-  new THREE.Vector3(1.25, 0.28, 0.10),   // 0.00: Upper-Right Hero Launch Stance (Clean of badges & headline)
-  new THREE.Vector3(0.68, -0.18, -0.8),  // 0.12: Smooth Inward/Downward Acceleration
+  new THREE.Vector3(1.05, 0.28, 0.05),   // 0.00: Upper-Right Hero Launch Stance (Angled diagonally toward center)
+  new THREE.Vector3(0.55, -0.12, -0.85), // 0.12: Natural Inward & Downward Release Acceleration
   new THREE.Vector3(-0.35, -0.85, -2.4), // 0.25: Milestone 2: Release & Left Bank
   new THREE.Vector3(0.10, -1.45, -4.0),  // 0.40: Transition to Right Sweeping Arc
   new THREE.Vector3(0.60, -2.20, -5.8),  // 0.55: Milestone 3: Mid-Flight Deep Arc
@@ -40,7 +40,7 @@ export const arrowSpline = new THREE.CatmullRomCurve3(
 // 2. CINEMATIC CAMERA PURSUIT SPLINE WAYPOINTS
 // ============================================================================
 export const CAMERA_WAYPOINTS: THREE.Vector3[] = [
-  new THREE.Vector3(0.0, 0.08, 4.3),    // 0.00: Hero Stance Framing (Arrow in upper-right)
+  new THREE.Vector3(0.04, 0.10, 4.3),   // 0.00: Hero Stance Framing (Arrow in upper-right)
   new THREE.Vector3(0.15, -0.15, 2.8),  // 0.15: Transition into Pursuit
   new THREE.Vector3(-0.85, -0.65, 0.6), // 0.30: Tight Pursuit behind Arrow Left Bank
   new THREE.Vector3(1.45, -1.75, -2.8), // 0.55: Dynamic 3/4 Side Profile (Mid-Flight Arc)
@@ -88,20 +88,20 @@ export function evaluateFlightPath(
   arrowSpline.getPointAt(u, _pos)
 
   // Responsive Trajectory Adjustments:
-  // - Tablet: lateral X compressed by 0.75x to fit 768px-820px
-  // - Mobile: lateral X compressed by 0.40x to stay inside vertical corridor and not obstruct full-width copy
+  // - Tablet: lateral X compressed by 0.68x to fit 768px-820px
+  // - Mobile: lateral X compressed by 0.28x to stay inside vertical corridor and not obstruct full-width copy
   if (tier === 'mobile') {
     _pos.x *= 0.28
     // In Hero (u < 0.12), center arrow safely in upper screen clear of borders & copy
     if (u < 0.12) {
-      const elevate = (1 - u / 0.12) * 0.20
+      const elevate = (1 - u / 0.12) * 0.22
       _pos.y += elevate
-      _pos.x -= 0.08 * (1 - u / 0.12)
+      _pos.x -= 0.04 * (1 - u / 0.12)
     }
   } else if (tier === 'tablet') {
-    _pos.x *= 0.70
+    _pos.x *= 0.68
     if (u < 0.12) {
-      _pos.y += 0.05 * (1 - u / 0.12)
+      _pos.y += 0.06 * (1 - u / 0.12)
     }
   }
 
@@ -157,8 +157,8 @@ export function evaluateFlightPath(
   _targetLook.copy(TARGET_WORLD_POSITION)
   if (u < 0.15) {
     // In Hero (u < 0.15), camera frames wide composition with arrow in upper-right
-    const heroLookX = tier === 'mobile' ? 0.0 : tier === 'tablet' ? 0.08 : 0.12
-    const heroLookY = tier === 'mobile' ? 0.20 : 0.05
+    const heroLookX = tier === 'mobile' ? 0.0 : tier === 'tablet' ? 0.10 : 0.15
+    const heroLookY = tier === 'mobile' ? 0.22 : 0.08
     const blend = THREE.MathUtils.smoothstep(u / 0.15, 0, 1)
     _camLookAt.set(heroLookX, heroLookY, 0.0).lerp(_pos, blend)
   } else {

@@ -121,9 +121,8 @@ export const ContactLinks: React.FC = () => {
           return (
             <div
               key={item.label}
-              className={`p-5 border border-[#350D19]/50 bg-[#100E10] flex flex-col justify-between ${
-                isConfigured ? "hover:border-[#581526] hover:bg-[#350D19]/10" : "opacity-80"
-              } transition-all`}
+              className={`p-5 border border-[#350D19]/50 bg-[#100E10] flex flex-col justify-between ${isConfigured ? "hover:border-[#581526] hover:bg-[#350D19]/10" : "opacity-80"
+                } transition-all`}
             >
               <div className="flex items-center justify-between mb-3">
                 <span className="font-sans text-[11px] uppercase tracking-wider text-[#9E98A3]">

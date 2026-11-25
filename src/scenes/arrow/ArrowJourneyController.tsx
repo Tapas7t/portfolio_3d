@@ -123,7 +123,7 @@ export const ArrowJourneyController: React.FC = () => {
   }, [size.width])
 
   // Responsive scale factors
-  const arrowScale = tier === 'mobile' ? 0.48 : tier === 'tablet' ? 0.56 : 0.64
+  const arrowScale = tier === 'mobile' ? 0.44 : tier === 'tablet' ? 0.54 : 0.62
   const targetScale = tier === 'mobile' ? 0.90 : tier === 'tablet' ? 1.05 : 1.20
 
   // Smoothed internal progress for silky, non-stuttering motion

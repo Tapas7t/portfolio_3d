@@ -18,11 +18,10 @@ export const SiteHeader: React.FC = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 px-6 sm:px-12 py-5 transition-all duration-300 flex items-center justify-between ${
-          scrolled
+        className={`fixed top-0 left-0 right-0 z-40 px-6 sm:px-12 py-5 transition-all duration-300 flex items-center justify-between ${scrolled
             ? 'bg-[#100E10]/85 backdrop-blur-md border-b border-[#350D19]/40 shadow-lg'
             : 'bg-transparent border-b border-transparent'
-        }`}
+          }`}
       >
         {/* Left: Work & Menu Actions */}
         <div className="flex items-center gap-6 sm:gap-8">
