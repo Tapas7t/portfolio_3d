@@ -66,7 +66,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({ items }) => {
               <div className="p-1 rounded-full border border-[#350D19] group-hover:border-[#581526] transition-colors flex-shrink-0">
                 <ChevronDown
                   className={cn(
-                    "w-4 h-4 text-[#858187] transition-transform duration-300",
+                    "w-4 h-4 text-[#B9B2B2] transition-transform duration-300",
                     isOpen && "rotate-180 text-[#FFFFFF]"
                   )}
                   aria-hidden="true"
@@ -80,7 +80,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({ items }) => {
               role="region"
               aria-labelledby={buttonId}
               className={cn(
-                "grid transition-all duration-300 ease-in-out px-6 text-[#858187] text-sm sm:text-base font-light leading-relaxed font-sans",
+                "grid transition-all duration-300 ease-in-out px-6 text-[#B9B2B2] text-sm sm:text-base font-light leading-relaxed font-sans",
                 isOpen
                   ? "grid-rows-[1fr] opacity-100 pb-6 pt-2 border-t border-[#350D19]/30"
                   : "grid-rows-[0fr] opacity-0 pb-0 pt-0"

@@ -20,9 +20,9 @@ export const WebGLFallback: React.FC = () => {
         {/* Central Core Metallic Graphic */}
         <div className="relative z-10 w-28 h-28 rounded-full bg-gradient-to-br from-[#E8E6E4] via-[#1A0A10] to-[#581526] p-px shadow-2xl flex items-center justify-center">
           <div className="w-full h-full rounded-full bg-[#100E10] flex flex-col items-center justify-center p-3 text-center">
-            <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#581526]">FORM</span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#D98A9D]">FORM</span>
             <span className="font-serif italic text-lg text-[#F7F5F2] leading-tight">Sculpture</span>
-            <span className="font-mono text-[8px] uppercase tracking-widest text-[#858187]">Obsidian</span>
+            <span className="font-mono text-[8px] uppercase tracking-widest text-[#B9B2B2]">Obsidian</span>
           </div>
         </div>
 
@@ -35,7 +35,7 @@ export const WebGLFallback: React.FC = () => {
         <p className="font-serif italic text-xl text-[#F7F5F2]">
           Architectural Symmetry & Curved Form
         </p>
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#858187]">
+        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#B9B2B2]">
           Static Editorial Composition
         </p>
       </div>

@@ -69,7 +69,7 @@ export const ContactLinks: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <Copy className="w-3.5 h-3.5 text-[#858187]" />
+                  <Copy className="w-3.5 h-3.5 text-[#B9B2B2]" />
                   <span>Copy Address</span>
                 </>
               )}
@@ -80,7 +80,7 @@ export const ContactLinks: React.FC = () => {
         {/* Quick Mailto Composer (No fake submission, authentic mailto handoff) */}
         {email && (
           <form onSubmit={handleDirectEmail} className="mt-6 space-y-4">
-            <p className="font-sans text-xs uppercase tracking-wider text-[#858187]">
+            <p className="font-sans text-xs uppercase tracking-wider text-[#B9B2B2]">
               Or Compose Quick Direct Inquiry
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -89,7 +89,7 @@ export const ContactLinks: React.FC = () => {
                 placeholder="Inquiry Subject / Topic"
                 value={noteSubject}
                 onChange={(e) => setNoteSubject(e.target.value)}
-                className="w-full px-4 py-2.5 bg-[#100E10] border border-[#350D19]/60 text-xs font-sans text-[#F7F5F2] placeholder-[#858187]/60 focus:border-[#581526] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
+                className="w-full px-4 py-2.5 bg-[#100E10] border border-[#350D19]/60 text-xs font-sans text-[#F7F5F2] placeholder-[#B9B2B2]/75 focus:border-[#581526] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
               />
               <button
                 type="submit"
@@ -104,12 +104,12 @@ export const ContactLinks: React.FC = () => {
               placeholder="Brief note or project scope..."
               value={noteBody}
               onChange={(e) => setNoteBody(e.target.value)}
-              className="w-full px-4 py-2.5 bg-[#100E10] border border-[#350D19]/60 text-xs font-sans text-[#F7F5F2] placeholder-[#858187]/60 focus:border-[#581526] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
+              className="w-full px-4 py-2.5 bg-[#100E10] border border-[#350D19]/60 text-xs font-sans text-[#F7F5F2] placeholder-[#B9B2B2]/75 focus:border-[#581526] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
             />
           </form>
         )}
 
-        <p className="font-sans text-xs text-[#858187] mt-4">
+        <p className="font-sans text-xs text-[#B9B2B2] mt-4">
           {siteConfig.contact.locationNotice}
         </p>
       </div>

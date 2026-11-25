@@ -74,7 +74,7 @@ export const HeroSection: React.FC = () => {
             <span>🎯 Target</span>
           </button>
 
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#858187] hidden xl:block">
+          <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#B9B2B2] hidden xl:block">
             [ 01 / PERSISTENT 3D JOURNEY ]
           </span>
         </div>

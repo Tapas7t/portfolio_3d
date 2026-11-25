@@ -34,11 +34,11 @@ export const SiteHeader: React.FC = () => {
           </a>
           <button
             onClick={() => setMobileMenuOpen(true)}
-            className="font-sans text-xs uppercase tracking-[0.2em] text-[#858187] hover:text-[#FFFFFF] transition-colors flex items-center gap-1.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
+            className="font-sans text-xs uppercase tracking-[0.2em] text-[#B9B2B2] hover:text-[#FFFFFF] transition-colors flex items-center gap-1.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
             aria-label="Open full site navigation menu"
             aria-expanded={mobileMenuOpen}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#581526]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#D98A9D]" />
             <span>Menu</span>
           </button>
         </div>
@@ -53,7 +53,7 @@ export const SiteHeader: React.FC = () => {
             <span className="font-serif italic text-2xl sm:text-3xl text-[#F7F5F2] group-hover:text-[#FFFFFF] transition-colors tracking-tight">
               {siteConfig.developer.name}
             </span>
-            <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-[#858187] -mt-1 hidden sm:block">
+            <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-[#B9B2B2] -mt-1 hidden sm:block">
               {siteConfig.developer.role}
             </span>
           </a>
@@ -66,7 +66,7 @@ export const SiteHeader: React.FC = () => {
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#350D19] bg-[#100E10]/80 hover:bg-[#350D19]/40 hover:border-[#581526] text-[#F7F5F2] hover:text-[#FFFFFF] transition-all font-sans text-xs uppercase tracking-wider group focus:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
           >
             <span>Let's talk</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#858187] group-hover:text-[#FFFFFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#B9B2B2] group-hover:text-[#FFFFFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>
         </div>
       </header>

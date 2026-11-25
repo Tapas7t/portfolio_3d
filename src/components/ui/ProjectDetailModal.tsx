@@ -51,8 +51,8 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
         <div>
           <div className="flex items-center justify-between pb-6 border-b border-[#350D19]/40 mb-6">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-xs text-[#581526] font-medium">[CASE STUDY]</span>
-              <span className="font-sans text-xs uppercase tracking-widest text-[#858187]">
+              <span className="font-mono text-xs text-[#D98A9D] font-medium tracking-wide">[CASE STUDY]</span>
+              <span className="font-sans text-xs uppercase tracking-widest text-[#B9B2B2]">
                 {project.category}
               </span>
             </div>
@@ -60,7 +60,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
             <button
               ref={closeBtnRef}
               onClick={onClose}
-              className="p-2 rounded-full border border-[#350D19] text-[#858187] hover:text-[#FFFFFF] hover:border-[#581526] hover:bg-[#350D19]/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526]"
+              className="p-2 rounded-full border border-[#350D19] text-[#B9B2B2] hover:text-[#FFFFFF] hover:border-[#581526] hover:bg-[#350D19]/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526]"
               aria-label="Close project modal (Escape)"
             >
               <X className="w-5 h-5" />
@@ -73,7 +73,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
               {project.title}
             </h3>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-sans tracking-wide uppercase border border-[#350D19] bg-[#160A10] text-[#E8E6E4] self-start sm:self-auto">
-              <span className="w-2 h-2 rounded-full bg-[#581526]" />
+              <span className="w-2 h-2 rounded-full bg-[#D98A9D]" />
               {project.status}
             </span>
           </div>
@@ -85,10 +85,10 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
           {/* Problem Statement Box */}
           <div className="p-5 bg-[#160B11]/50 border border-[#350D19]/50 mb-8 space-y-2">
             <p className="font-sans text-xs uppercase tracking-wider text-[#E8E6E4] font-medium flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-[#581526]" />
+              <AlertCircle className="w-4 h-4 text-[#D98A9D]" />
               The Problem & Operational Need:
             </p>
-            <p className="font-sans text-sm text-[#858187] leading-relaxed font-light">
+            <p className="font-sans text-sm text-[#B9B2B2] leading-relaxed font-light">
               {project.problemStatement}
             </p>
           </div>
@@ -96,13 +96,13 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
           {/* Architecture & Engineering Focus */}
           <div className="mb-8 space-y-3">
             <p className="font-sans text-xs uppercase tracking-wider text-[#E8E6E4] font-medium flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#581526]" />
+              <Layers className="w-4 h-4 text-[#D98A9D]" />
               Architectural Highlights & Engineering Solutions:
             </p>
             <div className="space-y-2.5">
               {project.architectureHighlights.map((highlight, idx) => (
                 <div key={idx} className="flex items-start gap-3 p-3 bg-[#100E10] border border-[#350D19]/30">
-                  <CheckCircle2 className="w-4 h-4 text-[#581526] mt-0.5 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#D98A9D] mt-0.5 flex-shrink-0" />
                   <p className="font-sans text-xs sm:text-sm text-[#E8E6E4] leading-relaxed">
                     {highlight}
                   </p>
@@ -113,7 +113,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
 
           {/* Full Tech Stack Tags */}
           <div className="mb-8">
-            <p className="font-sans text-xs uppercase tracking-wider text-[#858187] mb-3">
+            <p className="font-sans text-xs uppercase tracking-wider text-[#B9B2B2] mb-3">
               Technologies & Frameworks
             </p>
             <div className="flex flex-wrap gap-2">
@@ -131,7 +131,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
 
         {/* Footer Actions */}
         <div className="pt-6 border-t border-[#350D19]/40 flex flex-wrap items-center justify-between gap-4">
-          <span className="font-mono text-xs text-[#858187]">
+          <span className="font-mono text-xs text-[#B9B2B2]">
             Production Slot / {project.year}
           </span>
 
@@ -147,7 +147,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             ) : (
-              <span className="px-3 py-1.5 border border-[#350D19]/30 text-xs font-mono text-[#858187]/60">
+              <span className="px-3 py-1.5 border border-[#350D19]/30 text-xs font-mono text-[#B9B2B2]/80">
                 Code Private (Configurable in projects.ts)
               </span>
             )}
@@ -163,7 +163,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             ) : (
-              <span className="px-3 py-1.5 border border-[#350D19]/30 text-xs font-mono text-[#858187]/60">
+              <span className="px-3 py-1.5 border border-[#350D19]/30 text-xs font-mono text-[#B9B2B2]/80">
                 Demo Staging (Configurable in projects.ts)
               </span>
             )}

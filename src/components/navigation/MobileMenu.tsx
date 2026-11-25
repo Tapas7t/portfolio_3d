@@ -74,7 +74,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
 
       {/* Main Navigation Links */}
       <div className="space-y-6 my-auto py-8">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#858187]">
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#B9B2B2]">
           Index Sitemap
         </p>
         <nav className="flex flex-col space-y-4">
@@ -85,7 +85,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
               onClick={onClose}
               className="group flex items-baseline gap-4 text-[#F7F5F2] hover:text-[#FFFFFF] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526] rounded px-2 py-1"
             >
-              <span className="font-mono text-xs text-[#581526] font-medium">{link.number}</span>
+              <span className="font-mono text-xs text-[#D98A9D] font-medium">{link.number}</span>
               <span className="font-serif italic text-3xl sm:text-5xl group-hover:translate-x-3 transition-transform duration-300">
                 {link.label}
               </span>
@@ -97,7 +97,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
       {/* Footer Direct Inquiries */}
       <div className="pt-8 border-t border-[#350D19]/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="space-y-1">
-          <p className="font-sans text-[11px] uppercase tracking-wider text-[#858187]">
+          <p className="font-sans text-[11px] uppercase tracking-wider text-[#B9B2B2]">
             Direct Inquiries
           </p>
           {siteConfig.contact.email ? (
@@ -108,7 +108,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
               {siteConfig.contact.email}
             </a>
           ) : (
-            <span className="font-mono text-xs text-[#858187]">
+            <span className="font-mono text-xs text-[#B9B2B2]">
               Configurable in src/config/site.ts
             </span>
           )}
@@ -127,7 +127,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
                 className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#E8E6E4] hover:text-[#FFFFFF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#581526] rounded px-1"
               >
                 <span>{item.label}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#858187]" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#B9B2B2]" />
               </a>
             ))}
         </div>

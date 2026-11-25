@@ -19,17 +19,17 @@ export const SiteFooter: React.FC = () => {
             <p className="font-serif italic text-3xl text-[#F7F5F2]">
               {siteConfig.developer.name}
             </p>
-            <p className="font-sans text-xs uppercase tracking-[0.25em] text-[#858187]">
+            <p className="font-sans text-xs uppercase tracking-[0.25em] text-[#B9B2B2]">
               {siteConfig.developer.role}
             </p>
-            <p className="font-sans text-xs sm:text-sm text-[#858187] max-w-sm pt-2 leading-relaxed font-light">
+            <p className="font-sans text-xs sm:text-sm text-[#B9B2B2] max-w-sm pt-2 leading-relaxed font-light">
               {siteConfig.developer.heroSupporting}
             </p>
           </div>
 
           {/* Quick Sitemap */}
           <div className="md:col-span-5">
-            <p className="font-sans text-xs uppercase tracking-[0.2em] text-[#858187] mb-4">
+            <p className="font-sans text-xs uppercase tracking-[0.2em] text-[#B9B2B2] mb-4">
               Index Sitemap
             </p>
             <nav className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs uppercase tracking-wider text-[#E8E6E4]">
@@ -49,7 +49,7 @@ export const SiteFooter: React.FC = () => {
           <div className="md:col-span-2 flex md:justify-end">
             <button
               onClick={scrollToTop}
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 border border-[#350D19] rounded-full text-xs font-sans uppercase tracking-wider text-[#858187] hover:text-[#FFFFFF] hover:border-[#581526] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 border border-[#350D19] rounded-full text-xs font-sans uppercase tracking-wider text-[#B9B2B2] hover:text-[#FFFFFF] hover:border-[#581526] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#581526]"
               aria-label="Back to top of page"
             >
               <span>Back to top</span>
@@ -59,9 +59,9 @@ export const SiteFooter: React.FC = () => {
         </div>
 
         {/* Bottom Metadata */}
-        <div className="pt-8 border-t border-[#350D19]/20 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-xs text-[#858187]">
+        <div className="pt-8 border-t border-[#350D19]/20 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-xs text-[#B9B2B2]">
           <p>© {CURRENT_YEAR} {siteConfig.developer.name}. All rights reserved.</p>
-          <p className="font-mono text-[11px] text-[#858187] text-center sm:text-right">
+          <p className="font-mono text-[11px] text-[#B9B2B2] text-center sm:text-right">
             Editorial 3D Web Architecture • Built with React, Three.js & Tailwind CSS
           </p>
         </div>
