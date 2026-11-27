@@ -575,44 +575,40 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
 
       {/* Editorial Header Status Strip (Transitions dynamically from Light to Dark) */}
       <div
-        className={`relative z-10 flex items-center justify-between pb-3 sm:pb-4 border-b mb-4 sm:mb-6 text-[10px] sm:text-xs font-mono uppercase tracking-widest transition-colors duration-700 ${
-          isDark
-            ? 'border-[#73503B]/35 text-[#E0D5C1]/75'
-            : 'border-[#73503B]/20 text-[#73503B]'
-        }`}
+        className={`relative z-10 flex items-center justify-between pb-3 sm:pb-4 border-b mb-4 sm:mb-6 text-[10px] sm:text-xs font-mono uppercase tracking-widest transition-colors duration-700 ${isDark
+          ? 'border-[#73503B]/35 text-[#E0D5C1]/75'
+          : 'border-[#73503B]/20 text-[#73503B]'
+          }`}
       >
         <div className="flex items-center gap-2">
           <span
-            className={`w-2 h-2 rounded-full transition-colors duration-300 ${
-              isDark
-                ? 'bg-[#FF2638] shadow-[0_0_8px_#FF2638]'
-                : isCursorMoving
+            className={`w-2 h-2 rounded-full transition-colors duration-300 ${isDark
+              ? 'bg-[#FF2638] shadow-[0_0_8px_#FF2638]'
+              : isCursorMoving
                 ? 'bg-[#DDA066] animate-pulse'
                 : 'bg-[#C88A58]'
-            }`}
+              }`}
             aria-hidden="true"
           />
           <span
-            className={`font-semibold transition-colors duration-300 ${
-              isDark
-                ? 'text-[#FF4A5A]'
-                : activeCategory
+            className={`font-semibold transition-colors duration-300 ${isDark
+              ? 'text-[#FF4A5A]'
+              : activeCategory
                 ? 'text-[#461B22]'
                 : 'text-[#461B22]'
-            }`}
+              }`}
           >
             {activeCategory && isDark
               ? `TARGET ACQUIRED: ${activeCategory.toUpperCase()}`
               : activeCategory
-              ? `TARGETING: ${activeCategory.toUpperCase()}`
-              : isCursorMoving
-              ? 'AUTONOMOUS SCANNING: TRACKING CURSOR'
-              : 'RADAR TELEMETRY'}
+                ? `TARGETING: ${activeCategory.toUpperCase()}`
+                : isCursorMoving
+                  ? 'AUTONOMOUS SCANNING: TRACKING CURSOR'
+                  : 'RADAR TELEMETRY'}
           </span>
           <span
-            className={`hidden sm:inline ${
-              isDark ? 'text-[#C88A58]/70' : 'text-[#73503B]/60'
-            }`}
+            className={`hidden sm:inline ${isDark ? 'text-[#C88A58]/70' : 'text-[#73503B]/60'
+              }`}
           >
             {activeCategory && isDark ? '| TARGET LOCKED' : '| ACTIVE OBSERVABILITY'}
           </span>
@@ -620,9 +616,8 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
         <div className="flex items-center gap-3">
           <span className="text-[#C88A58] font-semibold">[06 SECTORS]</span>
           <span
-            className={`hidden sm:inline ${
-              isDark ? 'text-[#E0D5C1]/60' : 'text-[#523828]'
-            }`}
+            className={`hidden sm:inline ${isDark ? 'text-[#E0D5C1]/60' : 'text-[#523828]'
+              }`}
           >
             360° COVERAGE
           </span>
@@ -748,11 +743,10 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
 
       {/* Editorial Footer Legend */}
       <div
-        className={`relative z-10 mt-5 sm:mt-6 pt-3 sm:pt-4 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left font-mono text-[10px] sm:text-xs transition-colors duration-700 ${
-          isDark
-            ? 'border-[#73503B]/30 text-[#E0D5C1]/60'
-            : 'border-[#73503B]/15 text-[#73503B]'
-        }`}
+        className={`relative z-10 mt-5 sm:mt-6 pt-3 sm:pt-4 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left font-mono text-[10px] sm:text-xs transition-colors duration-700 ${isDark
+          ? 'border-[#73503B]/30 text-[#E0D5C1]/60'
+          : 'border-[#73503B]/15 text-[#73503B]'
+          }`}
       >
         <span>CENTRAL SYSTEM: AUTONOMOUS OCULAR GUIDANCE</span>
         <span className={isDark ? 'text-[#DDA066]' : 'text-[#8A5240]'}>
