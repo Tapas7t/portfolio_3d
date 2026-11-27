@@ -17,6 +17,7 @@ import { ServicesSection } from './components/sections/ServicesSection'
 import { ProjectsSection } from './components/sections/ProjectsSection'
 import { PhilosophySection } from './components/sections/PhilosophySection'
 import { TechnicalFactsSection } from './components/sections/TechnicalFactsSection'
+import { CertificatesSection } from './components/sections/CertificatesSection'
 import { FAQSection } from './components/sections/FAQSection'
 import { ContactSection } from './components/sections/ContactSection'
 
@@ -72,10 +73,13 @@ export function App() {
         {/* 07. Selected Projects Showcase (Parallax & Image Reveal) */}
         <ProjectsSection />
 
-        {/* 08. Accessible FAQ Accordion */}
+        {/* 08. Verified Certifications & Credentials */}
+        <CertificatesSection />
+
+        {/* 09. Accessible FAQ Accordion */}
         <FAQSection />
 
-        {/* 09. Contact Section & Direct Inquiries */}
+        {/* 10. Contact Section & Direct Inquiries */}
         <ContactSection />
       </main>
 

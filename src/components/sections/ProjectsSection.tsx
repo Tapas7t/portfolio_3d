@@ -29,7 +29,7 @@ export const ProjectsSection: React.FC = () => {
       {/* Cinematic Heading Focus Block */}
       <div data-cinematic="header" className="space-y-4 sm:space-y-5 mb-8 sm:mb-10 lg:mb-12 max-w-4xl will-change-transform">
         <div data-cinematic="subtitle" className="will-change-transform">
-          <SectionLabel number="07" label="Selected Works / Case Studies" />
+          <SectionLabel label="Selected Case Studies" />
         </div>
         <div data-cinematic="title" className="will-change-transform">
           <EditorialHeading

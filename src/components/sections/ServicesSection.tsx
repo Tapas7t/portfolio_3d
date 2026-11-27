@@ -30,10 +30,9 @@ export const ServicesSection: React.FC = () => {
     >
       {/* Cinematic Heading Focus Block */}
       <div data-cinematic="header" className="space-y-6 mb-12 sm:mb-16 max-w-4xl will-change-transform">
-        <div data-cinematic="subtitle" className="inline-flex items-center gap-3 font-sans text-xs uppercase tracking-[0.2em] text-[#E0D5C1] will-change-transform">
-          <span className="text-[#C88A58] font-mono font-semibold tracking-wider">[04]</span>
-          <span className="w-6 h-px bg-[#C88A58]/50" aria-hidden="true" />
-          <span className="tracking-[0.22em] text-[#FBF8F3] font-medium">Capabilities / Spectrum</span>
+        <div data-cinematic="subtitle" className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.2em] text-[#E0D5C1] will-change-transform">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58]" aria-hidden="true" />
+          <span className="tracking-[0.22em] text-[#FBF8F3] font-medium">Capabilities & Services</span>
         </div>
         <div data-cinematic="title" className="will-change-transform">
           <EditorialHeading
@@ -92,7 +91,7 @@ export const ServicesSection: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="font-mono text-xs text-[#C88A58] font-semibold">[0{idx + 1}]</span>
+                    <span className="font-mono text-xs text-[#C88A58] font-semibold">0{idx + 1}</span>
                     <div className="flex items-center gap-1.5">
                       <span className="text-[10px] font-mono text-[#E0D5C1] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
                         Explore

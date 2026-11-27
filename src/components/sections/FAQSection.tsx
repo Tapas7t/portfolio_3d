@@ -29,7 +29,7 @@ export const FAQSection: React.FC = () => {
         {/* Cinematic Heading Focus Block */}
         <div data-cinematic="header" className="lg:col-span-5 space-y-6 will-change-transform">
           <div data-cinematic="subtitle" className="will-change-transform">
-            <SectionLabel number="08" label="Inquiries / Clarifications" />
+            <SectionLabel label="Frequently Asked Questions" />
           </div>
           <div data-cinematic="title" className="will-change-transform">
             <EditorialHeading

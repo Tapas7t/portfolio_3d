@@ -2,27 +2,21 @@ import type { SocialLink } from '../types'
 
 export const socialConfig: SocialLink[] = [
   {
-    label: "Email",
-    platform: "email",
-    url: null, // Configure your email e.g. "mailto:youremail@domain.com"
-    handle: "Configure Email in config/social.ts"
-  },
-  {
     label: "GitHub",
     platform: "github",
-    url: null, // Configure your GitHub URL e.g. "https://github.com/yourusername"
-    handle: "github.com (configurable)"
+    url: "https://github.com/Tapas7t",
+    handle: "github.com/Tapas7t"
   },
   {
     label: "LinkedIn",
     platform: "linkedin",
-    url: null, // Configure your LinkedIn URL e.g. "https://linkedin.com/in/yourusername"
-    handle: "linkedin.com (configurable)"
+    url: "https://www.linkedin.com/in/tapas-karmakar-276a37438",
+    handle: "linkedin.com/in/tapas-karmakar-276a37438"
   },
   {
     label: "Resume",
     platform: "resume",
-    url: null, // Link to your PDF resume when ready
-    handle: "Available upon request"
+    url: "/Tapas-Karmakar-Resume.pdf",
+    handle: "Tapas-Karmakar-Resume.pdf"
   }
 ]

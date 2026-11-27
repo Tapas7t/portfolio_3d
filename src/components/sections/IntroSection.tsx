@@ -16,8 +16,8 @@ export const IntroSection: React.FC = () => {
   return (
     <section
       id="intro"
-      className="relative min-h-[100svh] w-full flex flex-col justify-between pt-8 sm:pt-10 pb-8 sm:pb-10 px-6 sm:px-12 max-w-[1440px] mx-auto overflow-hidden bg-transparent text-[#191615] select-none pointer-events-none"
-      aria-label="Scene 00: 3D Arrow Prologue"
+      className="relative min-h-[100svh] w-full flex flex-col justify-between pt-24 sm:pt-28 pb-8 sm:pb-10 px-6 sm:px-12 max-w-[1440px] mx-auto overflow-hidden bg-transparent text-[#191615] select-none pointer-events-none"
+      aria-label="3D Arrow Interactive Prologue"
     >
       {/* Top Editorial Micro-Label */}
       <div
@@ -27,12 +27,8 @@ export const IntroSection: React.FC = () => {
         <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[#E0D5C1] bg-[#FBF8F3]/90 backdrop-blur-sm shadow-sm">
           <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58] animate-pulse" aria-hidden="true" />
           <span className="font-sans text-[11px] sm:text-xs tracking-wider uppercase text-[#523828] font-medium">
-            Scene 00 / Prologue
+            Interactive Prologue
           </span>
-        </div>
-
-        <div className="hidden sm:flex items-center gap-2 text-[#73503B]/70 tracking-[0.25em] uppercase text-[10px]">
-          <span>[ PERSISTENT 3D TRAJECTORY ]</span>
         </div>
       </div>
 
@@ -46,14 +42,9 @@ export const IntroSection: React.FC = () => {
         data-animate="intro-content"
         className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#73503B]/20 text-xs text-[#73503B] will-change-transform pointer-events-auto"
       >
-        <div className="hidden sm:flex items-center gap-2.5">
-          <span className="font-mono text-[10px] text-[#C88A58] uppercase tracking-wider font-semibold">
-            Status
-          </span>
-          <span className="w-4 h-px bg-[#73503B]/30" aria-hidden="true" />
-          <span className="font-sans text-[11px] text-[#523828]">
-            Aerodynamic launch stance • Ready for flight
-          </span>
+        <div className="hidden sm:flex items-center gap-2 text-[#523828] text-xs font-sans">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58]" aria-hidden="true" />
+          <span>Interactive flight trajectory begins below</span>
         </div>
 
         <a

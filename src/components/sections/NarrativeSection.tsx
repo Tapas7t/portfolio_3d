@@ -26,19 +26,9 @@ export const NarrativeSection: React.FC = () => {
       <div className="absolute right-0 sm:right-8 top-1/2 -translate-y-1/2 w-64 sm:w-96 h-64 sm:h-96 rounded-full bg-[#C88A58]/5 blur-3xl pointer-events-none motion-reduce:hidden" aria-hidden="true" />
       <div className="absolute left-0 sm:left-12 bottom-8 w-48 sm:w-64 h-48 sm:h-64 rounded-full bg-[#461B22]/5 blur-2xl pointer-events-none motion-reduce:hidden" aria-hidden="true" />
 
-      {/* Floating circular editorial badge (Desktop only) */}
-      <div 
-        className="absolute right-12 top-16 hidden lg:flex items-center justify-center w-24 h-24 rounded-full border border-[#E0D5C1] bg-[#FBF8F3]/80 backdrop-blur-md animate-[spin_20s_linear_infinite] motion-reduce:animate-none"
-        aria-hidden="true"
-      >
-        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#73503B]">
-          • CONTINUUM •
-        </span>
-      </div>
-
       <div data-animate="narrative-content" className="relative z-10 max-w-5xl mx-auto space-y-10 sm:space-y-12 will-change-transform">
         <div ref={narrativeHeaderRef} className="space-y-6">
-          <SectionLabel number="02" label="Narrative / Mindset" />
+          <SectionLabel label="Engineering Mindset" />
 
           {/* Large Editorial Statement with Line-by-Line Reveal */}
           <div data-animate="narrative-headline" className="space-y-5 sm:space-y-6 will-change-transform">
@@ -73,18 +63,18 @@ export const NarrativeSection: React.FC = () => {
         <div ref={narrativeCardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 pt-4 sm:pt-6">
           {[
             {
-              num: '[01 / DISCOVERY]',
+              tag: 'Discovery',
               title: 'Continuous Inquiry',
-              desc: 'Diving deep into emerging protocols, database paradigms, and language features to solve concrete bottlenecks rather than chasing ephemeral hype.',
+              desc: 'Investigating core fundamentals, database paradigms, and language features to solve concrete bottlenecks rather than chasing ephemeral trends.',
             },
             {
-              num: '[02 / ENGINEERING]',
-              title: 'Disciplined Architecture',
-              desc: 'Writing defensively: structured schemas, explicit TypeScript types, clear error boundaries, and decoupled systems built to outlive initial deadlines.',
+              tag: 'Architecture',
+              title: 'Disciplined Structure',
+              desc: 'Writing defensive, typed, and modular code with clear error boundaries and decoupled boundaries built to outlive initial release cycles.',
             },
             {
-              num: '[03 / UTILITY]',
-              title: 'Human Utility',
+              tag: 'Human Utility',
+              title: 'Practical Impact',
               desc: 'Every interface transition and database query exists for a person: reducing cognitive friction, clarifying data state, and empowering real tasks.',
             },
           ].map((card, i) => (
@@ -100,7 +90,7 @@ export const NarrativeSection: React.FC = () => {
                 data-animate="narrative-card"
                 className="h-full p-6 border border-[#E0D5C1] bg-[#FBF8F3] space-y-3 transition-colors hover:border-[#461B22] shadow-sm hover:shadow-md"
               >
-                <span className="font-mono text-xs text-[#C88A58] font-semibold">{card.num}</span>
+                <span className="font-mono text-xs uppercase tracking-wider text-[#C88A58] font-semibold">{card.tag}</span>
                 <h3 className="font-serif italic text-2xl text-[#461B22]">{card.title}</h3>
                 <p className="font-sans text-xs sm:text-sm text-[#523828] leading-relaxed font-normal">
                   {card.desc}

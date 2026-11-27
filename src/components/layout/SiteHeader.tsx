@@ -46,13 +46,13 @@ export const SiteHeader: React.FC = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 px-6 sm:px-12 py-5 transition-all duration-500 flex items-center justify-between ${headerBackgroundClass}`}
+        className={`fixed top-0 left-0 right-0 z-50 px-6 sm:px-12 py-5 transition-all duration-500 flex items-center justify-between pointer-events-auto ${headerBackgroundClass}`}
       >
         {/* Left: Work & Menu Actions */}
-        <div className="flex items-center gap-4 sm:gap-8">
+        <div className="flex items-center gap-3 sm:gap-6">
           <a
             href="#projects"
-            className={`font-sans text-xs uppercase tracking-[0.2em] hover:-translate-y-0.5 active:translate-y-0 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2638] rounded px-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center ${linkColorClass}`}
+            className={`font-sans text-xs uppercase tracking-[0.2em] hover:-translate-y-0.5 active:translate-y-0 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2638] rounded px-2 min-h-[44px] inline-flex items-center justify-center ${linkColorClass}`}
           >
             Work
           </a>
@@ -83,19 +83,20 @@ export const SiteHeader: React.FC = () => {
           </a>
         </div>
 
-        {/* Right: Contact / Let's Talk CTA */}
-        <div className="flex items-center gap-3">
+        {/* Right: Resume (Dark Button Navigates to Resume Section) */}
+        <div className="flex items-center">
           <a
-            href="#contact"
-            className={`inline-flex items-center justify-center min-h-[44px] gap-1.5 px-3.5 sm:px-4 py-2 rounded-full border transition-all font-sans text-xs uppercase tracking-wider group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2638] ${
+            href="#resume"
+            className={`inline-flex items-center justify-center min-h-[38px] sm:min-h-[44px] gap-1.5 px-4 py-2 rounded-full border transition-all font-sans text-xs uppercase tracking-wider group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58] ${
               isDark
-                ? 'border-[#FF2638]/60 bg-[#3D121B] hover:bg-[#461B22] text-[#FBF8F3] shadow-[0_0_12px_rgba(255,38,56,0.25)]'
-                : 'border-[#461B22] bg-[#461B22] hover:bg-[#5A232C] hover:border-[#5A232C] text-[#FBF8F3]'
+                ? 'border-[#3D1820] bg-[#120F0F] hover:bg-[#1E1114] hover:border-[#C88A58] text-[#FBF8F3] shadow-[0_0_12px_rgba(0,0,0,0.6)]'
+                : 'border-[#24171A] bg-[#191615] hover:bg-[#2A141A] hover:border-[#C88A58] text-[#FBF8F3] shadow-sm'
             } hover:-translate-y-0.5 active:scale-[0.97]`}
+            aria-label="Navigate to Resume section"
+            title="View and download Tapas Karmakar Resume"
           >
-            <span className="hidden xs:inline">Let's talk</span>
-            <span className="xs:hidden">Talk</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#C88A58] group-hover:text-[#FBF8F3] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <span>Resume</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#C88A58] group-hover:text-[#FFFFFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>
         </div>
       </header>

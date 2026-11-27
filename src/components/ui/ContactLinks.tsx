@@ -1,13 +1,10 @@
 import React, { useState } from 'react'
 import { siteConfig } from '../../config/site'
-import { socialConfig } from '../../config/social'
 import { Copy, Check, ArrowUpRight, Send, Mail } from 'lucide-react'
 import { useCardGridReveal } from '../../hooks/useCardGridReveal'
 
 export const ContactLinks: React.FC = () => {
   const [copied, setCopied] = useState(false)
-  const [noteSubject, setNoteSubject] = useState('')
-  const [noteBody, setNoteBody] = useState('')
   const contactGridRef = useCardGridReveal<HTMLDivElement>({
     start: 'top 88%',
     stagger: 0.08,
@@ -22,15 +19,6 @@ export const ContactLinks: React.FC = () => {
     navigator.clipboard.writeText(email)
     setCopied(true)
     setTimeout(() => setCopied(false), 2200)
-  }
-
-  // Real client-side mailto trigger - No fake form submission
-  const handleDirectEmail = (e: React.FormEvent) => {
-    e.preventDefault()
-    const targetEmail = email || 'inquiry@tapas.dev'
-    const subject = encodeURIComponent(noteSubject || 'Project Inquiry / Collaboration')
-    const body = encodeURIComponent(noteBody || 'Hello, I would like to discuss an engineering collaboration.')
-    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`
   }
 
   return (
@@ -84,96 +72,152 @@ export const ContactLinks: React.FC = () => {
           )}
         </div>
 
-        {/* Quick Mailto Composer */}
-        <form onSubmit={handleDirectEmail} className="mt-6 space-y-4">
+        {/* Direct Email Actions (Default Mail Client & Web Gmail Fallback) */}
+        <div className="mt-6 space-y-4">
           <p className="font-sans text-xs uppercase tracking-wider text-[#E0D5C1]">
-            Or Compose Quick Direct Inquiry
+            Direct Electronic Mail Actions
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label htmlFor="contact-subject" className="sr-only">
-                Inquiry Subject
-              </label>
-              <input
-                id="contact-subject"
-                name="subject"
-                type="text"
-                placeholder="Inquiry Subject / Topic"
-                aria-label="Inquiry Subject or Topic"
-                value={noteSubject}
-                onChange={(e) => setNoteSubject(e.target.value)}
-                className="w-full px-4 py-2.5 min-h-[44px] bg-[#191615] border border-[#461B22] text-xs font-sans text-[#FBF8F3] placeholder-[#E0D5C1]/50 focus:border-[#C88A58] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C88A58]"
-              />
-            </div>
-            <button
-              type="submit"
-              className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-[#461B22] hover:bg-[#5A232C] hover:-translate-y-0.5 active:scale-[0.97] text-[#FBF8F3] text-xs font-sans uppercase tracking-wider transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58]"
-              aria-label="Send email inquiry via your default mail client"
+          <div className="flex flex-wrap items-center gap-3">
+            {/* 1. Default Mail Client Anchor (mailto:) */}
+            <a
+              href="mailto:contactattapas@gmail.com?subject=Project%20Inquiry%20%2F%20Collaboration"
+              className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-[#461B22] hover:bg-[#5A232C] hover:-translate-y-0.5 active:scale-[0.97] text-[#FBF8F3] text-xs font-sans uppercase tracking-wider transition-all duration-300 rounded shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58]"
+              aria-label="Open default email application"
             >
-              <span>Launch Email Client</span>
+              <span>Launch Default Mail App</span>
               <Send className="w-3.5 h-3.5 text-[#C88A58] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
+            </a>
+
+            {/* 2. Web Gmail Direct Composer Fallback (Browser Compatibility) */}
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=contactattapas@gmail.com&su=Project+Inquiry"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] border border-[#73503B]/60 bg-[#1E1114] hover:bg-[#2A141A] hover:border-[#C88A58] hover:-translate-y-0.5 active:scale-[0.97] text-[#FBF8F3] text-xs font-sans uppercase tracking-wider transition-all duration-300 rounded shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58]"
+              aria-label="Compose email in Gmail web app (opens in new tab)"
+            >
+              <span>Compose in Gmail Web</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#C88A58] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
           </div>
-          <div>
-            <label htmlFor="contact-body" className="sr-only">
-              Inquiry Message
-            </label>
-            <textarea
-              id="contact-body"
-              name="body"
-              rows={3}
-              placeholder="Brief note or project scope..."
-              aria-label="Brief note or project scope"
-              value={noteBody}
-              onChange={(e) => setNoteBody(e.target.value)}
-              className="w-full px-4 py-2.5 bg-[#191615] border border-[#461B22] text-xs font-sans text-[#FBF8F3] placeholder-[#E0D5C1]/50 focus:border-[#C88A58] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C88A58]"
-            />
-          </div>
-        </form>
+          <p className="font-mono text-[11px] text-[#A89084] leading-relaxed">
+            Choose "Launch Default Mail App" for Outlook / Apple Mail / Thunderbird, or "Compose in Gmail Web" to draft directly in your browser.
+          </p>
+        </div>
 
         <p className="font-sans text-xs text-[#E0D5C1] mt-4 font-normal">
           {siteConfig.contact.locationNotice}
         </p>
       </div>
 
-      {/* Ruled Social & Resume Links Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {socialConfig.map((item) => {
-          const isConfigured = Boolean(item.url)
-          return (
-            <div
-              key={item.label}
-              data-reveal="card"
-              className={`group/card p-5 border border-[#461B22]/60 bg-[#191615] flex flex-col justify-between ${
-                isConfigured ? "hover:border-[#C88A58] hover:bg-[#24171A] hover:-translate-y-1 hover:shadow-lg" : "opacity-80"
-              } transition-all duration-300`}
-            >
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-sans text-[11px] uppercase tracking-wider text-[#E0D5C1] group-hover/card:text-[#FBF8F3] transition-colors font-medium">
-                  {item.label}
-                </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58] group-hover/card:scale-125 transition-transform duration-300" />
-              </div>
-
-              {isConfigured && item.url ? (
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/link inline-flex items-center justify-between text-sm text-[#FBF8F3] hover:text-[#FFFFFF] active:scale-[0.98] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58] rounded py-0.5"
-                >
-                  <span>Open {item.label}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C88A58] transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                </a>
-              ) : (
-                <div className="space-y-0.5">
-                  <span className="text-xs font-mono text-[#FBF8F3]">Configurable Slot</span>
-                  <p className="text-[10px] font-sans text-[#E0D5C1]">{item.handle}</p>
-                </div>
-              )}
+      {/* Ruled Social & Resume Links Row (Full Box Clickable: GitHub, LinkedIn, Resume) */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        {/* 1. GitHub Full Box Clickable */}
+        <a
+          href="https://github.com/Tapas7t"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-reveal="card"
+          className="group/card p-6 border border-[#461B22]/60 bg-[#191615] hover:border-[#C88A58] hover:bg-[#24171A] hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[160px] rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58] scroll-mt-28"
+          aria-label="Open Tapas Karmakar GitHub profile in a new tab"
+        >
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <span className="font-sans text-[11px] uppercase tracking-wider text-[#E0D5C1] group-hover/card:text-[#FBF8F3] transition-colors font-medium">
+                GitHub
+              </span>
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border border-[#73503B]/60 bg-[#1E1114] text-[#C88A58] font-medium">
+                Code Repos
+              </span>
             </div>
-          )
-        })}
+            <p className="font-serif italic text-xl text-[#FBF8F3] group-hover/card:text-white transition-colors">
+              @Tapas7t
+            </p>
+            <p className="font-mono text-xs text-[#A89084] mt-1">
+              github.com/Tapas7t
+            </p>
+          </div>
+
+          <div className="mt-5 pt-3 border-t border-[#461B22]/60 flex items-center justify-between">
+            <span className="font-sans text-xs uppercase tracking-wider text-[#C88A58] group-hover/card:text-[#FFC488] font-medium flex items-center gap-1.5">
+              <span>Open GitHub</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5" />
+            </span>
+            <span className="font-mono text-[10px] text-[#A89084]">Profile ↗</span>
+          </div>
+        </a>
+
+        {/* 2. LinkedIn Full Box Clickable */}
+        <a
+          href="https://www.linkedin.com/in/tapas-karmakar-276a37438"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-reveal="card"
+          className="group/card p-6 border border-[#461B22]/60 bg-[#191615] hover:border-[#C88A58] hover:bg-[#24171A] hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[160px] rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58]"
+          aria-label="Open Tapas Karmakar LinkedIn profile in a new tab"
+        >
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <span className="font-sans text-[11px] uppercase tracking-wider text-[#E0D5C1] group-hover/card:text-[#FBF8F3] transition-colors font-medium">
+                LinkedIn
+              </span>
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border border-[#73503B]/60 bg-[#1E1114] text-[#C88A58] font-medium">
+                Professional
+              </span>
+            </div>
+            <p className="font-serif italic text-xl text-[#FBF8F3] group-hover/card:text-white transition-colors">
+              Tapas Karmakar
+            </p>
+            <p className="font-mono text-xs text-[#A89084] mt-1">
+              linkedin.com/in/tapas-karmakar-276a37438
+            </p>
+          </div>
+
+          <div className="mt-5 pt-3 border-t border-[#461B22]/60 flex items-center justify-between">
+            <span className="font-sans text-xs uppercase tracking-wider text-[#C88A58] group-hover/card:text-[#FFC488] font-medium flex items-center gap-1.5">
+              <span>Open LinkedIn</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5" />
+            </span>
+            <span className="font-mono text-[10px] text-[#A89084]">Connect ↗</span>
+          </div>
+        </a>
+
+        {/* 3. Resume Full Box Clickable with Tag */}
+        <a
+          id="resume"
+          href="/Tapas-Karmakar-Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          download="Tapas-Karmakar-Resume.pdf"
+          data-reveal="card"
+          className="group/card p-6 border border-[#461B22]/60 bg-[#191615] hover:border-[#C88A58] hover:bg-[#24171A] hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[160px] rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58]"
+          aria-label="Download Tapas Karmakar Resume PDF"
+        >
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <span className="font-sans text-[11px] uppercase tracking-wider text-[#E0D5C1] group-hover/card:text-[#FBF8F3] transition-colors font-medium">
+                Resume
+              </span>
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border border-[#C88A58]/60 bg-[#C88A58]/15 text-[#FFC488] font-medium shadow-[0_0_8px_rgba(200,138,88,0.2)]">
+                PDF Ready
+              </span>
+            </div>
+            <p className="font-serif italic text-xl text-[#FBF8F3] group-hover/card:text-white transition-colors">
+              Tapas Karmakar
+            </p>
+            <p className="font-mono text-xs text-[#A89084] mt-1">
+              Full-Stack Developer · React · Next.js · Node.js
+            </p>
+          </div>
+
+          <div className="mt-5 pt-3 border-t border-[#461B22]/60 flex items-center justify-between">
+            <span className="font-sans text-xs uppercase tracking-wider text-[#C88A58] group-hover/card:text-[#FFC488] font-medium flex items-center gap-1.5">
+              <span>Download PDF</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5" />
+            </span>
+            <span className="font-mono text-[10px] text-[#A89084]">101 KB · PDF</span>
+          </div>
+        </a>
       </div>
     </div>
   )

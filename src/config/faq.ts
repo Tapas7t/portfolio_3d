@@ -3,26 +3,26 @@ import type { FAQItem } from '../types'
 export const faqConfig: FAQItem[] = [
   {
     question: "Who am I?",
-    answer: "I am a Full-Stack Developer focused on building modern web applications, resilient backend architectures, interactive user experiences, and AI-powered products. I take pride in combining thoughtful visual craftsmanship with dependable software engineering."
+    answer: "I am Tapas, a full-stack developer committed to engineering rigor, disciplined architecture, and clear human-centered interfaces."
   },
   {
     question: "What do I build?",
-    answer: "I build complete full-stack web applications, operational platforms (such as clinic and CRM systems), RESTful APIs, contextual AI tools, and bespoke interactive web experiences that demand high attention to detail."
+    answer: "Production-ready web applications, operational platforms (such as multi-doctor healthcare tools and CRM systems), RESTful microservices, and interactive web tools that require high attention to detail."
   },
   {
     question: "Which technologies do I work with?",
-    answer: "My core technical stack includes React, Next.js, TypeScript, JavaScript, and Tailwind CSS on the frontend; Node.js and Express.js on the backend; MongoDB, Mongoose, and SQLite for data persistence; Python for scripting and AI API integrations; and Git/GitHub for version control."
+    answer: "TypeScript, React, Next.js, Node.js, Express, MongoDB, SQLite, and Tailwind CSS, complemented by Python for machine learning workflows and AI integration."
   },
   {
     question: "What projects am I currently building?",
-    answer: "I am actively developing MedConsults (a clinic management system for multi-doctor practices), LeadFlow (a structured lead qualification and CRM platform), and exploring NavGenie AI (an AI-powered local discovery and travel itinerary assistant)."
+    answer: "MedConsults (a clinic management system), LeadFlow (a sales pipeline and CRM platform), and NavGenie AI (a contextual travel exploration assistant)."
   },
   {
-    question: "What am I interested in learning?",
-    answer: "I am actively exploring vector search embeddings, semantic retrieval architectures, agentic LLM orchestration workflows, and advanced WebGL/GLSL shader techniques to create richer browser experiences without performance compromises."
+    question: "What technical frontiers am I exploring?",
+    answer: "Vector retrieval systems, agentic workflow orchestration, and high-performance WebGL shaders that create tactile web experiences without performance penalties."
   },
   {
     question: "How can someone contact me?",
-    answer: "You can reach out through the contact section below via direct email or connect through my GitHub and LinkedIn profiles. I am open to discussing full-time opportunities, engineering collaborations, and interesting product challenges."
+    answer: "Direct email (contactattapas@gmail.com) is the quickest channel. You can also reach out via LinkedIn or inspect my code on GitHub. I am open to full-time engineering roles and select technical engagements."
   }
 ]

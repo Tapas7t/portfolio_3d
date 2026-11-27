@@ -20,17 +20,17 @@ interface TypographyState {
 const KINETIC_STATES: TypographyState[] = [
   {
     word: 'Design',
-    subtitle: 'DESIGNING THOUGHTFUL DIGITAL EXPERIENCES',
+    subtitle: 'PURPOSEFUL INTERFACES WITH CLARITY AND TACTILE RESTRAINT',
     step: '01',
   },
   {
     word: 'Build',
-    subtitle: 'ENGINEERING MODERN WEB APPLICATIONS',
+    subtitle: 'RESILIENT FULL-STACK SYSTEMS FROM SCHEMA TO CLIENT',
     step: '02',
   },
   {
     word: 'Innovate',
-    subtitle: 'EXPLORING INTELLIGENT SOLUTIONS WITH TECHNOLOGY',
+    subtitle: 'PRACTICAL AI INTEGRATION DELIVERING MEASURABLE UTILITY',
     step: '03',
   },
 ]
@@ -269,19 +269,19 @@ export const HeroKineticTypography: React.FC<HeroKineticTypographyProps> = ({
       <div className="flex items-center gap-4 sm:gap-6 pt-6 sm:pt-8">
         <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs tracking-wider">
           <span ref={step1Ref} className="transition-colors duration-200">
-            01 DESIGN
+            DESIGN
           </span>
           <span className="text-[#73503B]/30" aria-hidden="true">
             /
           </span>
           <span ref={step2Ref} className="transition-colors duration-200">
-            02 BUILD
+            BUILD
           </span>
           <span className="text-[#73503B]/30" aria-hidden="true">
             /
           </span>
           <span ref={step3Ref} className="transition-colors duration-200">
-            03 INNOVATE
+            INNOVATE
           </span>
         </div>
 

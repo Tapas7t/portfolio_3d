@@ -89,16 +89,11 @@ export const TechnicalFactsSection: React.FC = () => {
       {/* 2. Structured Section Content Container */}
       <div className={isEnclosed ? 'relative z-10 max-w-[1440px] mx-auto px-4 sm:px-12' : ''}>
         {/* Cinematic Heading Focus Block */}
-        <div data-cinematic="header" className="space-y-6 mb-12 sm:mb-16 max-w-4xl will-change-transform">
+        <div data-cinematic="header" className="space-y-6 mb-10 sm:mb-12 max-w-4xl will-change-transform">
           <div data-cinematic="subtitle" className="will-change-transform">
             <SectionLabel
-              number="06"
-              label="Technical Facts / Stack"
-              className={
-                isDark
-                  ? '[&_span:first-child]:text-[#DDA066] [&_span:last-child]:text-[#F5EDE4] [&_span:nth-child(2)]:bg-[#73503B]/60'
-                  : '[&_span:first-child]:text-[#461B22] [&_span:last-child]:text-[#523828] [&_span:nth-child(2)]:bg-[#73503B]/30'
-              }
+              label="Technology Radar"
+              className={isDark ? '[&_span:last-child]:text-[#F5EDE4]' : ''}
             />
           </div>
           <div data-cinematic="title" className="will-change-transform">
@@ -113,11 +108,11 @@ export const TechnicalFactsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Ruled Technical Divider (Animated by scrollStorytelling) */}
+        {/* Restrained Accent Guideline (Animated by scrollStorytelling) */}
         <div
           data-animate="facts-rule"
-          className={`w-full border-t mb-8 sm:mb-12 will-change-transform transition-colors duration-700 ease-out ${
-            isDark ? 'border-[#73503B]/40' : 'border-[#73503B]/25'
+          className={`w-32 h-px mb-8 sm:mb-10 will-change-transform transition-colors duration-700 ease-out ${
+            isDark ? 'bg-[#73503B]/40' : 'bg-[#73503B]/25'
           }`}
         />
 

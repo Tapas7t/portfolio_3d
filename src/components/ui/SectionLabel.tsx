@@ -7,13 +7,12 @@ import { cn } from '../../utils/cn'
 gsap.registerPlugin(ScrollTrigger)
 
 interface SectionLabelProps {
-  number: string
+  number?: string
   label: string
   className?: string
 }
 
 export const SectionLabel: React.FC<SectionLabelProps> = ({
-  number,
   label,
   className,
 }) => {
@@ -55,12 +54,11 @@ export const SectionLabel: React.FC<SectionLabelProps> = ({
       ref={labelRef}
       data-reveal="label"
       className={cn(
-        "inline-flex items-center gap-3 font-sans text-xs uppercase tracking-[0.2em] text-[#73503B] will-change-transform",
+        "inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.2em] text-[#73503B] will-change-transform",
         className
       )}
     >
-      <span className="text-[#461B22] font-mono font-semibold tracking-wider">[{number}]</span>
-      <span className="w-6 h-px bg-[#73503B]/30" aria-hidden="true" />
+      <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58]" aria-hidden="true" />
       <span className="tracking-[0.22em] text-[#523828] font-medium">{label}</span>
     </div>
   )

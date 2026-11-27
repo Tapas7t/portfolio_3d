@@ -1,5 +1,6 @@
 import React from 'react'
 import { siteConfig } from '../../config/site'
+import { SectionLabel } from '../ui/SectionLabel'
 import { useTextReveal } from '../../hooks/useTextReveal'
 import { useCardGridReveal } from '../../hooks/useCardGridReveal'
 
@@ -29,12 +30,7 @@ export const AboutSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Left Column: Oversized Serif Headline with Line Reveals */}
           <div ref={aboutLeftRef} className="lg:col-span-5 space-y-5 sm:space-y-6">
-            {/* Section Label in Warm Tone */}
-            <div data-reveal="label" className="inline-flex items-center gap-3 font-sans text-xs uppercase tracking-[0.2em] text-[#73503B] mb-2 sm:mb-4 will-change-transform">
-              <span className="font-mono font-medium text-[#461B22]">[03]</span>
-              <span data-reveal="rule" className="w-8 h-px bg-[#73503B]/30 inline-block will-change-transform" aria-hidden="true" />
-              <span className="text-[#523828] font-medium">About / Background</span>
-            </div>
+            <SectionLabel label="Background & Direction" className="mb-2 sm:mb-4" />
 
             <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl xl:text-7xl text-[#461B22] font-normal leading-[1.04] tracking-tight break-words">
               <span className="block overflow-hidden py-0.5">
@@ -91,7 +87,7 @@ export const AboutSection: React.FC = () => {
             >
               <div data-reveal="card" className="group space-y-2 will-change-transform p-4 rounded border border-[#E0D5C1]/60 bg-[#FBF8F3]/60 hover:border-[#461B22] hover:bg-[#FBF8F3] transition-all duration-300 hover:-translate-y-0.5 shadow-none hover:shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#461B22] font-semibold">[ 01 / FRONTEND ]</span>
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#461B22] font-semibold">Frontend</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58] transition-colors" />
                 </div>
                 <h3 className="font-serif italic text-xl text-[#461B22] group-hover:text-[#5A232C] transition-colors">Interface Precision</h3>
@@ -102,7 +98,7 @@ export const AboutSection: React.FC = () => {
 
               <div data-reveal="card" className="group space-y-2 will-change-transform p-4 rounded border border-[#E0D5C1]/60 bg-[#FBF8F3]/60 hover:border-[#461B22] hover:bg-[#FBF8F3] transition-all duration-300 hover:-translate-y-0.5 shadow-none hover:shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#461B22] font-semibold">[ 02 / BACKEND ]</span>
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#461B22] font-semibold">Backend</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58] transition-colors" />
                 </div>
                 <h3 className="font-serif italic text-xl text-[#461B22] group-hover:text-[#5A232C] transition-colors">Dependable Core</h3>
@@ -113,7 +109,7 @@ export const AboutSection: React.FC = () => {
 
               <div data-reveal="card" className="group space-y-2 will-change-transform p-4 rounded border border-[#E0D5C1]/60 bg-[#FBF8F3]/60 hover:border-[#461B22] hover:bg-[#FBF8F3] transition-all duration-300 hover:-translate-y-0.5 shadow-none hover:shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#461B22] font-semibold">[ 03 / AI ]</span>
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#461B22] font-semibold">AI & Automation</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58] transition-colors" />
                 </div>
                 <h3 className="font-serif italic text-xl text-[#461B22] group-hover:text-[#5A232C] transition-colors">Intelligent Utility</h3>

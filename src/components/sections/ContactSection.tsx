@@ -12,15 +12,14 @@ export const ContactSection: React.FC = () => {
     <section 
       id="contact" 
       data-animate="contact-surface"
-      className="py-24 sm:py-40 px-5 sm:px-12 max-w-[1440px] mx-auto border-t border-[#461B22]/40 bg-gradient-to-b from-[#191615]/95 via-[#2C0D13]/95 to-[#191615] backdrop-blur-md rounded-2xl my-8 scroll-mt-20 overflow-hidden shadow-2xl text-[#FBF8F3] will-change-transform"
+      className="pt-24 sm:pt-36 pb-36 sm:pb-48 px-5 sm:px-12 max-w-[1440px] mx-auto border-t border-[#461B22]/40 bg-gradient-to-b from-[#191615]/95 via-[#2C0D13]/95 to-[#191615] backdrop-blur-md rounded-2xl my-8 scroll-mt-20 overflow-hidden shadow-2xl text-[#FBF8F3] will-change-transform"
       aria-label="Contact Section"
     >
       <div className="max-w-4xl mx-auto space-y-10 sm:space-y-12">
         <div ref={contactHeaderRef} className="text-center space-y-5 sm:space-y-6">
-          <div className="inline-flex items-center gap-3 font-sans text-xs uppercase tracking-[0.2em] text-[#E0D5C1] justify-center">
-            <span className="text-[#C88A58] font-mono font-semibold tracking-wider">[09]</span>
-            <span className="w-6 h-px bg-[#C88A58]/50" aria-hidden="true" />
-            <span className="tracking-[0.22em] text-[#FBF8F3] font-medium">Dialogue / Inquiries</span>
+          <div className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.2em] text-[#E0D5C1] justify-center">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58]" aria-hidden="true" />
+            <span className="tracking-[0.22em] text-[#FBF8F3] font-medium">Get in Touch</span>
           </div>
           
           {/* Responsive Closing Statement with Line Reveals */}

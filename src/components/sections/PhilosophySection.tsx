@@ -32,7 +32,7 @@ export const PhilosophySection: React.FC = () => {
       {/* Cinematic Heading Focus Block */}
       <div data-cinematic="header" className="space-y-6 mb-16 max-w-4xl will-change-transform">
         <div data-cinematic="subtitle" className="will-change-transform">
-          <SectionLabel number="05" label="Methodology / Process" />
+          <SectionLabel label="Engineering Methodology" />
         </div>
         <div data-cinematic="title" className="will-change-transform">
           <EditorialHeading

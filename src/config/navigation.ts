@@ -6,8 +6,9 @@ export const navigationLinks: NavLink[] = [
   { label: "About", href: "#about", number: "03" },
   { label: "Capabilities", href: "#capabilities", number: "04" },
   { label: "Philosophy", href: "#philosophy", number: "05" },
-  { label: "Facts", href: "#facts", number: "06" },
-  { label: "Works", href: "#projects", number: "07" },
-  { label: "FAQ", href: "#faq", number: "08" },
-  { label: "Contact", href: "#contact", number: "09" }
+  { label: "Radar", href: "#facts", number: "06" },
+  { label: "Projects", href: "#projects", number: "07" },
+  { label: "Credentials", href: "#certificates", number: "08" },
+  { label: "FAQ", href: "#faq", number: "09" },
+  { label: "Contact", href: "#contact", number: "10" }
 ]

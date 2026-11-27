@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo } from 'react'
 import {
   radarCategories,
   CONSTELLATION_LAYOUT,
@@ -9,7 +9,7 @@ import {
 
 export interface FloatingTechnologyCardsProps {
   categoryId: string | null
-  hoveredTechnology: string | null
+  hoveredTechnology?: string | null
   isDarkTheme: boolean
   isMobile?: boolean
   scale?: number
@@ -81,123 +81,47 @@ const StatusBadge: React.FC<{ status: TechnologyStatus }> = ({ status }) => {
 }
 
 /**
- * TechnologyBranchNode
+ * TechnologyBranchNode (Level 2: Final Level)
  * 
  * Prominent branch node placed along the constellation tree:
  * - Substantially larger than before (clearly readable at viewing distance)
- * - Clean initial state: Technology name + status dot
- * - Hover state: Node highlights with crimson border and reveals adjacent detail telemetry card
+ * - Level 2 is the final level: displays Technology Name + Status Dot
+ * - No 3rd-level popups, definition cards, explanatory panels, or modals
  */
 interface TechnologyBranchNodeProps {
   tech: TechnologyItem
-  isHovered: boolean
-  isAnyHovered: boolean
-  pipOnLeft?: boolean
   animationDelayMs?: number
-  onMouseEnter: () => void
-  onMouseLeave: () => void
-  onClick?: () => void
 }
 
 const TechnologyBranchNode: React.FC<TechnologyBranchNodeProps> = ({
   tech,
-  isHovered,
-  isAnyHovered,
-  pipOnLeft = false,
   animationDelayMs = 0,
-  onMouseEnter,
-  onMouseLeave,
-  onClick,
 }) => {
   return (
     <div
       data-floating-card={tech.name}
-      data-card-expanded={isHovered ? 'true' : 'false'}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
-      onClick={onClick}
+      data-card-expanded="false"
       style={{ animationDelay: `${animationDelayMs}ms` }}
-      className={`group relative select-none cursor-pointer transition-all duration-300 pointer-events-auto ${
-        isHovered ? 'z-50' : 'z-30'
-      }`}
+      className="group relative select-none transition-all duration-300 pointer-events-auto z-30"
     >
-      {/* 1. Main Readable Branch Node Pill */}
+      {/* 1. Main Readable Branch Node Pill (Final Level) */}
       <div
-        className={`relative rounded-lg border transition-all duration-300 flex items-center justify-between gap-2.5 px-3.5 py-2 sm:px-4 sm:py-2.5 ${
-          isHovered
-            ? 'w-[180px] sm:w-[200px] bg-[#2A0E16]/95 border-[#FF2638] shadow-[0_0_24px_rgba(255,38,56,0.45),0_8px_24px_rgba(0,0,0,0.85)] ring-1 ring-[#FF808C]/50 -translate-y-1'
-            : isAnyHovered
-            ? 'w-[160px] sm:w-[175px] bg-[#160A0D]/75 border-[#73503B]/30 opacity-50 shadow-md hover:opacity-90'
-            : 'w-[160px] sm:w-[175px] bg-[#1A0B10]/90 border-[#73503B]/45 shadow-[0_4px_16px_rgba(0,0,0,0.60)] hover:border-[#FF2638]/70 hover:opacity-100 hover:-translate-y-0.5'
-        }`}
+        className="relative rounded-lg border transition-all duration-300 flex items-center justify-between gap-2.5 px-3.5 py-2 sm:px-4 sm:py-2.5 w-[160px] sm:w-[175px] bg-[#1A0B10]/95 border-[#73503B]/45 shadow-[0_4px_16px_rgba(0,0,0,0.60)] hover:border-[#FF2638] hover:bg-[#250D15] hover:shadow-[0_0_16px_rgba(255,38,56,0.35)] hover:-translate-y-0.5 cursor-default"
       >
         {/* Subtle Accent Glow Bar on Hover */}
         <div
-          className={`absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF2638] to-transparent pointer-events-none transition-opacity duration-300 ${
-            isHovered ? 'opacity-100' : 'opacity-0'
-          }`}
+          className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF2638] to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
           aria-hidden="true"
         />
 
         {/* Technology Name */}
-        <h4
-          className={`font-sans tracking-tight truncate transition-colors duration-200 ${
-            isHovered
-              ? 'text-xs sm:text-sm font-bold text-[#FFFDF8]'
-              : 'text-xs sm:text-sm font-semibold text-[#E0D5C1] group-hover:text-[#FFFDF8]'
-          }`}
-        >
+        <h4 className="font-sans text-xs sm:text-sm font-semibold text-[#E0D5C1] group-hover:text-[#FFFDF8] tracking-tight truncate transition-colors duration-200">
           {tech.name}
         </h4>
 
         {/* Status Indicator Dot */}
         <StatusDot status={tech.status} />
       </div>
-
-      {/* 2. Intelligent Adjacent Telemetry Detail Card (Appears ONLY when this node is hovered) */}
-      {isHovered && (
-        <div
-          className={`absolute z-50 w-[240px] sm:w-[260px] p-3 rounded-lg border border-[#FF2638]/80 bg-[#1D0911]/98 shadow-[0_12px_36px_rgba(0,0,0,0.92),0_0_20px_rgba(255,38,56,0.25)] pointer-events-auto animate-fadeIn ${
-            pipOnLeft
-              ? 'right-full mr-3 top-0 sm:top-1/2 sm:-translate-y-1/2'
-              : 'left-full ml-3 top-0 sm:top-1/2 sm:-translate-y-1/2'
-          }`}
-        >
-          {/* Header: Title & Status Badge */}
-          <div className="flex items-center justify-between gap-1.5 pb-2 border-b border-[#73503B]/30">
-            <span className="font-serif text-sm font-bold text-[#FFFDF8] truncate">
-              {tech.name}
-            </span>
-            <StatusBadge status={tech.status} />
-          </div>
-
-          {/* Practical Context Line */}
-          <p className="mt-2 text-[11px] leading-relaxed text-[#E0D5C1]/95 font-sans">
-            {tech.context}
-          </p>
-
-          {/* Connected Portfolio Project Cross-Reference */}
-          {tech.relatedProject && (
-            <div className="mt-2.5 pt-2 border-t border-[#73503B]/25">
-              <a
-                href="#projects"
-                onClick={(e) => e.stopPropagation()}
-                className="flex items-center justify-between gap-1 text-[10px] font-mono text-[#FFC488] hover:text-[#FFFDF8] transition-colors group/link"
-              >
-                <span className="flex items-center gap-1.5 truncate">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF2638] shrink-0" />
-                  <span className="font-semibold underline decoration-[#FF2638]/50 underline-offset-2 truncate">
-                    {tech.relatedProject.title}
-                  </span>
-                </span>
-                <span className="text-[#A89084] text-[9px] shrink-0 group-hover/link:text-[#FFC488]">
-                  [PROJECT ↗]
-                </span>
-              </a>
-            </div>
-          )}
-        </div>
-      )}
     </div>
   )
 }
@@ -210,7 +134,6 @@ const TechnologyBranchNode: React.FC<TechnologyBranchNodeProps> = ({
  */
 export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = ({
   categoryId,
-  hoveredTechnology,
   isDarkTheme,
   isMobile = false,
   scale = 1.0,
@@ -218,12 +141,9 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
   containerWidth = 1200,
   containerHeight = 700,
   onUnlock,
-  onHoverTechnology,
   onCardHoverEnter,
   onCardHoverLeave,
 }) => {
-  const [mobileActiveTech, setMobileActiveTech] = useState<string | null>(null)
-
   const currentCategory = useMemo(() => {
     if (!categoryId) return null
     return radarCategories.find((c) => c.id === categoryId) || null
@@ -272,57 +192,25 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
             </button>
           </div>
 
-          {/* Cards Deck */}
+          {/* Cards Deck (Level 2: Final Level) */}
           <div className="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1">
-            {currentCategory.technologies.map((tech) => {
-              const isSelected = (hoveredTechnology || mobileActiveTech) === tech.name
-              return (
-                <div
-                  key={tech.name}
-                  data-floating-card={tech.name}
-                  data-card-expanded={isSelected ? 'true' : 'false'}
-                  onClick={() => {
-                    const next = isSelected ? null : tech.name
-                    setMobileActiveTech(next)
-                    onHoverTechnology?.(next)
-                  }}
-                  className={`p-3 rounded-lg border transition-all duration-200 cursor-pointer ${
-                    isSelected
-                      ? 'border-[#FF2638] bg-[#2A0E16] shadow-[0_0_16px_rgba(255,38,56,0.35)]'
-                      : 'border-[#73503B]/30 bg-[#16080D]/80 hover:border-[#FF2638]/50'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-sans font-semibold text-sm text-[#FFFDF8]">
-                      {tech.name}
-                    </span>
-                    {isSelected ? <StatusBadge status={tech.status} /> : <StatusDot status={tech.status} />}
-                  </div>
-
-                  {isSelected && (
-                    <div className="mt-2.5 pt-2 border-t border-[#73503B]/30 space-y-2 animate-fadeIn">
-                      <p className="text-xs text-[#E0D5C1]/95 leading-relaxed font-sans">
-                        {tech.context}
-                      </p>
-                      {tech.relatedProject && (
-                        <a
-                          href="#projects"
-                          onClick={(e) => e.stopPropagation()}
-                          className="flex items-center gap-1.5 text-[10px] font-mono text-[#FFC488] hover:underline"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#FF2638]" />
-                          <span>PROJECT: {tech.relatedProject.title} [↗]</span>
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )
-            })}
+            {currentCategory.technologies.map((tech) => (
+              <div
+                key={tech.name}
+                data-floating-card={tech.name}
+                data-card-expanded="false"
+                className="p-3 rounded-lg border border-[#73503B]/30 bg-[#16080D]/90 flex items-center justify-between"
+              >
+                <span className="font-sans font-semibold text-sm text-[#FFFDF8]">
+                  {tech.name}
+                </span>
+                <StatusBadge status={tech.status} />
+              </div>
+            ))}
           </div>
 
           <div className="mt-4 pt-2.5 border-t border-[#73503B]/20 text-center font-mono text-[9px] text-[#A89084]">
-            TAP CARD TO REVEAL DETAILS • TAP OUTSIDE TO DISMISS
+            [TAP OUTSIDE TO CLOSE]
           </div>
         </div>
       </div>
@@ -360,7 +248,6 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
         {branches.map((b) => {
           const targetX = branchOriginX + b.dx * scale
           const targetY = branchOriginY + b.dy * scale
-          const isThisHovered = hoveredTechnology === b.techName
 
           // Organic cubic bezier branch path
           const cp1x = branchOriginX + b.curveDx * scale
@@ -372,23 +259,13 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
 
           return (
             <g key={b.techName}>
-              {/* Outer Glow Line on Hover */}
-              {isThisHovered && (
-                <path
-                  d={d}
-                  stroke="#FF2638"
-                  strokeWidth="3.5"
-                  strokeOpacity="0.8"
-                  filter="url(#branchGlow)"
-                />
-              )}
               {/* Main Connecting Branch Line */}
               <path
                 d={d}
-                stroke={isThisHovered ? '#FFFFFF' : '#FF2638'}
-                strokeWidth={isThisHovered ? '2.0' : '1.35'}
-                strokeOpacity={isThisHovered ? 1.0 : 0.45}
-                strokeDasharray={isThisHovered ? undefined : '4 3'}
+                stroke="#FF2638"
+                strokeWidth="1.5"
+                strokeOpacity={0.65}
+                strokeDasharray="4 3"
                 className="transition-all duration-300"
               />
             </g>
@@ -417,7 +294,7 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
         </div>
       )}
 
-      {/* Prominent Technology Nodes Positioned Along Branches */}
+      {/* Prominent Technology Nodes Positioned Along Branches (Level 2: Final Level) */}
       {branches.map((b, idx) => {
         const tech = currentCategory.technologies.find(
           (t) => t.name.toLowerCase() === b.techName.toLowerCase()
@@ -427,9 +304,6 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
 
         const nodeX = branchOriginX + b.dx * scale
         const nodeY = branchOriginY + b.dy * scale
-
-        const isHovered = hoveredTechnology === tech.name
-        const isAnyHovered = hoveredTechnology !== null
 
         return (
           <div
@@ -445,12 +319,7 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
           >
             <TechnologyBranchNode
               tech={tech}
-              isHovered={isHovered}
-              isAnyHovered={isAnyHovered}
-              pipOnLeft={pipDirection === 'left'}
               animationDelayMs={idx * 30}
-              onMouseEnter={() => onHoverTechnology?.(tech.name)}
-              onMouseLeave={() => onHoverTechnology?.(null)}
             />
           </div>
         )

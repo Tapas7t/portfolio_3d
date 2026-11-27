@@ -67,7 +67,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
               <div className="flex items-center justify-between gap-3 mb-3 pb-2.5 border-b border-[#73503B]/20">
                 <div className="flex items-center gap-2.5">
                   <span className="font-mono text-xs text-[#461B22] font-semibold">
-                    [0{index + 1}]
+                    0{index + 1}
                   </span>
                   <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#73503B] font-medium">
                     {project.category}

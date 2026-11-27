@@ -77,20 +77,34 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
         <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#73503B]">
           Index Sitemap
         </p>
-        <nav className="flex flex-col space-y-4">
-          {navigationLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={onClose}
-              className="group flex items-baseline gap-4 text-[#191615] hover:text-[#461B22] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] rounded px-2 py-1"
-            >
-              <span className="font-mono text-xs text-[#C88A58] font-medium">{link.number}</span>
-              <span className="font-serif italic text-3xl sm:text-5xl group-hover:translate-x-3 transition-transform duration-300">
-                {link.label}
-              </span>
-            </a>
-          ))}
+        <nav className="flex flex-col space-y-2.5 sm:space-y-3.5">
+          {navigationLinks.map((link) => {
+            const targetHref = link.href
+            return (
+              <a
+                key={link.href}
+                href={targetHref}
+                onClick={onClose}
+                className="group flex items-center gap-3 text-[#191615] hover:text-[#461B22] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] rounded px-2 py-1"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58] group-hover:scale-125 transition-transform" aria-hidden="true" />
+                <span className="font-serif italic text-2xl sm:text-4xl group-hover:translate-x-3 transition-transform duration-300">
+                  {link.label}
+                </span>
+              </a>
+            )
+          })}
+          {/* Direct Resume Nav Item for Mobile */}
+          <a
+            href="#resume"
+            onClick={onClose}
+            className="group flex items-center gap-3 text-[#191615] hover:text-[#461B22] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] rounded px-2 py-1"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58] group-hover:scale-125 transition-transform" aria-hidden="true" />
+            <span className="font-serif italic text-2xl sm:text-4xl group-hover:translate-x-3 transition-transform duration-300">
+              Resume
+            </span>
+          </a>
         </nav>
       </div>
 
@@ -116,20 +130,22 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
 
         {/* Social Anchors */}
         <div className="flex flex-wrap gap-4">
-          {socialConfig
-            .filter((item) => Boolean(item.url))
-            .map((item) => (
+          {socialConfig.map((item) => {
+            const isResume = item.platform === 'resume'
+            return (
               <a
                 key={item.label}
                 href={item.url!}
                 target="_blank"
                 rel="noopener noreferrer"
+                download={isResume ? "Tapas-Karmakar-Resume.pdf" : undefined}
                 className="group/soc inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#523828] hover:text-[#461B22] hover:-translate-y-0.5 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] rounded px-1 py-0.5"
               >
                 <span>{item.label}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#C88A58] group-hover/soc:text-[#461B22] group-hover/soc:translate-x-0.5 group-hover/soc:-translate-y-0.5 transition-transform" />
               </a>
-            ))}
+            )
+          })}
         </div>
       </div>
     </div>

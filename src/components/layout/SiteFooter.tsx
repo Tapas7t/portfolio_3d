@@ -41,15 +41,18 @@ export const SiteFooter: React.FC = () => {
               Index Sitemap
             </p>
             <nav className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs uppercase tracking-wider text-[#E0D5C1]">
-              {navigationLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="hover:text-[#FBF8F3] hover:-translate-y-0.5 active:scale-95 transition-all min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58] rounded px-1.5"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {navigationLinks.map((link) => {
+                const targetHref = link.href
+                return (
+                  <a
+                    key={link.href}
+                    href={targetHref}
+                    className="hover:text-[#FBF8F3] hover:-translate-y-0.5 active:scale-95 transition-all min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58] rounded px-1.5"
+                  >
+                    {link.label}
+                  </a>
+                )
+              })}
             </nav>
           </div>
 
