@@ -205,9 +205,13 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
   const { isDark } = useRadarDarkState()
 
   const {
+    targetedCategory: _targetedCategory,
+    hoveredCategory,
+    hoveredTechnology,
     activeCategory,
     lockedCategory,
     isLocked,
+    setHoveredTechnology,
     handleCategoryHover,
     handleCategoryLeave,
     handleCategoryClick,
@@ -677,14 +681,16 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
             })}
           </div>
 
-          {/* Floating Technology Cards (Cluster around active category) */}
+          {/* Floating Technology Cards (Cluster around hovered category) */}
           <FloatingTechnologyCards
-            categoryId={activeCategory}
+            categoryId={hoveredCategory}
+            hoveredTechnology={hoveredTechnology}
             isDarkTheme={isDark}
             isMobile={false}
             scale={isTablet ? 0.78 : 1.0}
             isLocked={isLocked}
             onUnlock={clearSelection}
+            onHoverTechnology={setHoveredTechnology}
             onCardHoverEnter={handleCardsHoverEnter}
             onCardHoverLeave={handleCardsHoverLeave}
           />
@@ -729,11 +735,13 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
 
           {/* Mobile Viewport: Floating Cards Deck Modal */}
           <FloatingTechnologyCards
-            categoryId={activeCategory}
+            categoryId={hoveredCategory}
+            hoveredTechnology={hoveredTechnology}
             isDarkTheme={isDark}
             isMobile={true}
             isLocked={isLocked}
             onUnlock={clearSelection}
+            onHoverTechnology={setHoveredTechnology}
           />
         </div>
       )}

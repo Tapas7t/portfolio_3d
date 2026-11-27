@@ -1,104 +1,120 @@
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import { radarCategories, type TechnologyItem, type TechnologyStatus } from './radarConfig'
 
 export interface FloatingTechnologyCardsProps {
   categoryId: string | null
+  hoveredTechnology: string | null
   isDarkTheme: boolean
   isMobile?: boolean
   scale?: number
   isLocked?: boolean
   onUnlock?: () => void
+  onHoverTechnology?: (name: string | null) => void
   onCardHoverEnter?: () => void
   onCardHoverLeave?: () => void
 }
 
 interface CardPlacement {
   techName: string
-  // Offsets in px relative to container center (50%, 50%) on desktop
+  // Cartesian offsets in px relative to container center (50%, 50%) on desktop
   offsetX: number
   offsetY: number
-  isFeatured?: boolean
 }
 
 /**
- * Sector Card Placement Map (Desktop Baseline at 215px Orbit Radius)
- * Carefully calibrated to:
- * 1. Emerge directly from the active sector's radial coordinates
- * 2. Leave the central robot mascot (r < 110px) 100% visible
- * 3. Never clip outside the 1040px x 580px container bounds
- * 4. Form an adjacent, natural interaction zone bridging the category pill and cards
+ * Radial Sector Card Placement Map (Desktop Baseline)
+ * Fanned out into available quadrant space, keeping central robot (r < 110px) 100% visible.
  */
 const SECTOR_CARD_LAYOUTS: Record<string, CardPlacement[]> = {
   frontend: [
-    { techName: 'React', offsetX: 130, offsetY: -215, isFeatured: true },
-    { techName: 'TypeScript', offsetX: 255, offsetY: -150 },
-    { techName: 'Next.js', offsetX: 250, offsetY: -50 },
-    { techName: 'Tailwind CSS', offsetX: 145, offsetY: -75 },
-    { techName: 'JavaScript (ES6+)', offsetX: 30, offsetY: -205 },
+    { techName: 'React', offsetX: 140, offsetY: -205 },
+    { techName: 'TypeScript', offsetX: 260, offsetY: -145 },
+    { techName: 'Next.js', offsetX: 255, offsetY: -50 },
+    { techName: 'Tailwind CSS', offsetX: 155, offsetY: -75 },
+    { techName: 'JavaScript (ES6+)', offsetX: 35, offsetY: -200 },
   ],
   backend: [
-    { techName: 'Node.js', offsetX: 260, offsetY: -95, isFeatured: true },
+    { techName: 'Node.js', offsetX: 260, offsetY: -95 },
     { techName: 'Express.js', offsetX: 275, offsetY: 10 },
-    { techName: 'REST APIs', offsetX: 245, offsetY: 115 },
+    { techName: 'REST APIs', offsetX: 250, offsetY: 115 },
   ],
   database: [
-    { techName: 'MongoDB', offsetX: 245, offsetY: 85, isFeatured: true },
+    { techName: 'MongoDB', offsetX: 245, offsetY: 85 },
     { techName: 'Mongoose', offsetX: 255, offsetY: 175 },
     { techName: 'SQLite', offsetX: 115, offsetY: 215 },
   ],
   programming: [
-    { techName: 'Python', offsetX: -245, offsetY: 85, isFeatured: true },
+    { techName: 'Python', offsetX: -245, offsetY: 85 },
     { techName: 'JavaScript', offsetX: -255, offsetY: 175 },
     { techName: 'TypeScript', offsetX: -115, offsetY: 215 },
   ],
   'ai-ml': [
-    { techName: 'Prompt Engineering', offsetX: -260, offsetY: -100, isFeatured: true },
+    { techName: 'Prompt Engineering', offsetX: -260, offsetY: -100 },
     { techName: 'AI Integration', offsetX: -275, offsetY: 0 },
     { techName: 'LLM APIs', offsetX: -260, offsetY: 95 },
     { techName: 'AI-Assisted Development', offsetX: -150, offsetY: -170 },
     { techName: 'Machine Learning Fundamentals', offsetX: -150, offsetY: 175 },
   ],
   'tools-infrastructure': [
-    { techName: 'Git', offsetX: -130, offsetY: -215, isFeatured: true },
-    { techName: 'GitHub', offsetX: -255, offsetY: -150 },
-    { techName: 'Vite', offsetX: -250, offsetY: -50 },
-    { techName: 'Postman', offsetX: -145, offsetY: -75 },
-    { techName: 'Docker', offsetX: -30, offsetY: -205 },
+    { techName: 'Git', offsetX: -140, offsetY: -205 },
+    { techName: 'GitHub', offsetX: -260, offsetY: -145 },
+    { techName: 'Vite', offsetX: -255, offsetY: -50 },
+    { techName: 'Postman', offsetX: -155, offsetY: -75 },
+    { techName: 'Docker', offsetX: -35, offsetY: -200 },
   ],
 }
 
 /**
- * StatusBadge Component
- * Clean, compact editorial status badges without fabricated percentage bars
+ * Compact Status Dot Indicator
+ */
+const StatusDot: React.FC<{ status: TechnologyStatus }> = ({ status }) => {
+  switch (status) {
+    case 'CORE':
+      return (
+        <span
+          className="w-1.5 h-1.5 rounded-full bg-[#FF9D42] shadow-[0_0_5px_#FF9D42] shrink-0"
+          title="Core Stack"
+        />
+      )
+    case 'BUILDING':
+      return (
+        <span
+          className="w-1.5 h-1.5 rounded-full bg-[#FF2638] shadow-[0_0_5px_#FF2638] animate-pulse shrink-0"
+          title="Building Experience"
+        />
+      )
+    case 'EXPLORING':
+      return (
+        <span
+          className="w-1.5 h-1.5 rounded-full bg-[#8A5240] shrink-0"
+          title="Active Exploration"
+        />
+      )
+  }
+}
+
+/**
+ * Expanded Status Badge
  */
 const StatusBadge: React.FC<{ status: TechnologyStatus }> = ({ status }) => {
   switch (status) {
     case 'CORE':
       return (
-        <span
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[#C88A58]/70 bg-[#2E1A14]/90 text-[#FFC488] font-mono text-[9px] font-semibold tracking-wider uppercase"
-          title="Core: Actively utilized in production projects"
-        >
+        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[#C88A58]/70 bg-[#2E1A14]/90 text-[#FFC488] font-mono text-[9px] font-semibold tracking-wider uppercase">
           <span className="w-1 h-1 rounded-full bg-[#FF9D42] shadow-[0_0_4px_#FF9D42] shrink-0" />
           <span>CORE</span>
         </span>
       )
     case 'BUILDING':
       return (
-        <span
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[#FF2638]/70 bg-[#2E0E16]/90 text-[#FF808C] font-mono text-[9px] font-semibold tracking-wider uppercase"
-          title="Building: Practical experience actively in development"
-        >
+        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[#FF2638]/70 bg-[#2E0E16]/90 text-[#FF808C] font-mono text-[9px] font-semibold tracking-wider uppercase">
           <span className="w-1 h-1 rounded-full bg-[#FF2638] shadow-[0_0_4px_#FF2638] animate-pulse shrink-0" />
           <span>BUILDING</span>
         </span>
       )
     case 'EXPLORING':
       return (
-        <span
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[#73503B]/60 bg-[#1D1217]/90 text-[#CBB8AE] font-mono text-[9px] font-semibold tracking-wider uppercase"
-          title="Exploring: Investigating emerging architectural frontiers"
-        >
+        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[#73503B]/60 bg-[#1D1217]/90 text-[#CBB8AE] font-mono text-[9px] font-semibold tracking-wider uppercase">
           <span className="w-1 h-1 rounded-full bg-[#8A5240] shrink-0" />
           <span>EXPLORING</span>
         </span>
@@ -107,67 +123,94 @@ const StatusBadge: React.FC<{ status: TechnologyStatus }> = ({ status }) => {
 }
 
 /**
- * Single Floating Card
+ * Interactive Technology Card
+ * - Compact State: Name + status dot (clean, no text overload)
+ * - Hovered State: Expands to reveal status badge, concise context, and connected project
  */
-interface SingleFloatingCardProps {
+interface TechnologyCardProps {
   tech: TechnologyItem
-  isFeatured?: boolean
-  style?: React.CSSProperties
-  className?: string
+  isHovered: boolean
+  isAnyHovered: boolean
+  onMouseEnter: () => void
+  onMouseLeave: () => void
+  onClick?: () => void
   animationDelayMs?: number
 }
 
-const SingleFloatingCard: React.FC<SingleFloatingCardProps> = ({
+const TechnologyCard: React.FC<TechnologyCardProps> = ({
   tech,
-  isFeatured = false,
-  style,
-  className = '',
+  isHovered,
+  isAnyHovered,
+  onMouseEnter,
+  onMouseLeave,
+  onClick,
   animationDelayMs = 0,
 }) => {
   return (
     <article
       data-floating-card={tech.name}
+      data-card-expanded={isHovered ? 'true' : 'false'}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      onClick={onClick}
       style={{
-        ...style,
         animationDelay: `${animationDelayMs}ms`,
       }}
-      className={`group relative rounded-md border border-[#73503B]/40 bg-[#1A0B10]/95 backdrop-blur-md p-2.5 sm:p-3 shadow-[0_6px_20px_rgba(0,0,0,0.65),0_0_12px_rgba(255,38,56,0.12)] hover:border-[#FF2638]/80 hover:shadow-[0_8px_24px_rgba(255,38,56,0.25)] hover:scale-[1.02] transition-all duration-300 pointer-events-auto select-none overflow-hidden ${
-        isFeatured ? 'ring-1 ring-[#FFC488]/30' : ''
-      } ${className}`}
+      className={`group relative rounded-md border transition-all duration-300 pointer-events-auto select-none overflow-hidden cursor-pointer ${
+        isHovered
+          ? 'z-50 w-[240px] sm:w-[255px] p-3 border-[#FF2638] bg-[#220E15]/95 shadow-[0_10px_28px_rgba(0,0,0,0.85),0_0_20px_rgba(255,38,56,0.30)] ring-1 ring-[#FF808C]/40 -translate-y-1'
+          : isAnyHovered
+          ? 'w-[150px] sm:w-[165px] p-2 sm:p-2.5 border-[#73503B]/30 bg-[#160A0D]/80 opacity-55 shadow-md hover:opacity-90'
+          : 'w-[150px] sm:w-[165px] p-2 sm:p-2.5 border-[#73503B]/40 bg-[#1A0B10]/95 shadow-[0_4px_16px_rgba(0,0,0,0.60)] hover:border-[#FF2638]/70 hover:opacity-100 hover:-translate-y-0.5'
+      }`}
     >
-      {/* Top Hairline Crimson Accent Gradient */}
+      {/* Hairline Crimson Accent Gradient on Hover */}
       <div
-        className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#FF2638]/70 to-transparent pointer-events-none"
+        className={`absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#FF2638]/70 to-transparent pointer-events-none transition-opacity duration-300 ${
+          isHovered ? 'opacity-100' : 'opacity-0'
+        }`}
         aria-hidden="true"
       />
 
-      {/* Header: Tech Name & Status */}
-      <div className="flex items-center justify-between gap-2 mb-1.5">
-        <h4 className="font-serif text-xs sm:text-sm font-bold text-[#FFFDF8] tracking-tight group-hover:text-[#FFC488] transition-colors">
+      {/* Header: Tech Name & Status Indicator */}
+      <div className="flex items-center justify-between gap-1.5">
+        <h4
+          className={`font-serif tracking-tight truncate transition-colors duration-200 ${
+            isHovered
+              ? 'text-sm font-bold text-[#FFFDF8]'
+              : 'text-xs font-semibold text-[#E0D5C1] group-hover:text-[#FFFDF8]'
+          }`}
+        >
           {tech.name}
         </h4>
-        <StatusBadge status={tech.status} />
+        {isHovered ? <StatusBadge status={tech.status} /> : <StatusDot status={tech.status} />}
       </div>
 
-      {/* Concise Practical Context Line */}
-      <p className="text-[10px] sm:text-[11px] text-[#E0D5C1]/90 leading-relaxed font-sans line-clamp-2">
-        {tech.context}
-      </p>
+      {/* Expanded Details: Revealed ONLY when this individual card is hovered */}
+      {isHovered && (
+        <div className="mt-2 pt-2 border-t border-[#73503B]/30 space-y-2 animate-fadeIn">
+          {/* Concise Practical Context Line */}
+          <p className="text-[10px] sm:text-[11px] text-[#E0D5C1]/90 leading-relaxed font-sans">
+            {tech.context}
+          </p>
 
-      {/* Connected Project Link (when applicable) */}
-      {tech.relatedProject && (
-        <a
-          href="#projects"
-          className="mt-2 pt-1.5 border-t border-[#73503B]/25 flex items-center justify-between gap-1 text-[9px] sm:text-[10px] font-mono text-[#FFC488] hover:text-[#FFFDF8] transition-colors"
-        >
-          <span className="flex items-center gap-1 truncate">
-            <span className="w-1 h-1 rounded-full bg-[#FF2638] shrink-0" />
-            <span className="font-semibold">{tech.relatedProject.title}</span>
-          </span>
-          <span className="text-[#A89084] text-[8px] sm:text-[9px] shrink-0">
-            [PROJECT ↗]
-          </span>
-        </a>
+          {/* Connected Portfolio Project (when applicable) */}
+          {tech.relatedProject && (
+            <a
+              href="#projects"
+              onClick={(e) => e.stopPropagation()}
+              className="pt-1.5 border-t border-[#73503B]/20 flex items-center justify-between gap-1 text-[9px] font-mono text-[#FFC488] hover:text-[#FFFDF8] transition-colors"
+            >
+              <span className="flex items-center gap-1 truncate">
+                <span className="w-1 h-1 rounded-full bg-[#FF2638] shrink-0" />
+                <span className="font-semibold underline decoration-[#FF2638]/50 underline-offset-2 truncate">
+                  {tech.relatedProject.title}
+                </span>
+              </span>
+              <span className="text-[#A89084] text-[8px] shrink-0">[PROJECT ↗]</span>
+            </a>
+          )}
+        </div>
       )}
     </article>
   )
@@ -176,21 +219,27 @@ const SingleFloatingCard: React.FC<SingleFloatingCardProps> = ({
 /**
  * FloatingTechnologyCards
  * 
- * Interactive floating technology cards:
- * - Emerges immediately around the active category node upon laser impact
- * - Forms a continuous hover interaction zone with the category trigger
- * - Supports keyboard and mobile tap-to-open and tap-outside-to-close behavior
+ * Stage 7.3.3 Implementation:
+ * - Outer container is POINTER-EVENTS-NONE (does not block underlying canvas or category nodes)
+ * - Individual cards are POINTER-EVENTS-AUTO with continuous interaction zone tracking
+ * - Initially renders compact cards (name + subtle status dot)
+ * - Hovering an individual card expands its specific details while keeping others compact
  */
 export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = ({
   categoryId,
+  hoveredTechnology,
   isDarkTheme,
   isMobile = false,
   scale = 1.0,
   isLocked = false,
   onUnlock,
+  onHoverTechnology,
   onCardHoverEnter,
   onCardHoverLeave,
 }) => {
+  // Mobile active tech state for touch selection
+  const [mobileActiveTech, setMobileActiveTech] = useState<string | null>(null)
+
   const currentCategory = useMemo(() => {
     if (!categoryId) return null
     return radarCategories.find((c) => c.id === categoryId) || null
@@ -205,7 +254,7 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
     return null
   }
 
-  // 1. MOBILE VIEWPORT: Ergonomic floating deck anchored over the category area
+  // 1. MOBILE VIEWPORT: Floating Deck Modal with Touch Expansion
   if (isMobile) {
     return (
       <div
@@ -218,7 +267,7 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
           aria-modal="true"
           aria-label={`${currentCategory.label} technology cards`}
           className="relative w-full max-w-md max-h-[80vh] flex flex-col rounded-lg border border-[#FF2638]/50 bg-[#180C10]/95 backdrop-blur-md p-4 shadow-[0_12px_40px_rgba(0,0,0,0.85),0_0_24px_rgba(255,38,56,0.25)] overflow-hidden"
-          onClick={(e) => e.stopPropagation()} // Prevent backdrop dismissal when tapping cards
+          onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
           <div className="flex items-center justify-between gap-3 pb-2.5 mb-3 border-b border-[#73503B]/40">
@@ -244,50 +293,49 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
           </div>
 
           {/* Cards Stack */}
-          <div className="overflow-y-auto space-y-2.5 pr-1 max-h-[60vh]">
+          <div className="overflow-y-auto space-y-2 pr-1 max-h-[60vh]">
             {placements.map((placement, idx) => {
               const tech = currentCategory.technologies.find(
                 (t) => t.name.toLowerCase() === placement.techName.toLowerCase()
               ) || currentCategory.technologies[idx]
 
               if (!tech) return null
+              const isSelected = mobileActiveTech === tech.name
 
               return (
-                <SingleFloatingCard
+                <TechnologyCard
                   key={tech.name}
                   tech={tech}
-                  isFeatured={placement.isFeatured}
-                  animationDelayMs={idx * 60}
+                  isHovered={isSelected}
+                  isAnyHovered={mobileActiveTech !== null}
+                  onMouseEnter={() => {}}
+                  onMouseLeave={() => {}}
+                  onClick={() => setMobileActiveTech(isSelected ? null : tech.name)}
+                  animationDelayMs={idx * 50}
                 />
               )
             })}
           </div>
 
-          {/* Dismiss instruction */}
           <div className="mt-3 pt-2 border-t border-[#73503B]/20 text-center font-mono text-[9px] text-[#A89084]">
-            TAP OUTSIDE OR CLOSE BUTTON TO DISMISS
+            TAP CARD TO REVEAL DETAILS • TAP OUTSIDE TO DISMISS
           </div>
         </div>
       </div>
     )
   }
 
-  // 2. DESKTOP & TABLET VIEWPORT: Orbitally anchored floating cards
+  // 2. DESKTOP & TABLET VIEWPORT: Orbitally Anchored Floating Cards
+  // IMPORTANT: Container is pointer-events-none so it NEVER intercepts clicks on underlying elements!
   return (
     <div
       data-testid="floating-cards-desktop"
-      onMouseEnter={onCardHoverEnter}
-      onMouseLeave={onCardHoverLeave}
-      className="absolute inset-0 pointer-events-auto z-30 select-none animate-fadeIn"
-      style={{
-        // Bridge padding to ensure seamless pointer transition
-        contain: 'layout style',
-      }}
+      className="absolute inset-0 pointer-events-none z-30 select-none animate-fadeIn"
     >
       {/* Category Sector Header Tag Floating Near Cluster */}
       {isLocked && onUnlock && (
         <div
-          className="absolute z-40"
+          className="absolute z-40 pointer-events-auto"
           style={{
             left: '50%',
             top: '88%',
@@ -316,6 +364,9 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
         const posX = Math.round(placement.offsetX * scale)
         const posY = Math.round(placement.offsetY * scale)
 
+        const isHovered = hoveredTechnology === tech.name
+        const isAnyHovered = hoveredTechnology !== null
+
         // Varied restrained floating keyframe animation offsets
         const floatDuration = 3.2 + (idx % 3) * 0.6
         const floatDelay = idx * 0.2
@@ -328,18 +379,29 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
               left: `calc(50% + ${posX}px)`,
               top: `calc(50% + ${posY}px)`,
               transform: 'translate(-50%, -50%)',
-              width: placement.isFeatured ? '240px' : '215px',
+              zIndex: isHovered ? 40 : 30,
             }}
           >
             <div
               style={{
-                animation: `cardGentleFloat ${floatDuration}s ease-in-out ${floatDelay}s infinite alternate`,
+                animation: isHovered
+                  ? 'none'
+                  : `cardGentleFloat ${floatDuration}s ease-in-out ${floatDelay}s infinite alternate`,
               }}
             >
-              <SingleFloatingCard
+              <TechnologyCard
                 tech={tech}
-                isFeatured={placement.isFeatured}
-                animationDelayMs={idx * 45}
+                isHovered={isHovered}
+                isAnyHovered={isAnyHovered}
+                onMouseEnter={() => {
+                  onCardHoverEnter?.()
+                  onHoverTechnology?.(tech.name)
+                }}
+                onMouseLeave={() => {
+                  onCardHoverLeave?.()
+                  onHoverTechnology?.(null)
+                }}
+                animationDelayMs={idx * 40}
               />
             </div>
           </div>
