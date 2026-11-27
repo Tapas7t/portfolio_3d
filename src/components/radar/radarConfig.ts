@@ -478,6 +478,73 @@ export const RADAR_RADIUS = {
 } as const
 
 /**
+ * Stage 7.3.4 Full-Screen Interactive Technology Constellation Layout
+ * Recomposes the section to span 85-95% of the viewport width with spacious, balanced spatial nodes.
+ */
+export interface ConstellationCategoryNodeConfig {
+  id: string
+  posXPercent: number // 0-100% from left of constellation canvas
+  posYPercent: number // 0-100% from top of constellation canvas
+  pipDirection: 'left' | 'right'
+}
+
+export const CONSTELLATION_LAYOUT: Record<string, ConstellationCategoryNodeConfig> = {
+  frontend: { id: 'frontend', posXPercent: 17, posYPercent: 16, pipDirection: 'right' },
+  backend: { id: 'backend', posXPercent: 83, posYPercent: 16, pipDirection: 'left' },
+  database: { id: 'database', posXPercent: 86, posYPercent: 50, pipDirection: 'left' },
+  programming: { id: 'programming', posXPercent: 81, posYPercent: 84, pipDirection: 'left' },
+  'ai-ml': { id: 'ai-ml', posXPercent: 19, posYPercent: 84, pipDirection: 'right' },
+  'tools-infrastructure': { id: 'tools-infrastructure', posXPercent: 14, posYPercent: 50, pipDirection: 'right' },
+}
+
+export interface ConstellationBranchConfig {
+  techName: string
+  dx: number // px offset from category node center on desktop
+  dy: number
+  curveDx: number // bezier control point offset
+  curveDy: number
+}
+
+export const CONSTELLATION_BRANCHES: Record<string, ConstellationBranchConfig[]> = {
+  frontend: [
+    { techName: 'React', dx: 140, dy: 10, curveDx: 70, curveDy: -15 },
+    { techName: 'Next.js', dx: 175, dy: 75, curveDx: 95, curveDy: 25 },
+    { techName: 'TypeScript', dx: 165, dy: 140, curveDx: 90, curveDy: 85 },
+    { techName: 'Tailwind CSS', dx: 120, dy: 200, curveDx: 65, curveDy: 135 },
+    { techName: 'JavaScript (ES6+)', dx: 30, dy: 230, curveDx: 15, curveDy: 155 },
+  ],
+  backend: [
+    { techName: 'Node.js', dx: -140, dy: 15, curveDx: -70, curveDy: -15 },
+    { techName: 'Express.js', dx: -175, dy: 80, curveDx: -95, curveDy: 30 },
+    { techName: 'REST APIs', dx: -140, dy: 145, curveDx: -75, curveDy: 95 },
+  ],
+  database: [
+    { techName: 'MongoDB', dx: -145, dy: -70, curveDx: -80, curveDy: -40 },
+    { techName: 'Mongoose', dx: -180, dy: 0, curveDx: -100, curveDy: 0 },
+    { techName: 'SQLite', dx: -145, dy: 75, curveDx: -80, curveDy: 45 },
+  ],
+  programming: [
+    { techName: 'Python', dx: -140, dy: -20, curveDx: -75, curveDy: 0 },
+    { techName: 'JavaScript', dx: -175, dy: -80, curveDx: -95, curveDy: -35 },
+    { techName: 'TypeScript', dx: -135, dy: -140, curveDx: -75, curveDy: -85 },
+  ],
+  'ai-ml': [
+    { techName: 'Prompt Engineering', dx: 140, dy: -15, curveDx: 75, curveDy: 0 },
+    { techName: 'AI Integration', dx: 175, dy: -75, curveDx: 95, curveDy: -30 },
+    { techName: 'LLM APIs', dx: 170, dy: -140, curveDx: 95, curveDy: -85 },
+    { techName: 'AI-Assisted Development', dx: 120, dy: -200, curveDx: 65, curveDy: -135 },
+    { techName: 'Machine Learning Fundamentals', dx: 30, dy: -230, curveDx: 15, curveDy: -155 },
+  ],
+  'tools-infrastructure': [
+    { techName: 'Git', dx: 145, dy: -70, curveDx: 80, curveDy: -40 },
+    { techName: 'GitHub', dx: 180, dy: 0, curveDx: 100, curveDy: 0 },
+    { techName: 'Vite', dx: 170, dy: 60, curveDx: 95, curveDy: 30 },
+    { techName: 'Postman', dx: 130, dy: 120, curveDx: 75, curveDy: 70 },
+    { techName: 'Docker', dx: 40, dy: 155, curveDx: 20, curveDy: 105 },
+  ],
+}
+
+/**
  * Stage 7.2.7 Experiment Flag: Enclosed Dark Background Environment
  * When true: renders the self-contained, fully opaque deep burgundy/espresso environment.
  * When false: renders the original Stage 7.2.6 transparent layout.

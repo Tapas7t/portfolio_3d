@@ -18,16 +18,18 @@ interface ProceduralRobotCharacterProps {
 }
 
 /**
- * ProceduralRobotCharacter (Stage 7.3.3 Creature Redesign)
+ * ProceduralRobotCharacter (Stage 7.3.4 Cute Cybernetic Companion Creature)
  * 
- * A stylized cybernetic companion creature inspired by high-craft character design:
- * - Organic, compact, rounded silhouette (moving away from rigid cylindrical kiosk/scanner)
- * - Dark glossy obsidian armor, charcoal chassis, and rich burgundy accents
- * - Signature glowing red cyclopean eye with crystal dome lens cap
- * - Expressive creature animations: gentle breathing expansion, organic weight shifts,
- *   curious head tilt (Z-axis roll) during tracking, laser anticipation coil, and impact recoil
- * - Compact articulated side appendages and segmented tail stabilizer
- * - Mathematical 3D-to-2D projection of the ocular lens for laser beam origin
+ * Inspired by the warm charm, organic curves, and memorable personality of the Dart website mascot:
+ * - Cute "chibi" / companion creature proportions: prominent large rounded head with soft chubby contours
+ * - Compact, friendly rounded torso with soft organic silhouette (no rigid kiosk cylinders or generic boxes)
+ * - Tiny articulated arms/paddles and compact rounded feet that dangle with natural counter-phase motion
+ * - Sculpted face with signature glowing red cyclopean eye (preserved for laser targeting) and a charming
+ *   asymmetric companion micro-optic dot that adds warmth and life
+ * - Expressive organic animation: gentle breathing, curious head tilts (Z-axis roll), inquisitive tracking,
+ *   subtle anticipation coil before laser discharge, and snappy impact recoil
+ * - Premium materials: obsidian lacquer shell (#130F13), rich burgundy inserts (#4A1520), warm bronze articulation (#5A3825),
+ *   and precision amber calibration indicators (#DDA066)
  */
 export const ProceduralRobotCharacter: React.FC<ProceduralRobotCharacterProps> = ({
   scale = 1.0,
@@ -42,13 +44,12 @@ export const ProceduralRobotCharacter: React.FC<ProceduralRobotCharacterProps> =
   const rootGroupRef = useRef<THREE.Group>(null)
   const hoverGroupRef = useRef<THREE.Group>(null)
   const creatureBodyRef = useRef<THREE.Group>(null)
-  const neckGroupRef = useRef<THREE.Group>(null)
   const headGroupRef = useRef<THREE.Group>(null)
-  const baseRingRef = useRef<THREE.Group>(null)
-  const coreEmblemRef = useRef<THREE.Mesh>(null)
 
   const leftArmRef = useRef<THREE.Group>(null)
   const rightArmRef = useRef<THREE.Group>(null)
+  const leftLegRef = useRef<THREE.Group>(null)
+  const rightLegRef = useRef<THREE.Group>(null)
   const tailRef = useRef<THREE.Group>(null)
 
   const eyeLightRef = useRef<THREE.PointLight>(null)
@@ -56,13 +57,15 @@ export const ProceduralRobotCharacter: React.FC<ProceduralRobotCharacterProps> =
   const bodySpillLightRef = useRef<THREE.PointLight>(null)
   const eyeLensRef = useRef<THREE.Mesh>(null)
   const eyeAnchorRef = useRef<THREE.Group>(null)
+  const heartCoreRef = useRef<THREE.Mesh>(null)
 
-  // Multi-segment organic kinetic chain
+  // Kinematic chain & tracking angles
   const bodyYaw = useRef(0)
   const bodyPitch = useRef(0)
   const headYaw = useRef(0)
   const headPitch = useRef(0)
-  const headRoll = useRef(0) // Curious creature head-tilt
+  const headRoll = useRef(0) // Curious head tilt
+  const feetSway = useRef(0)
 
   const chargeProgress = useRef(0)
   const worldPosScratch = useRef(new THREE.Vector3())
@@ -71,141 +74,119 @@ export const ProceduralRobotCharacter: React.FC<ProceduralRobotCharacterProps> =
     const t = state.clock.elapsedTime
     const isActive = activeCategory !== null
 
-    // 1. Organic Weight Shifts & Creature Hover
+    // 1. Organic Creature Floating & Subtle Weight Shifts
     if (hoverGroupRef.current) {
       if (!prefersReducedMotion) {
-        // Multi-frequency biological micro-bobbing
-        const bobY = Math.sin(t * 1.3) * 0.02 + Math.cos(t * 0.65) * 0.01
-        const shiftX = Math.sin(t * 0.8) * 0.012
-        const rollZ = Math.sin(t * 0.7) * 0.01
+        const bobY = Math.sin(t * 1.5) * 0.024 + Math.cos(t * 0.75) * 0.012
+        const swayX = Math.sin(t * 0.9) * 0.014
+        const tiltZ = Math.sin(t * 0.8) * 0.012
 
         hoverGroupRef.current.position.y = bobY
-        hoverGroupRef.current.position.x = shiftX
-        hoverGroupRef.current.rotation.z = rollZ
+        hoverGroupRef.current.position.x = swayX
+        hoverGroupRef.current.rotation.z = tiltZ
       } else {
         hoverGroupRef.current.position.set(0, 0, 0)
         hoverGroupRef.current.rotation.set(0, 0, 0)
       }
     }
 
-    // 2. Continuous Organic Breathing Expansion
+    // 2. Organic Breathing Expansion
     if (creatureBodyRef.current && !prefersReducedMotion) {
-      const breathe = Math.sin(t * 1.5) * 0.022
+      const breathe = Math.sin(t * 1.8) * 0.028
       creatureBodyRef.current.scale.set(
-        1 + breathe * 0.6,
+        1 + breathe * 0.65,
         1 + breathe,
-        1 + breathe * 0.7
+        1 + breathe * 0.75
       )
     }
 
-    // 3. Tail stabilizer organic trailing sway
+    // 3. Compact Feet Dangling & Counter-Phase Motion
+    if (leftLegRef.current && rightLegRef.current && !prefersReducedMotion) {
+      const legBob = Math.sin(t * 1.5 - 0.4) * 0.06
+      leftLegRef.current.rotation.x = 0.15 + legBob
+      rightLegRef.current.rotation.x = 0.15 - legBob * 0.8
+      feetSway.current = Math.sin(t * 1.2) * 0.04
+      leftLegRef.current.rotation.z = -0.06 + feetSway.current
+      rightLegRef.current.rotation.z = 0.06 + feetSway.current
+    }
+
+    // 4. Tail Organic Curious Wag
     if (tailRef.current && !prefersReducedMotion) {
-      tailRef.current.rotation.z = Math.sin(t * 1.8) * 0.08
-      tailRef.current.rotation.x = 0.2 + Math.cos(t * 1.4) * 0.05
+      tailRef.current.rotation.y = Math.sin(t * 2.2) * 0.14
+      tailRef.current.rotation.x = 0.25 + Math.cos(t * 1.5) * 0.08
     }
 
-    // 4. Slow gyroscopic stator counter-rotation
-    if (baseRingRef.current && !prefersReducedMotion) {
-      baseRingRef.current.rotation.y += delta * 0.20
-    }
-
-    // 5. Coordinated Creature Kinematics (Head leads, Body follows, Head tilts organically)
+    // 5. Coordinated Creature Kinematics & Curious Head Tilts
     let targetYaw = 0
     let targetPitch = 0
 
     if (!prefersReducedMotion) {
       if (isActive && targetNormalized) {
-        // Targeted category
-        targetYaw = targetNormalized.dx * 0.28 // ~16 deg
-        targetPitch = targetNormalized.dy * 0.14 // ~8 deg
+        targetYaw = targetNormalized.dx * 0.32
+        targetPitch = targetNormalized.dy * 0.16
       } else if (isCursorActive && cursorNormalized) {
-        // Ambient cursor following
-        targetYaw = cursorNormalized.dx * 0.22
-        targetPitch = cursorNormalized.dy * 0.11
+        targetYaw = cursorNormalized.dx * 0.24
+        targetPitch = cursorNormalized.dy * 0.12
+      } else {
+        // Natural ambient curiosity saccades
+        const scanPhase = t * 0.45
+        targetYaw = Math.sin(scanPhase) * 0.08 + Math.sin(scanPhase * 2.3) * 0.04
+        targetPitch = Math.cos(scanPhase * 0.8) * 0.04
       }
     }
 
-    const idleNoiseY = prefersReducedMotion ? 0 : Math.sin(t * 0.75) * 0.02
-    const idleNoiseX = prefersReducedMotion ? 0 : Math.cos(t * 0.95) * 0.012
-
-    // Laser charging & anticipation kinematics
-    const targetCharge = isActive ? 1.0 : isCursorActive ? 0.35 : 0.0
+    // Laser anticipation coil back & impact recoil
+    const targetCharge = isActive ? 1.0 : 0.0
     chargeProgress.current = THREE.MathUtils.damp(
       chargeProgress.current,
       targetCharge,
-      isActive ? 8.0 : 4.5,
+      isActive ? 8.0 : 5.0,
       delta
     )
     const c = chargeProgress.current
 
-    // Anticipation coil: Creature pulls back slightly during laser charge
-    const anticipationZ = !prefersReducedMotion ? -0.028 * Math.sin(c * Math.PI) : 0
-    const anticipationPitch = !prefersReducedMotion ? 0.045 * Math.sin(c * Math.PI) : 0
+    const anticipationZ = -c * 0.04
+    const anticipationPitch = -c * 0.06
 
-    // A. Creature Torso / Carapace Kinematics
+    // Smooth body motion (delayed, following head)
+    bodyYaw.current = THREE.MathUtils.damp(bodyYaw.current, targetYaw * 0.45, 4.5, delta)
+    bodyPitch.current = THREE.MathUtils.damp(bodyPitch.current, (targetPitch + anticipationPitch) * 0.4, 4.5, delta)
+
     if (creatureBodyRef.current) {
-      const targetBodyYaw = targetYaw * 0.35
-      const targetBodyPitch = targetPitch * 0.20 + anticipationPitch
-      bodyYaw.current = THREE.MathUtils.damp(
-        bodyYaw.current,
-        targetBodyYaw + idleNoiseY * 0.35,
-        isActive ? 5.5 : 4.0,
-        delta
-      )
-      bodyPitch.current = THREE.MathUtils.damp(
-        bodyPitch.current,
-        targetBodyPitch + idleNoiseX * 0.20,
-        isActive ? 5.5 : 4.0,
-        delta
-      )
       creatureBodyRef.current.rotation.y = bodyYaw.current
       creatureBodyRef.current.rotation.x = bodyPitch.current
       creatureBodyRef.current.position.z = anticipationZ
     }
 
-    // B. Articulated Head Kinematics + Curious Creature Z-Tilt (Roll)
+    // Head kinematics with inquisitive Z-axis roll (character personality tilt)
     if (headGroupRef.current) {
-      const targetHeadYaw = targetYaw
-      const targetHeadPitch = targetPitch - anticipationPitch * 0.5
-      // Creature head tilts slightly into its turn
-      const targetHeadRoll = -targetYaw * 0.22
+      const idleNoiseX = prefersReducedMotion ? 0 : Math.sin(t * 0.7) * 0.015
+      const idleNoiseY = prefersReducedMotion ? 0 : Math.cos(t * 0.85) * 0.018
 
-      headYaw.current = THREE.MathUtils.damp(
-        headYaw.current,
-        targetHeadYaw + idleNoiseY,
-        isActive ? 8.5 : 6.0,
-        delta
-      )
-      headPitch.current = THREE.MathUtils.damp(
-        headPitch.current,
-        targetHeadPitch + idleNoiseX,
-        isActive ? 8.5 : 6.0,
-        delta
-      )
-      headRoll.current = THREE.MathUtils.damp(
-        headRoll.current,
-        targetHeadRoll,
-        isActive ? 7.0 : 5.0,
-        delta
-      )
+      // Curious head tilt: cocks head in direction of horizontal interest
+      const targetHeadRoll = -targetYaw * 0.32
+
+      headYaw.current = THREE.MathUtils.damp(headYaw.current, targetYaw + idleNoiseY, isActive ? 9.0 : 6.5, delta)
+      headPitch.current = THREE.MathUtils.damp(headPitch.current, targetPitch + anticipationPitch + idleNoiseX, isActive ? 9.0 : 6.5, delta)
+      headRoll.current = THREE.MathUtils.damp(headRoll.current, targetHeadRoll, isActive ? 8.0 : 5.5, delta)
 
       headGroupRef.current.rotation.y = headYaw.current
       headGroupRef.current.rotation.x = headPitch.current
       headGroupRef.current.rotation.z = headRoll.current
     }
 
-    // C. Articulated Appendages Reactive Saccades
+    // Tiny arm reactions to curiosity
     if (leftArmRef.current && rightArmRef.current && !prefersReducedMotion) {
-      leftArmRef.current.rotation.x = 0.08 + headPitch.current * 0.25
-      rightArmRef.current.rotation.x = 0.08 + headPitch.current * 0.25
-      leftArmRef.current.rotation.y = 0.05 + headYaw.current * 0.20
-      rightArmRef.current.rotation.y = -0.05 + headYaw.current * 0.20
+      leftArmRef.current.rotation.x = 0.12 + headPitch.current * 0.3
+      rightArmRef.current.rotation.x = 0.12 + headPitch.current * 0.3
+      leftArmRef.current.rotation.y = 0.08 + headYaw.current * 0.25
+      rightArmRef.current.rotation.y = -0.08 + headYaw.current * 0.25
     }
 
-    // 6. Laser Energy Glow & Ocular Emission
-    const idlePulse = prefersReducedMotion ? 0 : Math.sin(t * 2.2) * 0.25
-    const activeEmissive = 2.0 + idlePulse * (1 - c) + c * 3.4
-    const activeLightIntensity = 1.4 + c * 3.6
+    // 6. Laser Energy Glow & Emissive Pulses
+    const idlePulse = prefersReducedMotion ? 0 : Math.sin(t * 2.5) * 0.25
+    const activeEmissive = 2.0 + idlePulse * (1 - c) + c * 3.8
+    const activeLightIntensity = 1.5 + c * 3.8
 
     if (eyeLensRef.current) {
       const mat = eyeLensRef.current.material as THREE.MeshStandardMaterial
@@ -217,23 +198,21 @@ export const ProceduralRobotCharacter: React.FC<ProceduralRobotCharacterProps> =
     if (eyeLightRef.current) {
       eyeLightRef.current.intensity = activeLightIntensity
     }
-
     if (visorLightRef.current) {
-      visorLightRef.current.intensity = c * 2.4
+      visorLightRef.current.intensity = c * 2.6
     }
-
     if (bodySpillLightRef.current) {
-      bodySpillLightRef.current.intensity = c * 2.6
+      bodySpillLightRef.current.intensity = c * 2.8
     }
 
-    if (coreEmblemRef.current) {
-      const mat = coreEmblemRef.current.material as THREE.MeshPhysicalMaterial
+    if (heartCoreRef.current) {
+      const mat = heartCoreRef.current.material as THREE.MeshStandardMaterial
       if (mat && mat.emissiveIntensity !== undefined) {
-        mat.emissiveIntensity = 0.35 + c * 0.75
+        mat.emissiveIntensity = 0.4 + c * 0.8 + Math.sin(t * 3.0) * 0.2
       }
     }
 
-    // 7. Mathematical 3D-to-2D Eye NDC Projection for Laser Origin
+    // 7. World-space tracking projection for SVG laser origin
     if (eyeAnchorRef.current && onEyeProjected) {
       eyeAnchorRef.current.getWorldPosition(worldPosScratch.current)
       worldPosScratch.current.project(state.camera)
@@ -246,12 +225,13 @@ export const ProceduralRobotCharacter: React.FC<ProceduralRobotCharacterProps> =
 
   return (
     <group ref={rootGroupRef} scale={scale} position={[0, -0.02, 0]}>
-      {/* Organic Hover & Floating Creature Root */}
+      {/* Dynamic Hover Root */}
       <group ref={hoverGroupRef}>
+
         {/* =============================================================== */}
-        {/* 1. COMPACT CYBERNETIC CREATURE TORSO & CARAPACE                 */}
+        {/* 1. COMPACT, ROUNDED CUTE CREATURE TORSO                         */}
         {/* =============================================================== */}
-        <group ref={creatureBodyRef} position={[0, -0.04, 0]}>
+        <group ref={creatureBodyRef} position={[0, -0.16, 0]}>
           {/* Laser Spill Light onto Creature Chest */}
           <pointLight
             ref={bodySpillLightRef}
@@ -259,375 +239,307 @@ export const ProceduralRobotCharacter: React.FC<ProceduralRobotCharacterProps> =
             intensity={0}
             distance={2.4}
             decay={2}
-            position={[0, 0.18, 0.35]}
+            position={[0, 0.16, 0.35]}
           />
 
-          {/* --- A. ORGANIC CURVED TEARDROP CARAPACE (Main Body Shell) --- */}
-          <mesh castShadow receiveShadow position={[0, 0.06, -0.02]}>
-            {/* Smooth rounded organic torso capsule */}
-            <capsuleGeometry args={[0.22, 0.24, 20, 32]} />
+          {/* Smooth, Chubby Pebble Torso Body Shell */}
+          <mesh castShadow receiveShadow position={[0, 0.04, -0.01]} scale={[1.06, 0.94, 0.96]}>
+            <sphereGeometry args={[0.24, 32, 24]} />
             <meshPhysicalMaterial
               color="#130F13"
               metalness={0.88}
-              roughness={0.13}
+              roughness={0.12}
               clearcoat={1.0}
-              clearcoatRoughness={0.04}
+              clearcoatRoughness={0.03}
               reflectivity={1.0}
               envMapIntensity={2.8}
             />
           </mesh>
 
-          {/* --- B. CURVED DORSAL SHELL PLATES (Armored Creature Back) --- */}
-          {/* Upper Dorsal Carapace Plate */}
-          <mesh position={[0, 0.16, -0.12]} rotation={[-0.20, 0, 0]}>
-            <sphereGeometry args={[0.20, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.55]} />
-            <meshPhysicalMaterial
-              color="#191419"
-              metalness={0.90}
-              roughness={0.11}
-              clearcoat={1.0}
-              clearcoatRoughness={0.03}
-            />
-          </mesh>
-
-          {/* Segmented Spinal Ridge Carapace Plates in Deep Burgundy */}
-          {[-0.04, 0.04, 0.12, 0.20].map((yOffset, i) => (
-            <group key={i} position={[0, yOffset, -0.18]} rotation={[-0.14 + i * 0.04, 0, 0]}>
-              <mesh>
-                <boxGeometry args={[0.08 - i * 0.01, 0.024, 0.045]} />
-                <meshPhysicalMaterial
-                  color="#4A1520"
-                  metalness={0.86}
-                  roughness={0.16}
-                  clearcoat={0.92}
-                />
-              </mesh>
-              {/* Amber Technical Index Micro-Pip */}
-              <mesh position={[0, 0, -0.024]}>
-                <boxGeometry args={[0.018, 0.008, 0.008]} />
-                <meshStandardMaterial
-                  color="#DDA066"
-                  metalness={0.95}
-                  roughness={0.12}
-                  emissive="#DDA066"
-                  emissiveIntensity={0.65}
-                />
-              </mesh>
-            </group>
-          ))}
-
-          {/* --- C. CHEST PECTORAL SHIELD & BIO-MECHANICAL HEART EMBLEM --- */}
-          <group position={[0, 0.08, 0.15]} rotation={[0.12, 0, 0]}>
-            {/* Sculpted Glossy Chest Shield Plate */}
-            <mesh castShadow receiveShadow>
-              <sphereGeometry args={[0.16, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.45]} />
-              <meshPhysicalMaterial
-                color="#171216"
-                metalness={0.90}
-                roughness={0.12}
-                clearcoat={1.0}
-                clearcoatRoughness={0.04}
-                reflectivity={1.0}
-              />
-            </mesh>
-
-            {/* Inset Deep Burgundy Energy Emblem */}
-            <mesh ref={coreEmblemRef} position={[0, -0.02, 0.03]} rotation={[Math.PI / 2, 0, 0]}>
-              <cylinderGeometry args={[0.05, 0.065, 0.022, 6]} />
+          {/* Soft Rounded Burgundy Belly / Chest Shield */}
+          <group position={[0, 0.04, 0.12]} rotation={[0.08, 0, 0]}>
+            <mesh scale={[1.0, 0.88, 0.5]}>
+              <sphereGeometry args={[0.18, 24, 20]} />
               <meshPhysicalMaterial
                 color="#4A1520"
                 metalness={0.88}
                 roughness={0.15}
                 clearcoat={0.95}
-                clearcoatRoughness={0.08}
-                emissive="#3E111B"
-                emissiveIntensity={0.35}
+                clearcoatRoughness={0.06}
               />
             </mesh>
 
-            {/* Amber Micro Power Conduit Notch */}
-            <mesh position={[0, -0.02, 0.044]}>
-              <boxGeometry args={[0.04, 0.012, 0.008]} />
+            {/* Inset Glowing Energy Heart Core */}
+            <mesh ref={heartCoreRef} position={[0, -0.01, 0.08]}>
+              <sphereGeometry args={[0.038, 16, 16]} />
+              <meshStandardMaterial
+                color="#FF2638"
+                emissive="#FF2638"
+                emissiveIntensity={0.5}
+                roughness={0.15}
+                metalness={0.4}
+              />
+            </mesh>
+
+            {/* Micro Amber Energy Tick */}
+            <mesh position={[0, -0.05, 0.082]}>
+              <boxGeometry args={[0.024, 0.006, 0.006]} />
               <meshStandardMaterial
                 color="#DDA066"
+                emissive="#DDA066"
+                emissiveIntensity={0.8}
                 metalness={0.95}
                 roughness={0.12}
-                emissive="#DDA066"
-                emissiveIntensity={0.85}
               />
             </mesh>
           </group>
 
-          {/* --- D. ASYMMETRIC FLANK MARKINGS (Creature Character Detail) --- */}
-          {/* Subtle Left Flank Data Crest (Organic Asymmetry) */}
-          <group position={[-0.20, 0.02, 0.04]} rotation={[0, 0.4, -0.2]}>
-            <mesh>
-              <boxGeometry args={[0.016, 0.07, 0.09]} />
-              <meshPhysicalMaterial color="#4A1520" metalness={0.88} roughness={0.16} clearcoat={0.9} />
-            </mesh>
-            <mesh position={[-0.01, 0, 0]}>
-              <boxGeometry args={[0.008, 0.04, 0.06]} />
-              <meshStandardMaterial color="#DDA066" metalness={0.95} roughness={0.12} emissive="#DDA066" emissiveIntensity={0.5} />
-            </mesh>
-          </group>
-
-          {/* --- E. COMPACT ARTICULATED APPENDAGES (Creature Arms/Paddles) --- */}
-          {/* Left Articulated Creature Appendage */}
-          <group ref={leftArmRef} position={[-0.24, 0.04, 0.04]} rotation={[0.08, 0.08, 0.12]}>
-            {/* Shoulder Ball Joint */}
-            <mesh>
-              <sphereGeometry args={[0.045, 16, 16]} />
-              <meshStandardMaterial color="#5A3825" metalness={0.92} roughness={0.20} />
-            </mesh>
-            {/* Curved Armature */}
-            <mesh position={[-0.02, -0.07, 0.02]} rotation={[0.16, 0, -0.10]}>
-              <capsuleGeometry args={[0.030, 0.09, 12, 16]} />
-              <meshPhysicalMaterial color="#171216" metalness={0.90} roughness={0.12} clearcoat={1.0} />
-            </mesh>
-            {/* Lower Claw / Stabilizer Paddle */}
-            <mesh position={[-0.01, -0.14, 0.05]} rotation={[0.35, 0, 0]}>
-              <boxGeometry args={[0.038, 0.045, 0.022]} />
-              <meshPhysicalMaterial color="#4A1520" metalness={0.88} roughness={0.16} clearcoat={0.95} />
-            </mesh>
-          </group>
-
-          {/* Right Articulated Creature Appendage */}
-          <group ref={rightArmRef} position={[0.24, 0.04, 0.04]} rotation={[0.08, -0.08, -0.12]}>
-            {/* Shoulder Ball Joint */}
-            <mesh>
-              <sphereGeometry args={[0.045, 16, 16]} />
-              <meshStandardMaterial color="#5A3825" metalness={0.92} roughness={0.20} />
-            </mesh>
-            {/* Curved Armature */}
-            <mesh position={[0.02, -0.07, 0.02]} rotation={[0.16, 0, 0.10]}>
-              <capsuleGeometry args={[0.030, 0.09, 12, 16]} />
-              <meshPhysicalMaterial color="#171216" metalness={0.90} roughness={0.12} clearcoat={1.0} />
-            </mesh>
-            {/* Lower Claw / Stabilizer Paddle */}
-            <mesh position={[0.01, -0.14, 0.05]} rotation={[0.35, 0, 0]}>
-              <boxGeometry args={[0.038, 0.045, 0.022]} />
-              <meshPhysicalMaterial color="#4A1520" metalness={0.88} roughness={0.16} clearcoat={0.95} />
-            </mesh>
-          </group>
-
-          {/* --- F. SEGMENTED CYBERNETIC TAIL STABILIZER --- */}
-          <group ref={tailRef} position={[0, -0.18, -0.14]} rotation={[0.20, 0, 0]}>
-            {/* Tail Base Ring in Bronze */}
-            <mesh rotation={[Math.PI / 2, 0, 0]}>
-              <torusGeometry args={[0.065, 0.016, 12, 24]} />
-              <meshStandardMaterial color="#5A3825" metalness={0.92} roughness={0.18} />
-            </mesh>
-            {/* Segment 1 */}
-            <mesh position={[0, -0.06, -0.02]} rotation={[-0.25, 0, 0]}>
-              <capsuleGeometry args={[0.042, 0.08, 12, 16]} />
-              <meshPhysicalMaterial color="#161216" metalness={0.88} roughness={0.14} clearcoat={1.0} />
-            </mesh>
-            {/* Segment 2 */}
-            <mesh position={[0, -0.14, -0.06]} rotation={[-0.45, 0, 0]}>
-              <capsuleGeometry args={[0.032, 0.07, 12, 16]} />
-              <meshPhysicalMaterial color="#161216" metalness={0.88} roughness={0.14} clearcoat={1.0} />
-            </mesh>
-            {/* Segment 3 Tip Fin in Burgundy */}
-            <mesh position={[0, -0.21, -0.11]} rotation={[-0.60, 0, 0]}>
-              <boxGeometry args={[0.022, 0.06, 0.05]} />
-              <meshPhysicalMaterial color="#4A1520" metalness={0.86} roughness={0.16} clearcoat={0.95} />
-            </mesh>
-          </group>
-        </group>
-
-        {/* =============================================================== */}
-        {/* 2. DEFINED MECHANICAL NECK GIMBAL (Connects Head & Body)         */}
-        {/* =============================================================== */}
-        <group ref={neckGroupRef} position={[0, 0.20, 0.01]}>
-          {/* Dark Cervical Collar */}
-          <mesh position={[0, 0.01, 0]}>
-            <cylinderGeometry args={[0.08, 0.095, 0.10, 24]} />
-            <meshStandardMaterial color="#201C1E" metalness={0.92} roughness={0.20} />
-          </mesh>
-          {/* Central Articulation Joint Sphere in Warm Bronze */}
-          <mesh position={[0, 0.02, 0]}>
-            <sphereGeometry args={[0.10, 24, 24]} />
-            <meshStandardMaterial color="#5A3825" metalness={0.92} roughness={0.20} />
-          </mesh>
-          {/* Dual Flanking Hydraulic Actuator Struts */}
-          <mesh position={[-0.09, 0.01, 0]} rotation={[0, 0, -0.16]}>
-            <cylinderGeometry args={[0.018, 0.018, 0.09, 16]} />
-            <meshPhysicalMaterial color="#4A1520" metalness={0.88} roughness={0.16} clearcoat={0.92} />
-          </mesh>
-          <mesh position={[0.09, 0.01, 0]} rotation={[0, 0, 0.16]}>
-            <cylinderGeometry args={[0.018, 0.018, 0.09, 16]} />
-            <meshPhysicalMaterial color="#4A1520" metalness={0.88} roughness={0.16} clearcoat={0.92} />
-          </mesh>
-        </group>
-
-        {/* =============================================================== */}
-        {/* 3. TAPERED LOWER LEVITATION CRADLE & GYROSCOPIC STATOR RING      */}
-        {/* =============================================================== */}
-        <group position={[0, -0.42, 0]}>
-          {/* Bronze Anti-Gravity Emitter Hub */}
-          <mesh position={[0, 0.06, 0]}>
-            <cylinderGeometry args={[0.15, 0.20, 0.09, 32]} />
-            <meshStandardMaterial color="#5A3825" metalness={0.90} roughness={0.22} />
-          </mesh>
-          {/* Ambient Amber Energy Core Glow */}
-          <mesh position={[0, 0.02, 0]}>
-            <cylinderGeometry args={[0.13, 0.13, 0.022, 32]} />
-            <meshStandardMaterial
-              color="#DDA066"
-              emissive="#DDA066"
-              emissiveIntensity={0.9}
-              metalness={0.9}
-              roughness={0.18}
-            />
-          </mesh>
-
-          {/* Floating Outer Stator Ring with Gyroscopic Spin */}
-          <group ref={baseRingRef}>
-            <mesh rotation={[Math.PI / 2, 0, 0]}>
-              <torusGeometry args={[0.42, 0.024, 16, 48]} />
+          {/* Dorsal Back Verterbrae Ridges (Soft rounded buttons) */}
+          {[-0.04, 0.04, 0.12].map((yOffset, i) => (
+            <mesh key={i} position={[0, yOffset, -0.22]}>
+              <sphereGeometry args={[0.032 - i * 0.004, 16, 16]} />
               <meshPhysicalMaterial
-                color="#262226"
-                metalness={0.90}
+                color="#4A1520"
+                metalness={0.88}
                 roughness={0.16}
                 clearcoat={0.95}
-                clearcoatRoughness={0.08}
               />
             </mesh>
-            {/* Amber Stator Calibration Teeth */}
-            {[0, (Math.PI * 2) / 3, (Math.PI * 4) / 3].map((angle, i) => (
-              <mesh
-                key={i}
-                position={[Math.cos(angle) * 0.42, 0, Math.sin(angle) * 0.42]}
-                rotation={[0, -angle, 0]}
-              >
-                <boxGeometry args={[0.05, 0.032, 0.032]} />
-                <meshStandardMaterial
-                  color="#DDA066"
-                  metalness={0.95}
-                  roughness={0.12}
-                  emissive="#964C1E"
-                  emissiveIntensity={0.45}
-                />
-              </mesh>
-            ))}
+          ))}
+
+          {/* --- A. TINY ARTICULATED ARMS / PADDLE PAWS --- */}
+          {/* Left Cute Arm */}
+          <group ref={leftArmRef} position={[-0.22, 0.03, 0.04]} rotation={[0.12, 0.1, 0.14]}>
+            {/* Bronze Shoulder Ball */}
+            <mesh>
+              <sphereGeometry args={[0.042, 16, 16]} />
+              <meshStandardMaterial color="#5A3825" metalness={0.92} roughness={0.2} />
+            </mesh>
+            {/* Short Rounded Forearm */}
+            <mesh position={[-0.02, -0.06, 0.02]} rotation={[0.15, 0, -0.1]}>
+              <capsuleGeometry args={[0.028, 0.07, 12, 16]} />
+              <meshPhysicalMaterial color="#161216" metalness={0.88} roughness={0.14} clearcoat={1.0} />
+            </mesh>
+            {/* Soft Mitt / Paw Tip */}
+            <mesh position={[-0.015, -0.11, 0.04]}>
+              <sphereGeometry args={[0.026, 16, 16]} />
+              <meshPhysicalMaterial color="#4A1520" metalness={0.88} roughness={0.16} clearcoat={0.95} />
+            </mesh>
+          </group>
+
+          {/* Right Cute Arm */}
+          <group ref={rightArmRef} position={[0.22, 0.03, 0.04]} rotation={[0.12, -0.1, -0.14]}>
+            {/* Bronze Shoulder Ball */}
+            <mesh>
+              <sphereGeometry args={[0.042, 16, 16]} />
+              <meshStandardMaterial color="#5A3825" metalness={0.92} roughness={0.2} />
+            </mesh>
+            {/* Short Rounded Forearm */}
+            <mesh position={[0.02, -0.06, 0.02]} rotation={[0.15, 0, 0.1]}>
+              <capsuleGeometry args={[0.028, 0.07, 12, 16]} />
+              <meshPhysicalMaterial color="#161216" metalness={0.88} roughness={0.14} clearcoat={1.0} />
+            </mesh>
+            {/* Soft Mitt / Paw Tip */}
+            <mesh position={[0.015, -0.11, 0.04]}>
+              <sphereGeometry args={[0.026, 16, 16]} />
+              <meshPhysicalMaterial color="#4A1520" metalness={0.88} roughness={0.16} clearcoat={0.95} />
+            </mesh>
+          </group>
+
+          {/* --- B. COMPACT ROUNDED CREATURE FEET / LEGS --- */}
+          {/* Left Cute Leg */}
+          <group ref={leftLegRef} position={[-0.11, -0.18, 0.01]}>
+            <mesh position={[0, -0.03, 0]}>
+              <cylinderGeometry args={[0.034, 0.040, 0.06, 16]} />
+              <meshStandardMaterial color="#2B2428" metalness={0.92} roughness={0.2} />
+            </mesh>
+            {/* Rounded Paw Boot */}
+            <mesh position={[0, -0.06, 0.03]} rotation={[0.12, 0, 0]} scale={[1.0, 0.75, 1.3]}>
+              <sphereGeometry args={[0.048, 16, 16]} />
+              <meshPhysicalMaterial color="#141014" metalness={0.88} roughness={0.14} clearcoat={1.0} />
+            </mesh>
+            {/* Bronze Heel Pivot */}
+            <mesh position={[0, -0.05, -0.02]}>
+              <sphereGeometry args={[0.022, 12, 12]} />
+              <meshStandardMaterial color="#5A3825" metalness={0.95} roughness={0.16} />
+            </mesh>
+          </group>
+
+          {/* Right Cute Leg */}
+          <group ref={rightLegRef} position={[0.11, -0.18, 0.01]}>
+            <mesh position={[0, -0.03, 0]}>
+              <cylinderGeometry args={[0.034, 0.040, 0.06, 16]} />
+              <meshStandardMaterial color="#2B2428" metalness={0.92} roughness={0.2} />
+            </mesh>
+            {/* Rounded Paw Boot */}
+            <mesh position={[0, -0.06, 0.03]} rotation={[0.12, 0, 0]} scale={[1.0, 0.75, 1.3]}>
+              <sphereGeometry args={[0.048, 16, 16]} />
+              <meshPhysicalMaterial color="#141014" metalness={0.88} roughness={0.14} clearcoat={1.0} />
+            </mesh>
+            {/* Bronze Heel Pivot */}
+            <mesh position={[0, -0.05, -0.02]}>
+              <sphereGeometry args={[0.022, 12, 12]} />
+              <meshStandardMaterial color="#5A3825" metalness={0.95} roughness={0.16} />
+            </mesh>
+          </group>
+
+          {/* --- C. SHORT CURVED CYBERNETIC TAIL --- */}
+          <group ref={tailRef} position={[0, -0.12, -0.18]} rotation={[0.25, 0, 0]}>
+            <mesh position={[0, 0.02, 0]}>
+              <sphereGeometry args={[0.040, 16, 16]} />
+              <meshStandardMaterial color="#5A3825" metalness={0.92} roughness={0.18} />
+            </mesh>
+            <mesh position={[0, 0.06, -0.06]} rotation={[-0.45, 0, 0]}>
+              <capsuleGeometry args={[0.028, 0.08, 12, 16]} />
+              <meshPhysicalMaterial color="#161216" metalness={0.88} roughness={0.14} clearcoat={1.0} />
+            </mesh>
+            {/* Tip Bulb in Burgundy with Amber Micro Dot */}
+            <mesh position={[0, 0.12, -0.10]}>
+              <sphereGeometry args={[0.024, 16, 16]} />
+              <meshPhysicalMaterial color="#4A1520" metalness={0.88} roughness={0.16} clearcoat={0.95} />
+            </mesh>
+            <mesh position={[0, 0.13, -0.12]}>
+              <sphereGeometry args={[0.010, 12, 12]} />
+              <meshStandardMaterial color="#DDA066" emissive="#DDA066" emissiveIntensity={0.8} />
+            </mesh>
           </group>
         </group>
 
+        {/* Short, Cute Mechanical Neck Joint */}
+        <group position={[0, 0.10, 0.01]}>
+          <mesh>
+            <sphereGeometry args={[0.095, 20, 20]} />
+            <meshStandardMaterial color="#5A3825" metalness={0.92} roughness={0.2} />
+          </mesh>
+          <mesh position={[0, -0.02, 0]}>
+            <cylinderGeometry args={[0.075, 0.085, 0.05, 20]} />
+            <meshStandardMaterial color="#1E191D" metalness={0.9} roughness={0.2} />
+          </mesh>
+        </group>
+
         {/* =============================================================== */}
-        {/* 4. SCULPTURAL CREATURE HEAD & CYCLOPEAN EYE ASSEMBLY            */}
+        {/* 2. PROMINENT LARGE ROUNDED HEAD (CHUTE & EXPRESSIVE SILHOUETTE)  */}
         {/* =============================================================== */}
-        <group ref={headGroupRef} position={[0, 0.38, 0.03]}>
+        <group ref={headGroupRef} position={[0, 0.28, 0.02]}>
           {/* Visor & Crown Laser Reflection Light */}
           <pointLight
             ref={visorLightRef}
             color="#FF2638"
             intensity={0}
-            distance={2.2}
+            distance={2.4}
             decay={2}
-            position={[0, 0.26, 0.32]}
+            position={[0, 0.22, 0.36]}
           />
 
-          {/* --- A. AERODYNAMIC CREATURE CRANIUM --- */}
-          <mesh castShadow receiveShadow position={[0, 0.03, -0.01]} rotation={[-0.08, 0, 0]}>
-            <capsuleGeometry args={[0.30, 0.24, 16, 32]} />
+          {/* --- A. LARGE ROUNDED CRANIUM WITH CHUBBY CHEEKS --- */}
+          <mesh castShadow receiveShadow scale={[1.12, 0.98, 1.04]}>
+            <sphereGeometry args={[0.33, 32, 28]} />
             <meshPhysicalMaterial
               color="#130F13"
               metalness={0.88}
-              roughness={0.13}
+              roughness={0.11}
               clearcoat={1.0}
-              clearcoatRoughness={0.04}
+              clearcoatRoughness={0.03}
               reflectivity={1.0}
               envMapIntensity={2.8}
             />
           </mesh>
 
-          {/* --- B. SWEPT-BACK CREST / BROW RIDGE in Deep Burgundy --- */}
-          <mesh position={[0, 0.22, 0.02]} rotation={[0.24, 0, 0]}>
-            <boxGeometry args={[0.22, 0.055, 0.30]} />
-            <meshPhysicalMaterial
-              color="#4A1520"
-              metalness={0.88}
-              roughness={0.16}
-              clearcoat={0.95}
-              clearcoatRoughness={0.08}
-            />
+          {/* Cute Chubby Cheek Bulges */}
+          <mesh position={[-0.23, -0.08, 0.14]} scale={[1.0, 0.85, 0.85]}>
+            <sphereGeometry args={[0.11, 20, 16]} />
+            <meshPhysicalMaterial color="#161216" metalness={0.88} roughness={0.14} clearcoat={1.0} />
+          </mesh>
+          <mesh position={[0.23, -0.08, 0.14]} scale={[1.0, 0.85, 0.85]}>
+            <sphereGeometry args={[0.11, 20, 16]} />
+            <meshPhysicalMaterial color="#161216" metalness={0.88} roughness={0.14} clearcoat={1.0} />
           </mesh>
 
-          {/* Forehead Micro Amber Alignment Notch */}
-          <mesh position={[0, 0.21, 0.19]}>
-            <boxGeometry args={[0.08, 0.014, 0.018]} />
-            <meshStandardMaterial
-              color="#DDA066"
-              metalness={0.95}
-              roughness={0.12}
-              emissive="#DDA066"
-              emissiveIntensity={0.8}
-            />
-          </mesh>
-
-          {/* --- C. ARTICULATED SENSOR EAR-FINS (Creature Profile) --- */}
-          {/* Left Swept Sensor Fin */}
-          <group position={[-0.32, 0.04, -0.04]} rotation={[0.1, 0, 0.22]}>
-            <mesh>
-              <cylinderGeometry args={[0.065, 0.08, 0.06, 24]} />
-              <meshStandardMaterial color="#5A3825" metalness={0.88} roughness={0.22} />
+          {/* --- B. CUTE ROUNDED SENSOR EAR-PODS --- */}
+          {/* Left Cute Ear Pod */}
+          <group position={[-0.32, 0.16, -0.02]} rotation={[0.08, 0, 0.28]}>
+            <mesh scale={[1.0, 1.25, 1.0]}>
+              <sphereGeometry args={[0.065, 20, 20]} />
+              <meshPhysicalMaterial color="#4A1520" metalness={0.88} roughness={0.16} clearcoat={0.95} />
             </mesh>
+            {/* Bronze Outer Pivot Ring */}
             <mesh position={[-0.035, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-              <ringGeometry args={[0.035, 0.065, 24]} />
-              <meshStandardMaterial color="#DDA066" metalness={0.95} roughness={0.12} />
+              <torusGeometry args={[0.038, 0.012, 12, 24]} />
+              <meshStandardMaterial color="#5A3825" metalness={0.95} roughness={0.14} />
+            </mesh>
+            {/* Amber Center Indicator */}
+            <mesh position={[-0.045, 0, 0]}>
+              <sphereGeometry args={[0.015, 12, 12]} />
+              <meshStandardMaterial color="#DDA066" emissive="#DDA066" emissiveIntensity={0.6} />
             </mesh>
           </group>
 
-          {/* Right Swept Sensor Fin */}
-          <group position={[0.32, 0.04, -0.04]} rotation={[0.1, 0, -0.22]}>
-            <mesh>
-              <cylinderGeometry args={[0.065, 0.08, 0.06, 24]} />
-              <meshStandardMaterial color="#5A3825" metalness={0.88} roughness={0.22} />
+          {/* Right Cute Ear Pod */}
+          <group position={[0.32, 0.16, -0.02]} rotation={[0.08, 0, -0.28]}>
+            <mesh scale={[1.0, 1.25, 1.0]}>
+              <sphereGeometry args={[0.065, 20, 20]} />
+              <meshPhysicalMaterial color="#4A1520" metalness={0.88} roughness={0.16} clearcoat={0.95} />
             </mesh>
+            {/* Bronze Outer Pivot Ring */}
             <mesh position={[0.035, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-              <ringGeometry args={[0.035, 0.065, 24]} />
-              <meshStandardMaterial color="#DDA066" metalness={0.95} roughness={0.12} />
+              <torusGeometry args={[0.038, 0.012, 12, 24]} />
+              <meshStandardMaterial color="#5A3825" metalness={0.95} roughness={0.14} />
+            </mesh>
+            {/* Amber Center Indicator */}
+            <mesh position={[0.045, 0, 0]}>
+              <sphereGeometry args={[0.015, 12, 12]} />
+              <meshStandardMaterial color="#DDA066" emissive="#DDA066" emissiveIntensity={0.6} />
             </mesh>
           </group>
 
-          {/* ============================================================= */}
-          {/* 5. THE SIGNATURE GLOWING RED CYCLOPEAN EYE (PRESERVED)         */}
-          {/* ============================================================= */}
-          <group position={[0, 0.04, 0.26]}>
-            {/* Outer Stepped Bronze Bezel Housing */}
+          {/* --- C. GENTLE SWEPT CROWN VISOR / BROW IN WINE BURGUNDY --- */}
+          <group position={[0, 0.22, 0.06]} rotation={[0.22, 0, 0]}>
+            <mesh scale={[1.1, 0.35, 0.8]}>
+              <sphereGeometry args={[0.22, 24, 16]} />
+              <meshPhysicalMaterial color="#4A1520" metalness={0.88} roughness={0.15} clearcoat={0.95} />
+            </mesh>
+            {/* Amber Micro Horizon Notch */}
+            <mesh position={[0, 0.04, 0.16]}>
+              <boxGeometry args={[0.05, 0.010, 0.012]} />
+              <meshStandardMaterial color="#DDA066" emissive="#DDA066" emissiveIntensity={0.85} />
+            </mesh>
+          </group>
+
+          {/* --- D. FRONT VISOR & SIGNATURE CYCLOPEAN EYE ASSEMBLY --- */}
+          {/* Glossy Smoked Glass Face Visor Inset */}
+          <mesh position={[0, 0.02, 0.18]} scale={[1.05, 0.82, 0.55]}>
+            <sphereGeometry args={[0.24, 28, 20]} />
+            <meshPhysicalMaterial
+              color="#0A080A"
+              metalness={0.95}
+              roughness={0.06}
+              clearcoat={1.0}
+              clearcoatRoughness={0.02}
+            />
+          </mesh>
+
+          {/* Primary Ocular Mounting Collar */}
+          <group position={[0, 0.02, 0.24]}>
+            {/* Bronze Sculpted Eye Collar Ring */}
             <mesh rotation={[Math.PI / 2, 0, 0]}>
-              <torusGeometry args={[0.16, 0.028, 16, 48]} />
+              <torusGeometry args={[0.15, 0.024, 16, 44]} />
               <meshPhysicalMaterial
                 color="#684530"
-                metalness={0.90}
-                roughness={0.18}
-                clearcoat={0.7}
+                metalness={0.92}
+                roughness={0.16}
+                clearcoat={0.8}
               />
             </mesh>
 
-            {/* Amber Horizon Calibration Notches */}
-            {[-0.16, 0.16].map((x, i) => (
-              <mesh key={i} position={[x, 0, 0.01]}>
-                <boxGeometry args={[0.030, 0.012, 0.012]} />
-                <meshStandardMaterial
-                  color="#DDA066"
-                  metalness={0.96}
-                  roughness={0.12}
-                  emissive="#DDA066"
-                  emissiveIntensity={0.65}
-                />
-              </mesh>
-            ))}
-
             {/* Recessed Dark Ocular Well */}
-            <mesh position={[0, 0, -0.035]}>
-              <cylinderGeometry args={[0.13, 0.13, 0.055, 32]} />
-              <meshStandardMaterial color="#0A0809" metalness={0.98} roughness={0.05} />
+            <mesh position={[0, 0, -0.03]}>
+              <cylinderGeometry args={[0.12, 0.12, 0.05, 32]} />
+              <meshStandardMaterial color="#0A0709" metalness={0.98} roughness={0.04} />
             </mesh>
 
-            {/* Primary Glowing Red Ocular Core Lens */}
-            <mesh ref={eyeLensRef} position={[0, 0, -0.01]}>
-              <sphereGeometry args={[0.10, 32, 24]} />
+            {/* THE SIGNATURE GLOWING RED CYCLOPEAN EYE (PRESERVED) */}
+            <mesh ref={eyeLensRef} position={[0, 0, -0.008]}>
+              <sphereGeometry args={[0.095, 32, 24]} />
               <meshStandardMaterial
                 color="#FF1A2A"
                 emissive="#FF0020"
@@ -638,17 +550,17 @@ export const ProceduralRobotCharacter: React.FC<ProceduralRobotCharacterProps> =
             </mesh>
 
             {/* Convex Crystal Glass Lens Cap */}
-            <mesh position={[0, 0, 0.025]}>
-              <sphereGeometry args={[0.115, 32, 24]} />
+            <mesh position={[0, 0, 0.026]}>
+              <sphereGeometry args={[0.11, 32, 24]} />
               <meshPhysicalMaterial
                 color="#FFFFFF"
                 transparent
                 opacity={0.35}
-                roughness={0.04}
+                roughness={0.03}
                 metalness={0.1}
                 clearcoat={1.0}
                 clearcoatRoughness={0.02}
-                transmission={0.70}
+                transmission={0.72}
                 ior={1.48}
               />
             </mesh>
@@ -657,18 +569,37 @@ export const ProceduralRobotCharacter: React.FC<ProceduralRobotCharacterProps> =
             <pointLight
               ref={eyeLightRef}
               color="#FF1A2A"
-              intensity={1.4}
+              intensity={1.5}
               distance={2.6}
               decay={2}
               position={[0, 0, 0.16]}
             />
 
-            {/* World-space tracking anchor for laser beam origin */}
+            {/* Precise world tracking anchor for laser beam origin */}
             <group ref={eyeAnchorRef} position={[0, 0, 0.05]} />
+          </group>
+
+          {/* --- E. ASYMMETRIC COMPANION MICRO-OPTIC DOT (Warm Expressive Personality) --- */}
+          <group position={[0.17, 0.10, 0.22]}>
+            <mesh>
+              <sphereGeometry args={[0.022, 16, 16]} />
+              <meshStandardMaterial
+                color="#FFB366"
+                emissive="#FF9933"
+                emissiveIntensity={0.9}
+                roughness={0.12}
+                metalness={0.4}
+              />
+            </mesh>
+            <mesh position={[0, 0, -0.005]} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[0.028, 0.006, 10, 20]} />
+              <meshStandardMaterial color="#5A3825" metalness={0.95} roughness={0.15} />
+            </mesh>
           </group>
         </group>
       </group>
     </group>
   )
 }
+
 export default ProceduralRobotCharacter

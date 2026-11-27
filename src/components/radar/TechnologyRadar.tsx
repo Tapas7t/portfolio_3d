@@ -1,5 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
-import { radarCategories, RADAR_RADIUS, ENCLOSED_BACKGROUND_EXPERIMENT } from './radarConfig'
+import {
+  radarCategories,
+  CONSTELLATION_LAYOUT,
+  ENCLOSED_BACKGROUND_EXPERIMENT,
+} from './radarConfig'
 import { RadarCharacterCanvas } from './RadarCharacterCanvas'
 import { RadarCategoryNode } from './RadarCategoryNode'
 import { RadarLaserOverlay, type LaserCoordinates } from './RadarLaserOverlay'
@@ -10,28 +14,40 @@ import { setRadarDarkState, useRadarDarkState } from './radarState'
 import type { EyeNDC } from './ProceduralRobotCharacter'
 
 /**
- * RadarReticleGraphics
+ * ConstellationReticleGraphics (Stage 7.3.4 Full-Screen Celestial Layout)
  * 
- * Delicate, translucent editorial vector radar system:
- * - Subtle concentric orbital guide rings supporting the central mascot
- * - Hairline crosshair axes with precision measurement tick marks
- * - Transitions smoothly between Light Editorial theme and Laser-Impact Dark Theme
+ * Delicate vector guidelines framing the central robotic companion:
+ * - Concentric celestial rings framing the central stator
+ * - Vector rays connecting the center to each of the 6 primary category constellation positions
+ * - Precision tick marks and architectural corner brackets
+ * - Transitions smoothly between Light Editorial and Laser-Impact Dark themes
  */
-const RadarReticleGraphics: React.FC<{
-  radius: number
+const ConstellationReticleGraphics: React.FC<{
+  width: number
+  height: number
   isMobile?: boolean
   isActive?: boolean
   isDarkTheme?: boolean
-}> = ({ radius, isMobile = false, isActive = false, isDarkTheme = false }) => {
+}> = ({ width, height, isMobile = false, isActive = false, isDarkTheme = false }) => {
   const primaryStroke = isDarkTheme
-    ? (isActive ? '#FF4A5A' : '#8A5240')
-    : (isActive ? '#8A2E3D' : '#73503B')
+    ? isActive
+      ? '#FF4A5A'
+      : '#8A5240'
+    : isActive
+    ? '#8A2E3D'
+    : '#73503B'
   const tickStroke = isDarkTheme
-    ? (isActive ? '#FF808C' : '#C88A58')
-    : (isActive ? '#DDA066' : '#C88A58')
-  const ringOpacity1 = isDarkTheme ? (isActive ? 0.30 : 0.20) : (isActive ? 0.18 : 0.10)
-  const ringOpacity2 = isDarkTheme ? (isActive ? 0.40 : 0.26) : (isActive ? 0.26 : 0.14)
-  const tickOpacity = isDarkTheme ? (isActive ? 0.55 : 0.35) : (isActive ? 0.40 : 0.22)
+    ? isActive
+      ? '#FF808C'
+      : '#C88A58'
+    : isActive
+    ? '#DDA066'
+    : '#C88A58'
+  const ringOpacity1 = isDarkTheme ? (isActive ? 0.28 : 0.18) : isActive ? 0.16 : 0.08
+  const ringOpacity2 = isDarkTheme ? (isActive ? 0.38 : 0.24) : isActive ? 0.22 : 0.12
+
+  const cx = width / 2
+  const cy = height / 2
 
   if (isMobile) {
     return (
@@ -41,7 +57,6 @@ const RadarReticleGraphics: React.FC<{
         fill="none"
         aria-hidden="true"
       >
-        {/* Subtle upper center orbital arc */}
         <circle
           cx="160"
           cy="120"
@@ -59,7 +74,6 @@ const RadarReticleGraphics: React.FC<{
           strokeOpacity={ringOpacity2}
           strokeWidth="0.75"
         />
-        {/* Crosshair guidelines */}
         <line
           x1="160"
           y1="30"
@@ -82,117 +96,111 @@ const RadarReticleGraphics: React.FC<{
     )
   }
 
+  const baseRadius = Math.min(width, height)
+
   return (
     <svg
       className="absolute inset-0 w-full h-full pointer-events-none select-none transition-colors duration-500"
-      viewBox="0 0 800 600"
-      preserveAspectRatio="xMidYMid meet"
+      viewBox={`0 0 ${width} ${height}`}
       fill="none"
       aria-hidden="true"
     >
-      {/* 1. Outer Orbital Guide Ring (Subtle hairline dash) */}
+      {/* 1. Large Outer Celestial Horizon Guide Ring */}
       <circle
-        cx="400"
-        cy="300"
-        r={radius * 1.12}
+        cx={cx}
+        cy={cy}
+        r={baseRadius * 0.44}
         stroke={primaryStroke}
         strokeOpacity={ringOpacity1}
         strokeWidth="0.65"
-        strokeDasharray="3 6"
+        strokeDasharray="4 8"
       />
 
-      {/* 2. Primary Category Orbital Ring (Thin translucent hairline) */}
+      {/* 2. Middle Constellation Orbital Ring */}
       <circle
-        cx="400"
-        cy="300"
-        r={radius}
+        cx={cx}
+        cy={cy}
+        r={baseRadius * 0.28}
         stroke={primaryStroke}
         strokeOpacity={ringOpacity2}
         strokeWidth="0.75"
       />
 
-      {/* 3. Inner Proximate Ring */}
+      {/* 3. Central Stator Framing Ring (Directly beneath Cute Robot Companion) */}
       <circle
-        cx="400"
-        cy="300"
-        r={radius * 0.55}
+        cx={cx}
+        cy={cy}
+        r="80"
+        stroke={tickStroke}
+        strokeOpacity={isActive ? 0.45 : 0.20}
+        strokeWidth="0.8"
+      />
+      <circle
+        cx={cx}
+        cy={cy}
+        r="110"
         stroke={primaryStroke}
         strokeOpacity={ringOpacity1}
-        strokeWidth="0.65"
+        strokeWidth="0.5"
         strokeDasharray="2 4"
       />
 
-      {/* 4. Central Stator Frame Pedestal (Aligned directly beneath robotic base) */}
-      <circle
-        cx="400"
-        cy="300"
-        r="56"
-        stroke={tickStroke}
-        strokeOpacity={isActive ? 0.45 : 0.22}
-        strokeWidth="0.8"
-      />
-
-      {/* 5. Cardinal Axis Hairlines (Contained within orbital bounds) */}
+      {/* 4. Cardinal Axis Hairlines */}
       <line
-        x1="400"
-        y1={300 - radius * 1.12}
-        x2="400"
-        y2={300 + radius * 1.12}
+        x1={cx}
+        y1={cy - baseRadius * 0.44}
+        x2={cx}
+        y2={cy + baseRadius * 0.44}
         stroke={primaryStroke}
         strokeOpacity={ringOpacity1}
         strokeWidth="0.65"
       />
       <line
-        x1={400 - radius * 1.12}
-        y1="300"
-        x2={400 + radius * 1.12}
-        y2="300"
+        x1={cx - baseRadius * 0.44}
+        y1={cy}
+        x2={cx + baseRadius * 0.44}
+        y2={cy}
         stroke={primaryStroke}
         strokeOpacity={ringOpacity1}
         strokeWidth="0.65"
       />
 
-      {/* 6. Precision Radial Ticks at 60-degree increments aligned with categories */}
-      {[-60, 0, 60, 120, 180, 240].map((deg) => {
-        const rad = (deg * Math.PI) / 180
-        const x1 = 400 + Math.cos(rad) * (radius - 6)
-        const y1 = 300 + Math.sin(rad) * (radius - 6)
-        const x2 = 400 + Math.cos(rad) * (radius + 6)
-        const y2 = 300 + Math.sin(rad) * (radius + 6)
+      {/* 5. Delicate Constellation Vector Rays Extending toward 6 Primary Nodes */}
+      {Object.values(CONSTELLATION_LAYOUT).map((node) => {
+        const targetX = (node.posXPercent / 100) * width
+        const targetY = (node.posYPercent / 100) * height
         return (
           <line
-            key={deg}
-            x1={x1}
-            y1={y1}
-            x2={x2}
-            y2={y2}
-            stroke={tickStroke}
-            strokeOpacity={tickOpacity}
-            strokeWidth="0.8"
+            key={node.id}
+            x1={cx}
+            y1={cy}
+            x2={targetX}
+            y2={targetY}
+            stroke={primaryStroke}
+            strokeOpacity={ringOpacity1 * 0.75}
+            strokeWidth="0.6"
+            strokeDasharray="3 6"
           />
         )
       })}
 
-      {/* 7. Corner Technical Registration Marks */}
+      {/* 6. Corner Architectural Registration Marks */}
       <g stroke={primaryStroke} strokeOpacity={ringOpacity1} strokeWidth="0.65">
-        <path d="M 50 50 L 65 50 M 50 50 L 50 65" />
-        <path d="M 750 50 L 735 50 M 750 50 L 750 65" />
-        <path d="M 50 550 L 65 550 M 50 550 L 50 535" />
-        <path d="M 750 550 L 735 550 M 750 550 L 750 535" />
+        <path d="M 40 40 L 58 40 M 40 40 L 40 58" />
+        <path d={`M ${width - 40} 40 L ${width - 58} 40 M ${width - 40} 40 L ${width - 40} 58`} />
+        <path d={`M 40 ${height - 40} L 58 ${height - 40} M 40 ${height - 40} L 40 ${height - 58}`} />
+        <path
+          d={`M ${width - 40} ${height - 40} L ${width - 58} ${height - 40} M ${width - 40} ${
+            height - 40
+          } L ${width - 40} ${height - 58}`}
+        />
       </g>
     </svg>
   )
 }
 
 /**
- * TechnologyRadar
- * 
- * Interactive 3D Technology Radar centerpiece:
- * - Bright, highly visible procedural robot mascot with obsidian lacquer and warm bronze highlights
- * - Real-time smooth cursor tracking when exploring the radar area
- * - Traveling coherent laser beam that visibly extends from ocular lens to target category
- * - Dark cinematic targeting atmosphere (translucent radial darkening) preserving background arrow
- * - Active category burn and impact energy ripple styling
+ * TechnologyRadar (Stage 7.3.4 Full-Screen Interactive Technology Constellation)
  */
 export interface TechnologyRadarProps {
   isEnclosed?: boolean
@@ -205,12 +213,14 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
   const { isDark } = useRadarDarkState()
 
   const {
-    targetedCategory: _targetedCategory,
+    targetedCategory,
     hoveredCategory,
     hoveredTechnology,
     activeCategory,
     lockedCategory,
     isLocked,
+    setTargetedCategory,
+    setHoveredCategory,
     setHoveredTechnology,
     handleCategoryHover,
     handleCategoryLeave,
@@ -220,9 +230,60 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
     clearSelection,
   } = useTechnologyRadar()
 
+  // Dev & Automated Test Bridge
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      ;(window as unknown as { __radarTest?: object }).__radarTest = {
+        targetedCategory,
+        hoveredCategory,
+        hoveredTechnology,
+        activeCategory,
+        lockedCategory,
+        isLocked,
+        setTargetedCategory,
+        setHoveredCategory,
+        setHoveredTechnology,
+        clearSelection,
+      }
+    }
+  }, [
+    targetedCategory,
+    hoveredCategory,
+    hoveredTechnology,
+    activeCategory,
+    lockedCategory,
+    isLocked,
+    setTargetedCategory,
+    setHoveredCategory,
+    setHoveredTechnology,
+    clearSelection,
+  ])
+
   const containerRef = useRef<HTMLDivElement>(null)
+  const constellationCanvasRef = useRef<HTMLDivElement>(null)
   const canvasWrapperRef = useRef<HTMLDivElement>(null)
   const latestNDC = useRef<EyeNDC>({ ndcX: 0, ndcY: 0.10 })
+
+  // Dynamic canvas pixel dimensions for SVG and branch calculations
+  const [constellationDims, setConstellationDims] = useState<{ width: number; height: number }>({
+    width: 1200,
+    height: 720,
+  })
+
+  useEffect(() => {
+    const el = constellationCanvasRef.current
+    if (!el) return
+    const updateDims = () => {
+      const rect = el.getBoundingClientRect()
+      if (rect.width > 0 && rect.height > 0) {
+        setConstellationDims({ width: Math.round(rect.width), height: Math.round(rect.height) })
+      }
+    }
+    updateDims()
+    const ro = new ResizeObserver(updateDims)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [viewportTier])
 
   // Combined hover zone tracking: category node + floating cards
   const hoverLeaveTimerRef = useRef<number | null>(null)
@@ -353,15 +414,11 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
       return
     }
 
-    // If already in dark mode (e.g. switching between categories while locked/active),
-    // keep dark state continuous without abrupt flashing.
-    // If starting from idle (light mode), keep dark state FALSE until laser impacts the target tag!
     const wasAlreadyDark = document.documentElement.getAttribute('data-radar-dark') === 'true'
     if (wasAlreadyDark) {
       setRadarDarkState(true, activeCategory)
     }
 
-    // Smooth laser extension over ~280ms with cubic ease-out
     const startTime = performance.now()
     const DURATION = 280
     let rafId: number
@@ -376,10 +433,8 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
         setBurnProgress(0)
         rafId = requestAnimationFrame(animateSequence)
       } else {
-        // LASER IMPACT EVENT: Endpoint reaches target tag!
         setTravelProgress(1.0)
         setBurnProgress(1.0)
-        // Trigger dark theme transition ONLY upon laser impact
         setRadarDarkState(true, activeCategory)
       }
     }
@@ -388,7 +443,6 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
     return () => cancelAnimationFrame(rafId)
   }, [activeCategory])
 
-  // Clean reset on unmount
   useEffect(() => {
     return () => {
       setRadarDarkState(false, null)
@@ -413,13 +467,12 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
       const canvasRect = canvasEl.getBoundingClientRect()
       const ndc = latestNDC.current
 
-      // Three.js NDC mapping to container space:
       const eyeClientX = canvasRect.left + (ndc.ndcX + 1) * 0.5 * canvasRect.width
       const eyeClientY = canvasRect.top + (1 - ndc.ndcY) * 0.5 * canvasRect.height
       const eyeX = eyeClientX - containerRect.left
       const eyeY = eyeClientY - containerRect.top
 
-      // --- A. Mode B: Category Targeting Calculation ---
+      // Mode B: Category Targeting Calculation
       if (activeCategory) {
         const pipEl = containerRef.current.querySelector(`[data-radar-pip="${activeCategory}"]`)
         if (pipEl) {
@@ -446,7 +499,7 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
         setTargetNormalized(null)
       }
 
-      // --- B. Mode A: Cursor Tracking & Free Scan Calculation ---
+      // Mode A: Cursor Tracking & Free Scan Calculation
       if (cursorPos && isCursorOver) {
         const dxCursor = cursorPos.x - eyeX
         const dyCursor = cursorPos.y - eyeY
@@ -477,7 +530,6 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
     return () => cancelAnimationFrame(rafId)
   }, [activeCategory, cursorPos, isCursorOver, isCursorMoving])
 
-  // Mouse event handlers for container cursor following
   const handleContainerMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!containerRef.current) return
     const rect = containerRef.current.getBoundingClientRect()
@@ -524,14 +576,18 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
   const isMobile = viewportTier === 'mobile'
   const isTablet = viewportTier === 'tablet'
 
-  const activeRadius = isTablet ? RADAR_RADIUS.tablet : RADAR_RADIUS.desktop
-  const characterScale = isMobile ? 0.82 : isTablet ? 0.92 : 1.02
+  // Prominent scale for the cute robot creature companion
+  const characterScale = isMobile ? 0.88 : isTablet ? 1.05 : 1.20
 
-  // Mobile split: Col 1 (left side) and Col 2 (right side)
-  const mobileLeftCol = [radarCategories[5], radarCategories[4], radarCategories[3]] // TOOLS & INFRA, AI & ML, PROGRAMMING
-  const mobileRightCol = [radarCategories[0], radarCategories[1], radarCategories[2]] // FRONTEND, BACKEND, DATABASE
+  // Mobile layout columns
+  const mobileLeftCol = [radarCategories[5], radarCategories[4], radarCategories[3]]
+  const mobileRightCol = [radarCategories[0], radarCategories[1], radarCategories[2]]
 
-  const renderCategoryNode = (cat: (typeof radarCategories)[number], isMobileLayout = false) => (
+  const renderCategoryNode = (
+    cat: (typeof radarCategories)[number],
+    isMobileLayout = false,
+    pipOnLeft = false
+  ) => (
     <RadarCategoryNode
       key={cat.id}
       category={cat}
@@ -541,6 +597,7 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
       isMuted={activeCategory !== null && activeCategory !== cat.id}
       isDarkTheme={isDark}
       burnProgress={activeCategory === cat.id ? burnProgress : 0}
+      pipOnLeft={pipOnLeft}
       onClick={() => handleCategoryClick(cat.id)}
       onMouseEnter={() => handleCategoryHoverWithGrace(cat.id)}
       onMouseLeave={handleCategoryLeaveWithGrace}
@@ -555,12 +612,10 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
       onMouseMove={handleContainerMouseMove}
       onMouseEnter={handleContainerMouseEnter}
       onMouseLeave={handleContainerMouseLeave}
-      className="relative w-full max-w-[1040px] mx-auto py-2 sm:py-4 select-none"
+      className="relative w-full max-w-[1440px] mx-auto py-2 sm:py-4 select-none"
       aria-label="Interactive 3D Technology Radar"
     >
-      {/* ================================================================= */}
-      {/* 0. FULL-VIEWPORT CINEMATIC TARGETING ATMOSPHERE                   */}
-      {/* ================================================================= */}
+      {/* 0. Full Viewport Targeting Atmosphere */}
       <FullViewportAtmosphere isActive={isDark} />
 
       {/* Precision Dual-Core SVG Laser Beam Overlay */}
@@ -573,74 +628,77 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
         isCursorScanning={!activeCategory && isCursorOver && isCursorMoving}
       />
 
-      {/* Editorial Header Status Strip (Transitions dynamically from Light to Dark) */}
+      {/* Editorial Header Status Strip */}
       <div
-        className={`relative z-10 flex items-center justify-between pb-3 sm:pb-4 border-b mb-4 sm:mb-6 text-[10px] sm:text-xs font-mono uppercase tracking-widest transition-colors duration-700 ${isDark
-          ? 'border-[#73503B]/35 text-[#E0D5C1]/75'
-          : 'border-[#73503B]/20 text-[#73503B]'
-          }`}
+        className={`relative z-10 flex items-center justify-between pb-3 sm:pb-4 border-b mb-4 sm:mb-6 text-[10px] sm:text-xs font-mono uppercase tracking-widest transition-colors duration-700 ${
+          isDark ? 'border-[#73503B]/35 text-[#E0D5C1]/75' : 'border-[#73503B]/20 text-[#73503B]'
+        }`}
       >
         <div className="flex items-center gap-2">
           <span
-            className={`w-2 h-2 rounded-full transition-colors duration-300 ${isDark
-              ? 'bg-[#FF2638] shadow-[0_0_8px_#FF2638]'
-              : isCursorMoving
+            className={`w-2 h-2 rounded-full transition-colors duration-300 ${
+              isDark
+                ? 'bg-[#FF2638] shadow-[0_0_8px_#FF2638]'
+                : isCursorMoving
                 ? 'bg-[#DDA066] animate-pulse'
                 : 'bg-[#C88A58]'
-              }`}
+            }`}
             aria-hidden="true"
           />
           <span
-            className={`font-semibold transition-colors duration-300 ${isDark
-              ? 'text-[#FF4A5A]'
-              : activeCategory
-                ? 'text-[#461B22]'
-                : 'text-[#461B22]'
-              }`}
+            className={`font-semibold transition-colors duration-300 ${
+              isDark ? 'text-[#FF4A5A]' : activeCategory ? 'text-[#461B22]' : 'text-[#461B22]'
+            }`}
           >
             {activeCategory && isDark
               ? `TARGET ACQUIRED: ${activeCategory.toUpperCase()}`
               : activeCategory
-                ? `TARGETING: ${activeCategory.toUpperCase()}`
-                : isCursorMoving
-                  ? 'AUTONOMOUS SCANNING: TRACKING CURSOR'
-                  : 'RADAR TELEMETRY'}
+              ? `TARGETING: ${activeCategory.toUpperCase()}`
+              : isCursorMoving
+              ? 'AUTONOMOUS SCANNING: TRACKING CURSOR'
+              : 'CONSTELLATION TELEMETRY'}
           </span>
           <span
-            className={`hidden sm:inline ${isDark ? 'text-[#C88A58]/70' : 'text-[#73503B]/60'
-              }`}
+            className={`hidden sm:inline ${
+              isDark ? 'text-[#C88A58]/70' : 'text-[#73503B]/60'
+            }`}
           >
-            {activeCategory && isDark ? '| TARGET LOCKED' : '| ACTIVE OBSERVABILITY'}
+            {activeCategory && isDark ? '| TARGET LOCKED' : '| FULL-SCREEN ACTIVE OBSERVABILITY'}
           </span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-[#C88A58] font-semibold">[06 SECTORS]</span>
+          <span className="text-[#C88A58] font-semibold">[06 PRIMARY NODES]</span>
           <span
-            className={`hidden sm:inline ${isDark ? 'text-[#E0D5C1]/60' : 'text-[#523828]'
-              }`}
+            className={`hidden sm:inline ${
+              isDark ? 'text-[#E0D5C1]/60' : 'text-[#523828]'
+            }`}
           >
-            360° COVERAGE
+            360° CONSTELLATION
           </span>
         </div>
       </div>
 
       {/* ================================================================= */}
-      {/* 1. DESKTOP & TABLET VIEWPORT: CIRCULAR 360° ORBITAL COMPOSITION   */}
+      {/* 1. DESKTOP & TABLET VIEWPORT: FULL-SCREEN CONSTELLATION LAYOUT    */}
       {/* ================================================================= */}
       {!isMobile ? (
-        <div className="relative w-full h-[520px] lg:h-[580px] flex items-center justify-center">
-          {/* Subtle Background Vector Radar Reticle */}
-          <RadarReticleGraphics
-            radius={activeRadius}
+        <div
+          ref={constellationCanvasRef}
+          className="relative w-full h-[680px] sm:h-[720px] lg:h-[760px] xl:h-[800px] flex items-center justify-center overflow-visible"
+        >
+          {/* Subtle Background Celestial Vector Constellation Graphics */}
+          <ConstellationReticleGraphics
+            width={constellationDims.width}
+            height={constellationDims.height}
             isActive={isDark}
             isDarkTheme={isDark}
           />
 
-          {/* Central 3D Robotic Character Canvas (Transparent background) */}
+          {/* Central 3D Cute Robot Companion Canvas (Prominent & Centered) */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
             <div
               ref={canvasWrapperRef}
-              className="w-[300px] h-[300px] sm:w-[340px] sm:h-[340px] lg:w-[380px] lg:h-[380px]"
+              className="w-[360px] h-[360px] sm:w-[420px] sm:h-[420px] lg:w-[480px] lg:h-[480px] xl:w-[520px] xl:h-[520px]"
             >
               <RadarCharacterCanvas
                 scale={characterScale}
@@ -653,37 +711,40 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
             </div>
           </div>
 
-          {/* 6 Category Floating Pills Positioned Trigonometrically on the Orbit */}
+          {/* 6 Primary Category Constellation Nodes Positioned Spatially */}
           <div className="absolute inset-0 pointer-events-auto z-20">
             {radarCategories.map((cat) => {
-              const rad = (cat.angleDeg * Math.PI) / 180
-              const x = Math.round(Math.cos(rad) * activeRadius)
-              const y = Math.round(Math.sin(rad) * activeRadius)
+              const layout = CONSTELLATION_LAYOUT[cat.id]
+              const posX = layout ? `${layout.posXPercent}%` : '50%'
+              const posY = layout ? `${layout.posYPercent}%` : '50%'
+              const pipOnLeft = layout?.pipDirection === 'left'
 
               return (
                 <div
                   key={cat.id}
                   className="absolute"
                   style={{
-                    left: `calc(50% + ${x}px)`,
-                    top: `calc(50% + ${y}px)`,
+                    left: posX,
+                    top: posY,
                     transform: 'translate(-50%, -50%)',
                   }}
                 >
-                  {renderCategoryNode(cat)}
+                  {renderCategoryNode(cat, false, pipOnLeft)}
                 </div>
               )
             })}
           </div>
 
-          {/* Floating Technology Cards (Cluster around hovered category) */}
+          {/* Branching Technology Nodes & Connected Curved Paths */}
           <FloatingTechnologyCards
             categoryId={hoveredCategory}
             hoveredTechnology={hoveredTechnology}
             isDarkTheme={isDark}
             isMobile={false}
-            scale={isTablet ? 0.78 : 1.0}
+            scale={isTablet ? 0.85 : 1.0}
             isLocked={isLocked}
+            containerWidth={constellationDims.width}
+            containerHeight={constellationDims.height}
             onUnlock={clearSelection}
             onHoverTechnology={setHoveredTechnology}
             onCardHoverEnter={handleCardsHoverEnter}
@@ -692,13 +753,14 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
         </div>
       ) : (
         /* =============================================================== */
-        /* 2. MOBILE VIEWPORT: ERGONOMIC VERTICAL RADAR COMPOSITION        */
+        /* 2. MOBILE VIEWPORT: ERGONOMIC VERTICAL CONSTELLATION            */
         /* =============================================================== */
         <div className="relative z-10 flex flex-col items-center gap-5">
-          {/* Prominent Central Robot Canvas with Compact Orbital Backing */}
+          {/* Central Mascot Canvas with Compact Orbital Backing */}
           <div className="relative w-full h-[230px] flex items-center justify-center">
-            <RadarReticleGraphics
-              radius={100}
+            <ConstellationReticleGraphics
+              width={320}
+              height={240}
               isMobile
               isActive={isDark}
               isDarkTheme={isDark}
@@ -721,14 +783,14 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
           {/* Ergonomic 2-Column Symmetrical Category Grid */}
           <div className="w-full grid grid-cols-2 gap-2.5 z-20">
             <div className="space-y-2.5">
-              {mobileLeftCol.map((cat) => renderCategoryNode(cat, true))}
+              {mobileLeftCol.map((cat) => renderCategoryNode(cat, true, false))}
             </div>
             <div className="space-y-2.5">
-              {mobileRightCol.map((cat) => renderCategoryNode(cat, true))}
+              {mobileRightCol.map((cat) => renderCategoryNode(cat, true, true))}
             </div>
           </div>
 
-          {/* Mobile Viewport: Floating Cards Deck Modal */}
+          {/* Mobile Touch Deck Modal */}
           <FloatingTechnologyCards
             categoryId={hoveredCategory}
             hoveredTechnology={hoveredTechnology}
@@ -743,16 +805,19 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
 
       {/* Editorial Footer Legend */}
       <div
-        className={`relative z-10 mt-5 sm:mt-6 pt-3 sm:pt-4 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left font-mono text-[10px] sm:text-xs transition-colors duration-700 ${isDark
-          ? 'border-[#73503B]/30 text-[#E0D5C1]/60'
-          : 'border-[#73503B]/15 text-[#73503B]'
-          }`}
+        className={`relative z-10 mt-5 sm:mt-6 pt-3 sm:pt-4 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left font-mono text-[10px] sm:text-xs transition-colors duration-700 ${
+          isDark
+            ? 'border-[#73503B]/30 text-[#E0D5C1]/60'
+            : 'border-[#73503B]/15 text-[#73503B]'
+        }`}
       >
-        <span>CENTRAL SYSTEM: AUTONOMOUS OCULAR GUIDANCE</span>
+        <span>CENTRAL SYSTEM: CYBERNETIC COMPANION GUIDANCE</span>
         <span className={isDark ? 'text-[#DDA066]' : 'text-[#8A5240]'}>
-          VERIFIED STACK ARCHITECTURE
+          FULL-SCREEN TECHNOLOGY CONSTELLATION
         </span>
       </div>
     </div>
   )
 }
+
+export default TechnologyRadar
