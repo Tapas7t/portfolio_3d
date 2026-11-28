@@ -20,7 +20,7 @@ export const SiteFooter: React.FC = () => {
   }
 
   return (
-    <footer className="relative z-20 border-t border-[#73503B]/25 bg-[#191615] text-[#FBF8F3] px-5 sm:px-12 py-12 lg:py-16 overflow-hidden">
+    <footer className="relative z-20 border-t border-[#73503B]/25 bg-[#191615]/40 backdrop-blur-sm text-[#FBF8F3] px-5 sm:px-12 py-12 lg:py-16 overflow-hidden">
       <div className="max-w-[1440px] mx-auto flex flex-col justify-between gap-10 sm:gap-12">
         <div ref={footerRef} className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           {/* Identity & Wordmark */}
