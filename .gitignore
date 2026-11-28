@@ -24,3 +24,11 @@ dist-ssr
 *.sw?
 scratch/
 
+# Environment variables
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+

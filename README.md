@@ -1,205 +1,203 @@
-# Personal 3D Developer Portfolio
+# Tapas Karmakar — 3D Developer Portfolio
 
-A cinematic, editorial personal developer portfolio inspired by the visual storytelling, dramatic lighting, and typography of Dardo Studio.
+A cinematic, editorial personal developer portfolio featuring a unified full-page 3D WebGL scene, typography-weaving arrow flight journey, interactive technical radar, and modular full-stack architecture showcases.
 
-Built as an architectural foundation for a **Full-Stack Developer** specializing in modern web applications, backend systems, interactive interfaces, and AI-powered products.
-
----
-
-## 🎨 Design System & Aesthetic Foundation
-
-* **Palette**:
-  * Near-Black: `#100E10` (Primary background canvas)
-  * Deep Burgundy: `#350D19` (Borders, atmospheric glows, card gradients)
-  * Dark Wine: `#581526` (Specular highlights & active indicator accents)
-  * Warm White: `#F7F5F2` (Headings, primary typography & About section canvas)
-  * Light Gray: `#E8E6E4` (Subheadings & tech tags)
-  * Neutral Gray: `#858187` (Body metadata & descriptions)
-* **Typography**:
-  * Display: **Instrument Serif** (italic where appropriate)
-  * Body: **Inter**
-* **3D Hero Direction**:
-  * Original abstract metallic sculpture with studio lighting, procedural geometries, smooth mouse parallax, and isolated slots for production `.glb` models.
+Built by **Tapas Karmakar** ([@Tapas7t](https://github.com/Tapas7t)).
 
 ---
 
-## 🏗️ Project Architecture
+## ✦ Core Features & Architecture
+
+### 1. Persistent 3D Arrow Journey (`ArcaneEmberArrow`)
+- A single, continuous Three.js canvas mounted at the application root (`PersistentSceneContainer`).
+- Precomputed Catmull-Rom flight splines dynamically synchronized with measured DOM headings (`syncTrajectoryWithHeadings`).
+- **Arcane Ember Energy Aesthetic**: Multi-layered glowing core, dynamic specular point lighting, trailing particle emitters, and aerodynamic banking.
+- **Responsive Viewport Tiers**: Tailored trajectories and camera framing for Desktop, Tablet, and Mobile.
+- **Scroll-Driven Physics**: Driven by Lenis smooth scrolling and GSAP ScrollTrigger ticker, 100% reversible with zero latency.
+
+### 2. Destination Futuristic Target Portal (`FuturisticTarget`)
+- Positioned in world space at the Contact section in the **right corner** with an elegant **leftward upper tilt** (`rotation={[0.26, -0.06, 0.22]}`).
+- Central tungsten arrestor socket, 12-segment mechanical iris blades, floating segmented orbital lightguides, and heavy perimeter stator ring.
+- **Gradual Scroll Reveal**: Smooth awakening between $0.76 \le u \le 0.92$, settling at 1.0 scale prior to arrival.
+- **Coaxial Docking & Impact**: Reversible shockwave pulse and core energy surge triggered as the arrow enters the socket at $u \ge 0.94$.
+- **Background Stacking**: Rendered on the WebGL canvas layer (`z-10`) behind foreground DOM content (`z-20`) across FAQ, Contact, and the transparent Footer.
+
+### 3. Interactive Technical Radar (`TechnologyRadar`)
+- Cybernetic companion robot with real-time head tracking and precision targeting laser.
+- **6 Active Knowledge Sectors**: Frontend, Backend, Database, Programming, AI & ML, and Tools & Infrastructure.
+- **Dynamic Orbital Constellations**: Hovering or clicking a sector re-aims the laser, adjusts beam intensity, and projects high-contrast floating technology cards.
+- Mobile-responsive bottom-sheet drawer for touch devices with portal-based backdrop dismissal.
+
+### 4. Selected Projects Showcase (`ProjectsSection`)
+- Production case studies representing authentic engineering scope:
+  - **MedConsults**: Multi-Doctor Healthcare Platform (Next.js, TypeScript, Tailwind CSS, PostgreSQL, Prisma).
+  - **LeadFlow**: B2B Lead Management & Sales Intelligence CRM (React, Node.js, Express, MongoDB, Redis).
+  - **NavGenie AI**: Intelligent Multi-Agent Workflow Engine (FastAPI, Python, LangChain, React, Vector DB).
+- **Dual Modal Actions**:
+  - `View Architecture`: System architecture diagrams, component trees, data flow pipelines, and technical tradeoffs.
+  - `View Details`: Problem statement, engineering highlights, and live demo links.
+
+### 5. Verified Credentials & Certifications (`CertificatesSection`)
+- Verified certificates with direct verification links to credential authorities.
+
+### 6. Accessible FAQ Accordion (`FAQSection`)
+- WCAG-compliant keyboard navigation (Arrow Up/Down, Home, End, Enter, Space).
+- Smooth CSS height transitions and elevated surface contrast.
+
+### 7. Completely Transparent Footer (`SiteFooter`)
+- Fully transparent background (`bg-transparent`) allowing the 3D target and arrow docking to show through.
+- Complete Index Sitemap navigation, developer wordmark, copyright metadata, and animated "Back to top" launcher.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Framework & UI** | React 19, TypeScript, Vite 8, Tailwind CSS v4 |
+| **3D & WebGL** | Three.js, React Three Fiber (`@react-three/fiber`), Drei (`@react-three/drei`) |
+| **Motion & Physics** | GSAP 3 (ScrollTrigger), Lenis Smooth Scroll, Framer Motion |
+| **Icons & Assets** | Lucide React, Custom SVG Icons |
+| **Linting & Tooling** | Oxlint, TypeScript Compiler (`tsc -b`) |
+
+---
+
+## 📁 Project Structure
 
 ```text
 3d-portfolio/
 ├── public/
-│   ├── favicon.svg
-│   └── icons.svg
+│   ├── favicon.svg                   # Brand favicon
+│   ├── icons.svg                     # Vector icon sprite
+│   └── Tapas-Karmakar-Resume.pdf     # Verifiable PDF resume
 ├── src/
 │   ├── animations/
-│   │   └── scrollStorytelling.ts     # Centralized GSAP ScrollTrigger timeline system
-│   ├── assets/
-│   │   ├── images/                   # Slots for project covers (16:9 or 16:10 WebP)
-│   │   ├── models/                   # Slots for .glb models (hero-sculpture.glb, etc.)
-│   │   └── textures/                 # Environment HDRIs and reflections
+│   │   └── scrollStorytelling.ts     # Master GSAP ScrollTrigger timeline system
 │   ├── components/
 │   │   ├── layout/
-│   │   │   ├── SiteHeader.tsx        # Minimal editorial header with sitemap triggers
-│   │   │   ├── SiteFooter.tsx        # Footer with metadata, sitemap & back-to-top
-│   │   │   └── Divider.tsx           # Subtle ruled border dividers
+│   │   │   ├── SiteHeader.tsx        # Responsive sticky editorial header
+│   │   │   └── SiteFooter.tsx        # Transparent footer with sitemap & back-to-top
 │   │   ├── navigation/
-│   │   │   ├── FloatingNavigation.tsx# Pale floating capsule with active section pills
-│   │   │   └── MobileMenu.tsx        # Accessible drawer with Escape-key listener
-│   │   ├── sections/
-│   │   │   ├── HeroSection.tsx       # 3D Hero + oversized lower-left typography
-│   │   │   ├── NarrativeSection.tsx  # Mindset statement + floating narrative cards
-│   │   │   ├── AboutSection.tsx      # Warm-white contrast shift & engineering pillars
-│   │   │   ├── ServicesSection.tsx   # Central architectural core + 6 capabilities
-│   │   │   ├── ProjectsSection.tsx   # MedConsults, LeadFlow, NavGenie AI
+│   │   │   ├── FloatingNavigation.tsx# Floating capsule navigation
+│   │   │   └── MobileMenu.tsx        # Accessible slide-out mobile drawer
+│   │   ├── radar/                    # Technical Radar system
+│   │   │   ├── TechnologyRadar.tsx   # Radar coordinator & canvas
+│   │   │   ├── RadarRobotCompanion.tsx # Procedural 3D robot companion
+│   │   │   ├── RadarLaserOverlay.tsx # Precision SVG aiming laser
+│   │   │   └── FloatingTechnologyCards.tsx # Dynamic constellation cards
+│   │   ├── sections/                 # Main portfolio sections
+│   │   │   ├── IntroSection.tsx      # Scene 00 prologue
+│   │   │   ├── HeroSection.tsx       # Hero editorial typography
+│   │   │   ├── NarrativeSection.tsx  # Engineering mindset statement
+│   │   │   ├── AboutSection.tsx      # Background & technical pillars
+│   │   │   ├── ServicesSection.tsx   # Core capabilities
 │   │   │   ├── PhilosophySection.tsx # 5-step engineering methodology
-│   │   │   ├── TechnicalFactsSection.tsx # Ruled columns: active stack vs. R&D
-│   │   │   ├── FAQSection.tsx        # Accessible 6-question accordion
-│   │   │   └── ContactSection.tsx    # Direct email composer & social slots
-│   │   └── ui/
-│   │       ├── EditorialHeading.tsx  # Responsive serif heading component
-│   │       ├── SectionLabel.tsx      # Restrained uppercase metadata badge
-│   │       ├── ProjectCard.tsx       # Interactive card with mask reveals & parallax
-│   │       ├── ProjectDetailModal.tsx# Accessible case study dialog (Escape-closable)
-│   │       ├── FAQAccordion.tsx      # Keyboard-navigable accordion (Arrow keys)
-│   │       ├── ContactLinks.tsx      # 1-click email copy & mailto launcher
-│   │       ├── SceneLoader.tsx       # Three.js Suspense fallback
-│   │       └── WebGLFallback.tsx     # Resilient static editorial graphic
-│   ├── config/
-│   │   ├── site.ts                   # Developer identity, name, wordmark, bio, email
-│   │   ├── navigation.ts             # Sitemaps & anchor definitions
-│   │   ├── projects.ts               # Project items, architecture notes, statuses
-│   │   ├── services.ts               # 6 core capabilities
-│   │   ├── philosophy.ts             # 5 engineering principles
-│   │   ├── skills.ts                 # Active technologies & exploratory domains
-│   │   ├── faq.ts                    # 6 core FAQ questions and answers
-│   │   ├── social.ts                 # GitHub, LinkedIn, Resume URLs (safe nulls)
-│   │   └── index.ts                  # Centralized re-export
+│   │   │   ├── TechnicalFactsSection.tsx # Technical Radar wrapper
+│   │   │   ├── ProjectsSection.tsx   # Case study showcases
+│   │   │   ├── CertificatesSection.tsx # Verified credentials
+│   │   │   ├── FAQSection.tsx        # Accessible accordion
+│   │   │   └── ContactSection.tsx    # Direct inquiries & email composer
+│   │   └── ui/                       # Reusable accessible UI components
+│   │       ├── ProjectCard.tsx       # Case study card with dual action triggers
+│   │       ├── ProjectDetailModal.tsx# Architecture & overview modal dialog
+│   │       ├── FAQAccordion.tsx      # Keyboard-navigable accordion
+│   │       └── ContactLinks.tsx      # 1-click email copy & mail client launcher
+│   ├── config/                       # Centralized declarative configuration
+│   │   ├── site.ts                   # Developer identity, bio, contact
+│   │   ├── navigation.ts             # Anchor links & sitemap definitions
+│   │   ├── projects.ts               # Case study metadata & architecture notes
+│   │   ├── certificates.ts           # Verified credentials & URLs
+│   │   └── faq.ts                    # FAQ question & answer data
 │   ├── hooks/
-│   │   ├── useLenis.ts               # Cinematic smooth scroll synced with GSAP
-│   │   ├── useHeroScrollTrigger.ts   # Scrub-based scroll progress detector
-│   │   ├── useReducedMotion.ts       # prefers-reduced-motion listener
-│   │   └── useMediaQuery.ts          # Responsive viewport detector
+│   │   ├── useLenis.ts               # Cinematic smooth scrolling with GSAP ticker
+│   │   ├── usePersistentFlightScroll.ts # Heading-aware flight progress tracking
+│   │   └── useReducedMotion.ts       # Accessibility prefers-reduced-motion hook
 │   ├── scenes/
-│   │   ├── hero/
-│   │   │   ├── HeroScene.tsx         # Responsive canvas wrapper & vignette
-│   │   │   ├── HeroSculpture.tsx     # Motion, idle rotation, and parallax
-│   │   │   ├── HeroSculptureModel.tsx# Decoupled GLB loader with procedural fallback
-│   │   │   ├── ProceduralSculpture.tsx # Asymmetrical chrome & titanium ribbons
-│   │   │   ├── FloatingNarrativeObjects.tsx # Floating rings, glass prisms, chrome pegs
-│   │   │   └── sculptureGeometry.ts  # Catmull-Rom parametric ribbon curves
+│   │   ├── arrow/
+│   │   │   ├── ArcaneVioletArrow.tsx # Persistent Arcane Ember Arrow mesh & particles
+│   │   │   ├── ArrowJourneyController.tsx # Spline evaluation & pursuit camera
+│   │   │   └── flightTrajectory.ts   # Catmull-Rom waypoints & dynamic DOM sync
+│   │   ├── target/
+│   │   │   └── FuturisticTarget.tsx  # Procedural 3D target portal & impact shockwave
 │   │   └── shared/
-│   │       ├── SceneContainer.tsx    # Canvas + offscreen rendering pause + WebGL check
-│   │       └── StudioLighting.tsx    # Key, dual rim lights, shadows & studio env
-│   ├── styles/
-│   │   ├── tokens.css                # CSS variables, typography & layout tokens
-│   │   └── index.css                 # Base Tailwind CSS, focus rings & scrollbars
-│   ├── types/
-│   │   └── index.ts                  # TypeScript interfaces
-│   ├── utils/
-│   │   └── cn.ts                     # ClassName utility
-│   ├── App.tsx                       # Root component & animation lifecycle
-│   └── main.tsx                      # Vite React mount
+│   │       ├── PersistentSceneContainer.tsx # Single unified fixed WebGL Canvas
+│   │       └── StudioLighting.tsx    # Calibrated studio lights & environment
+│   ├── styles/                       # CSS tokens and Tailwind setup
+│   ├── types/                        # Strongly-typed TypeScript interfaces
+│   ├── App.tsx                       # Root composition
+│   └── main.tsx                      # Vite React entrypoint
 ├── index.html
 ├── package.json
 ├── tsconfig.json
-└── vite.config.ts                    # Optimized Rollup code-splitting chunks
+└── vite.config.ts                    # Chunk-splitting configuration
 ```
 
 ---
 
 ## ⚡ Performance & Optimization Highlights
 
-1. **Offscreen Rendering Pause**:
-   * Uses an `IntersectionObserver` on the 3D Hero canvas. When scrolled past the hero/narrative section, `frameloop` switches from `"always"` to `"never"`.
-   * **Result**: **0% GPU consumption** while reading About, Projects, Services, Philosophy, FAQ, or Contact.
-2. **Code Splitting & Bundle Isolation**:
-   * Configured `rollupOptions.output.manualChunks` in `vite.config.ts`.
-   * Three.js, R3F, and GSAP/Lenis/Framer Motion are split into dedicated cacheable vendor chunks.
-   * **Main App Bundle**: Compressed down to **~94 kB gzipped** for instant initial paint.
-3. **Adaptive Mobile 3D Geometry**:
-   * Detects mobile viewports (`viewport.width < 5.5`) and dynamically adjusts segment counts on the procedural ribbon while omitting heavy secondary floaters.
-4. **Device Pixel Ratio Cap**:
-   * Canvas DPR is strictly capped at `[1, 1.75]` to eliminate overheating on high-density Retina and mobile displays.
+1. **Zero Multi-Canvas Overhead**: One single WebGL Canvas mounted at the application root; all 3D objects (Arrow, Lights, Particles, Target) share a single render context.
+2. **Offscreen RAF Pausing**: Visibility-based tab throttling drops WebGL draw calls to 0 when the tab is hidden or minimized.
+3. **Smart Vendor Code Splitting**: Vite Rollup manual chunks isolate Three.js, React Three Fiber, Framer Motion, and GSAP/Lenis into distinct, long-term cacheable chunks.
+4. **DPR Clamping**: Device Pixel Ratio is strictly capped between `[1, 1.75]` to eliminate thermal throttling on mobile and high-density Retina displays.
+5. **No Per-Frame Allocations**: Spline vectors, quaternions, and matrices are pre-allocated and reused within render loops to prevent GC frame drops.
 
 ---
 
-## 🚀 Commands & Development
+## 🚀 Getting Started
 
-### 1. Installation
+### Prerequisites
+- Node.js 18+ (Node 20+ recommended)
+- npm, pnpm, or yarn
+
+### Installation
 ```bash
+# Clone the repository
+git clone https://github.com/Tapas7t/portfolio_3d.git
+
+# Navigate into the project directory
+cd portfolio_3d
+
+# Install dependencies
 npm install
 ```
 
-### 2. Local Development Server
+### Development
 ```bash
+# Start local development server with Hot Module Replacement (HMR)
 npm run dev
 ```
-*Starts Vite development server with Hot Module Replacement (HMR) at `http://localhost:5173/`.*
 
-### 3. Production Build
+### Production Build
 ```bash
+# Run TypeScript type check and compile production bundle
 npm run build
 ```
-*Compiles TypeScript and creates optimized production assets in `dist/`.*
 
-### 4. Production Preview
+### Production Preview
 ```bash
+# Preview production build locally
 npm run preview
 ```
-*Locally serves the production build at `http://localhost:4173/`.*
 
----
-
-## 🛠️ Content Customization Guide
-
-All personal data is centralized in `src/config/`:
-
-| Config File | What to Edit |
-| :--- | :--- |
-| `src/config/site.ts` | Developer name, wordmark, role, hero copy, narrative statement, about bio, and contact email. |
-| `src/config/social.ts` | GitHub profile URL, LinkedIn profile URL, and Resume PDF link (set to `null` if unavailable). |
-| `src/config/projects.ts` | Project titles, tags, problem statements, architecture points, GitHub URLs, and Live Demo URLs. |
-| `src/config/services.ts` | Core service capabilities, taglines, and descriptions. |
-| `src/config/skills.ts` | Production tech stack vs. exploratory R&D frontiers. |
-| `src/config/philosophy.ts` | 5-step engineering methodology principles. |
-| `src/config/faq.ts` | Answers to the 6 core questions. |
-
----
-
-## 📦 Asset Replacement Instructions
-
-### 1. Custom 3D Model (`.glb` / `.gltf`)
-1. Place your optimized glTF/GLB binary file at:
-   ```text
-   src/assets/models/hero-sculpture.glb
-   ```
-2. Recommendation: Keep file size under **2.5 MB** and use Draco mesh compression.
-3. Pass `modelUrl="/src/assets/models/hero-sculpture.glb"` to `HeroScene` in `src/components/sections/HeroSection.tsx`.
-4. Camera framing, studio lighting, and GSAP scroll movements are already pre-calibrated.
-
-### 2. Project Cover Images
-1. Save 16:9 or 16:10 aspect ratio WebP screenshots in `src/assets/images/`:
-   * `project-01-cover.webp` (MedConsults)
-   * `project-02-cover.webp` (LeadFlow)
-   * `project-03-cover.webp` (NavGenie AI)
-2. Import and pass the image URL to `coverSlot` in `src/config/projects.ts`.
-
----
-
-## 🌐 Production Deployment
-
-### Deploy to Vercel
+### Linting
 ```bash
-npm install -g vercel
-vercel
+# Run Oxlint across the codebase
+npm run lint
 ```
-*Or connect your GitHub repository directly to Vercel with framework preset `Vite`.*
 
-### Deploy to Netlify
-1. Build command: `npm run build`
-2. Publish directory: `dist`
+---
 
-### Deploy to Cloudflare Pages
-1. Framework preset: `Vite`
-2. Build command: `npm run build`
-3. Output directory: `dist`
+## 👨‍💻 Author
+
+**Tapas Karmakar**  
+- **Role**: Full-Stack Developer  
+- **GitHub**: [@Tapas7t](https://github.com/Tapas7t)  
+- **Email**: [contactattapas@gmail.com](mailto:contactattapas@gmail.com)  
+- **Portfolio**: [https://github.com/Tapas7t/portfolio_3d](https://github.com/Tapas7t/portfolio_3d)
+
+---
+
+## 📄 License
+
+This project is open-source and available under the [MIT License](LICENSE).
