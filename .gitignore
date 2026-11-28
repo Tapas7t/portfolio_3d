@@ -7,28 +7,37 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Dependencies and build outputs
+node_modules/
+dist/
+dist-ssr/
 *.local
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-scratch/
-
-# Environment variables
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+*.cert
+*.crt
+*.pfx
+*.p12
 
+# Local test artifacts and scratch scripts
+scratch/
+coverage/
+*.tmp
+*.bak
 
+# Editor and operating system artifacts
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
