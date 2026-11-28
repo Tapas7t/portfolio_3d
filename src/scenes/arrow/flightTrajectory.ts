@@ -47,7 +47,7 @@ export const DESKTOP_ARROW_WAYPOINTS: THREE.Vector3[] = [
   new THREE.Vector3(-0.83, -3.60, -10.35), // 8. Certificates: Clean rising curve across "verifiable mastery"
   new THREE.Vector3(-1.35, -4.05, -11.45), // 9. FAQ: Shorter crossing of "answers", clear of accordion
   new THREE.Vector3(0.06, -4.66, -12.05),  // 10. Contact: Final typography crossing of "worth building"
-  new THREE.Vector3(0.80, -4.75, -12.50),  // 11. Target Impact: Right-positioned tilted target
+  new THREE.Vector3(0.70, -4.72, -12.50),  // 11. Target Impact: Right-positioned tilted target with top leaning left
 ]
 
 // Tablet: Proportional adaptation for 768px - 1024px displays
@@ -126,8 +126,8 @@ export const cameraSpline = new THREE.CatmullRomCurve3(
 )
 
 // Destination Target Position (Where the FuturisticTarget portal lives in world space)
-export const TARGET_WORLD_POSITION = new THREE.Vector3(0.80, -4.75, -12.50)
-export const TABLET_TARGET_POSITION = new THREE.Vector3(0.55, -4.75, -12.50)
+export const TARGET_WORLD_POSITION = new THREE.Vector3(0.70, -4.72, -12.50)
+export const TABLET_TARGET_POSITION = new THREE.Vector3(0.50, -4.72, -12.50)
 export const MOBILE_TARGET_POSITION = new THREE.Vector3(0.15, -4.00, -12.50)
 
 export function getTargetPositionForTier(tier: ViewportTier): THREE.Vector3 {
@@ -137,7 +137,7 @@ export function getTargetPositionForTier(tier: ViewportTier): THREE.Vector3 {
 }
 
 // Destination Target Alignment Normal (Arrow enters facing into socket)
-export const TARGET_ARRIVAL_TANGENT = new THREE.Vector3(0.85, -0.10, -0.52).normalize()
+export const TARGET_ARRIVAL_TANGENT = new THREE.Vector3(0.82, -0.08, -0.57).normalize()
 
 /**
  * Dynamically synchronizes 3D waypoints with measured DOM heading metrics.

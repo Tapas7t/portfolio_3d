@@ -293,7 +293,7 @@ export const ArrowJourneyController: React.FC = () => {
       <group
         ref={targetGroupRef}
         position={getTargetPositionForTier(tier).toArray()}
-        rotation={[0.28, 0.12, -0.22]}
+        rotation={[0.26, -0.06, 0.22]}
       >
         <FuturisticTarget
           scale={targetScale}
