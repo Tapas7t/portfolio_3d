@@ -22,7 +22,7 @@ export const FAQSection: React.FC = () => {
     <section 
       id="faq" 
       ref={sectionRef}
-      className="py-24 sm:py-32 px-5 sm:px-12 max-w-[1440px] mx-auto border-t border-[#73503B]/20 scroll-mt-20 overflow-hidden text-[#191615] will-change-transform"
+      className="relative z-20 py-24 sm:py-32 px-5 sm:px-12 max-w-[1440px] mx-auto border-t border-[#73503B]/20 scroll-mt-20 overflow-hidden text-[#191615] will-change-transform"
       aria-label="Frequently Asked Questions"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
