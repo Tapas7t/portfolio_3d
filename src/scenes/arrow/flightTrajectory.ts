@@ -47,7 +47,7 @@ export const DESKTOP_ARROW_WAYPOINTS: THREE.Vector3[] = [
   new THREE.Vector3(-0.83, -3.60, -10.35), // 8. Certificates: Clean rising curve across "verifiable mastery"
   new THREE.Vector3(-1.35, -4.05, -11.45), // 9. FAQ: Shorter crossing of "answers", clear of accordion
   new THREE.Vector3(0.06, -4.66, -12.05),  // 10. Contact: Final typography crossing of "worth building"
-  new THREE.Vector3(0.00, -5.20, -12.50),  // 11. Target Impact: Coaxial impact into tilted FuturisticTarget socket
+  new THREE.Vector3(0.80, -4.75, -12.50),  // 11. Target Impact: Right-positioned tilted target
 ]
 
 // Tablet: Proportional adaptation for 768px - 1024px displays
@@ -63,7 +63,7 @@ export const TABLET_ARROW_WAYPOINTS: THREE.Vector3[] = [
   new THREE.Vector3(-0.58, -3.32, -10.35), // 8. Certificates
   new THREE.Vector3(-0.95, -3.85, -11.45), // 9. FAQ
   new THREE.Vector3(0.04, -4.35, -12.05),  // 10. Contact
-  new THREE.Vector3(0.00, -5.20, -12.50),  // 11. Target
+  new THREE.Vector3(0.55, -4.75, -12.50),  // 11. Target
 ]
 
 // Mobile: Dedicated responsive vertical corridor with controlled micro-weaves across stacked mobile lines
@@ -79,7 +79,7 @@ export const MOBILE_ARROW_WAYPOINTS: THREE.Vector3[] = [
   new THREE.Vector3(-0.22, -2.95, -10.35), // 8. Certificates: Crossing "verifiable mastery"
   new THREE.Vector3(-0.41, -3.50, -11.45), // 9. FAQ: Shorter crossing of "answers"
   new THREE.Vector3(0.02, -3.87, -12.05),  // 10. Contact: Final weave through "worth building"
-  new THREE.Vector3(0.00, -5.20, -12.50),  // 11. Target: Coaxial socket impact
+  new THREE.Vector3(0.15, -4.00, -12.50),  // 11. Target: Coaxial socket impact
 ]
 
 // Precomputed, high-performance Catmull-Rom splines per viewport tier (0 per-frame allocations)
@@ -126,10 +126,18 @@ export const cameraSpline = new THREE.CatmullRomCurve3(
 )
 
 // Destination Target Position (Where the FuturisticTarget portal lives in world space)
-export const TARGET_WORLD_POSITION = new THREE.Vector3(0.0, -5.20, -12.50)
+export const TARGET_WORLD_POSITION = new THREE.Vector3(0.80, -4.75, -12.50)
+export const TABLET_TARGET_POSITION = new THREE.Vector3(0.55, -4.75, -12.50)
+export const MOBILE_TARGET_POSITION = new THREE.Vector3(0.15, -4.00, -12.50)
 
-// Destination Target Alignment Normal (Arrow enters facing directly down -Z)
-export const TARGET_ARRIVAL_TANGENT = new THREE.Vector3(0.0, -0.28, -0.96).normalize()
+export function getTargetPositionForTier(tier: ViewportTier): THREE.Vector3 {
+  if (tier === 'mobile') return MOBILE_TARGET_POSITION
+  if (tier === 'tablet') return TABLET_TARGET_POSITION
+  return TARGET_WORLD_POSITION
+}
+
+// Destination Target Alignment Normal (Arrow enters facing into socket)
+export const TARGET_ARRIVAL_TANGENT = new THREE.Vector3(0.85, -0.10, -0.52).normalize()
 
 /**
  * Dynamically synchronizes 3D waypoints with measured DOM heading metrics.
@@ -256,10 +264,10 @@ export function evaluateFlightPath(
     const midLookY = _pos.y + (tier === 'mobile' ? -0.12 : -0.28)
     _camLookAt.set(heroLookX, heroLookY, 0.0).lerp(new THREE.Vector3(0.04, midLookY, _pos.z - 2.5), blend)
   } else if (u > 0.90) {
-    // Deliberate final approach to Contact target: interpolate lookAt straight into target center
+    // Deliberate final approach to Contact target: camera stably frames balanced composition with target on right
     const blend = (u - 0.90) / 0.10
     const midLookY = _pos.y + (tier === 'mobile' ? -0.12 : -0.28)
-    _targetLook.copy(TARGET_WORLD_POSITION)
+    _targetLook.set(tier === 'mobile' ? 0.04 : 0.12, TARGET_WORLD_POSITION.y + 0.15, TARGET_WORLD_POSITION.z)
     _camLookAt.set(0.02, midLookY, _pos.z - 2.5).lerp(_targetLook, blend)
   } else {
     // Stable mid-flight pursuit: track downward along Z with subtle pitch offset framing arrow in upper negative space

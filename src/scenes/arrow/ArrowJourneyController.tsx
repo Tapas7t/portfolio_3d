@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
 import { ArcaneEmberArrow } from './ArcaneVioletArrow'
 import { FuturisticTarget } from '../target/FuturisticTarget'
-import { evaluateFlightPath, TARGET_WORLD_POSITION, type ViewportTier } from './flightTrajectory'
+import { evaluateFlightPath, getTargetPositionForTier, type ViewportTier } from './flightTrajectory'
 import { globalFlightScroll } from '../../hooks/usePersistentFlightScroll'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
@@ -292,8 +292,8 @@ export const ArrowJourneyController: React.FC = () => {
       {/* 3. The Destination Futuristic Target (Positioned in world space at Contact) */}
       <group
         ref={targetGroupRef}
-        position={TARGET_WORLD_POSITION.toArray()}
-        rotation={[0.28, 0, 0]}
+        position={getTargetPositionForTier(tier).toArray()}
+        rotation={[0.28, 0.12, -0.22]}
       >
         <FuturisticTarget
           scale={targetScale}
