@@ -1,6 +1,6 @@
 import React from 'react'
 import { siteConfig } from '../../config/site'
-import { navigationLinks } from '../../config/navigation'
+import { sitemapLinks } from '../../config/navigation'
 import { ArrowUp } from 'lucide-react'
 import { useCardGridReveal } from '../../hooks/useCardGridReveal'
 import { scrollToAnchor } from '../../utils/navigation'
@@ -42,7 +42,7 @@ export const SiteFooter: React.FC = () => {
               Index Sitemap
             </p>
             <nav className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs uppercase tracking-wider text-[#E0D5C1]">
-              {navigationLinks.map((link) => {
+              {sitemapLinks.map((link) => {
                 const targetHref = link.href
                 return (
                   <a
@@ -50,7 +50,7 @@ export const SiteFooter: React.FC = () => {
                     href={targetHref}
                     onClick={(e) => {
                       e.preventDefault()
-                      scrollToAnchor(targetHref, { offset: -30, duration: 1.2 })
+                      scrollToAnchor(targetHref, { offset: -40, duration: 1.2 })
                     }}
                     className="hover:text-[#FBF8F3] hover:-translate-y-0.5 active:scale-95 transition-all min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58] rounded px-1.5 cursor-pointer"
                   >

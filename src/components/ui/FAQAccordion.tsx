@@ -12,7 +12,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({ items }) => {
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   const toggle = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx)
+    setOpenIndex((prev) => (prev === idx ? null : idx))
   }
 
   // Accessible Keyboard Navigation across accordions
@@ -31,6 +31,9 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({ items }) => {
     } else if (e.key === 'End') {
       e.preventDefault()
       buttonRefs.current[items.length - 1]?.focus()
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      toggle(idx)
     }
   }
 
@@ -47,12 +50,13 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({ items }) => {
             data-cinematic="card"
             data-reveal="faq-item"
             className={cn(
-              "border bg-[#FBF8F3] transition-[border-color,box-shadow] duration-300 will-change-transform",
+              "border bg-[#FBF8F3] transition-[border-color,box-shadow] duration-300 will-change-transform rounded-lg",
               isOpen ? "border-[#461B22] shadow-md" : "border-[#E0D5C1] hover:border-[#461B22]/60"
             )}
           >
             <button
               id={buttonId}
+              type="button"
               ref={(el) => {
                 buttonRefs.current[idx] = el
               }}
@@ -76,21 +80,19 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({ items }) => {
               </div>
             </button>
 
-            {/* Smooth Grid-based Height Transition */}
+            {/* Smooth Expandable Height Transition */}
             <div
               id={panelId}
               role="region"
               aria-labelledby={buttonId}
               className={cn(
-                "grid transition-all duration-300 ease-in-out px-6 text-[#523828] text-sm sm:text-base font-normal leading-relaxed font-sans",
+                "overflow-hidden transition-all duration-300 ease-in-out px-6 text-[#523828] text-sm sm:text-base font-normal leading-relaxed font-sans",
                 isOpen
-                  ? "grid-rows-[1fr] opacity-100 pb-6 pt-2 border-t border-[#73503B]/15"
-                  : "grid-rows-[0fr] opacity-0 pb-0 pt-0"
+                  ? "max-h-[600px] opacity-100 pb-6 pt-2 border-t border-[#73503B]/15"
+                  : "max-h-0 opacity-0 pb-0 pt-0 border-t-0"
               )}
             >
-              <div className="overflow-hidden">
-                <p>{item.answer}</p>
-              </div>
+              <p>{item.answer}</p>
             </div>
           </div>
         )

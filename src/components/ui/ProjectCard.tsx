@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import type { ProjectItem } from '../../types'
-import { ArrowUpRight, Info } from 'lucide-react'
+import { ArrowUpRight, Info, Layers } from 'lucide-react'
 import { ProjectDetailModal } from './ProjectDetailModal'
 import { TiltCard } from './TiltCard'
 
@@ -11,6 +11,7 @@ interface ProjectCardProps {
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
   const [modalOpen, setModalOpen] = useState(false)
+  const [modalTab, setModalTab] = useState<'architecture' | 'details'>('details')
 
   return (
     <>
@@ -26,13 +27,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             {/* Visual Cover Slot - Clickable to open modal with gentle zoom */}
             <div
               data-animate="project-visual"
-              onClick={() => setModalOpen(true)}
+              onClick={() => {
+                setModalTab('architecture')
+                setModalOpen(true)
+              }}
               className="relative w-full aspect-[16/8] sm:aspect-[16/8.5] mb-4 sm:mb-5 bg-gradient-to-br from-[#2C0D13] via-[#191615] to-[#3D141E] border border-[#73503B]/30 flex flex-col items-center justify-center p-4 sm:p-5 text-center overflow-hidden will-change-transform cursor-pointer group-hover:border-[#461B22] transition-colors duration-500"
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault()
+                  setModalTab('architecture')
                   setModalOpen(true)
                 }
               }}
@@ -94,17 +99,36 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                 {project.summary}
               </p>
 
-              {/* Inspect Details Trigger Button with Directional Feedback & Accessible Touch Target */}
-              <div className="mb-2">
+              {/* Two Distinct Actions: View Architecture & View Details */}
+              <div className="flex flex-wrap items-center gap-2 mb-3">
                 <button
-                  onClick={() => setModalOpen(true)}
-                  className="group/btn inline-flex items-center gap-1.5 text-[11px] sm:text-xs uppercase tracking-wider text-[#461B22] hover:text-[#5A232C] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] px-2 h-11 min-h-[44px] rounded cursor-pointer font-medium"
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setModalTab('architecture')
+                    setModalOpen(true)
+                  }}
+                  className="group/btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#C88A58]/50 bg-[#F0E6D6]/80 text-[#461B22] hover:bg-[#461B22] hover:text-[#FBF8F3] hover:border-[#461B22] text-[11px] uppercase tracking-wider font-sans font-medium transition-all duration-200 cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58]"
                   aria-haspopup="dialog"
+                  aria-label={`View architecture for ${project.title}`}
                 >
-                  <Info className="w-3.5 h-3.5 text-[#C88A58] transition-transform duration-300 group-hover/btn:scale-110 group-hover/btn:rotate-6" />
-                  <span className="underline decoration-[#C88A58] underline-offset-4 group-hover/btn:text-[#5A232C] transition-colors">
-                    View Architecture & Details
-                  </span>
+                  <Layers className="w-3.5 h-3.5 text-[#C88A58] group-hover/btn:text-[#FBF8F3] transition-colors" />
+                  <span>View Architecture</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setModalTab('details')
+                    setModalOpen(true)
+                  }}
+                  className="group/btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#E0D5C1] bg-[#FBF8F3] text-[#523828] hover:border-[#461B22] hover:text-[#461B22] text-[11px] uppercase tracking-wider font-sans font-medium transition-all duration-200 cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22]"
+                  aria-haspopup="dialog"
+                  aria-label={`View details for ${project.title}`}
+                >
+                  <Info className="w-3.5 h-3.5 text-[#C88A58] group-hover/btn:text-[#461B22] transition-colors" />
+                  <span>View Details</span>
                 </button>
               </div>
             </div>
@@ -168,9 +192,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
         </TiltCard>
       </div>
 
-      {/* Accessible Case Study Dialog */}
+      {/* Accessible Case Study Dialog Portaled to Document Body */}
       <ProjectDetailModal
         project={modalOpen ? project : null}
+        initialTab={modalTab}
         onClose={() => setModalOpen(false)}
       />
     </>

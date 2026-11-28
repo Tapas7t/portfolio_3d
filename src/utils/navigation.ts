@@ -17,15 +17,14 @@ export function scrollToAnchor(
   const offset = options?.offset ?? -40
   const duration = options?.duration ?? 1.2
 
-  if (!el && typeof target === 'string') {
-    if (target === '#top' || target === '#intro') {
-      if (lenis) {
-        lenis.scrollTo(0, { offset: 0, duration })
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-      }
-      history.pushState(null, '', '#top')
+  // Immediate top scroll for prologue / intro
+  if (typeof target === 'string' && (target === '#top' || target === '#intro')) {
+    if (lenis) {
+      lenis.scrollTo(0, { offset: 0, duration })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     }
+    history.pushState(null, '', '#intro')
     return
   }
 

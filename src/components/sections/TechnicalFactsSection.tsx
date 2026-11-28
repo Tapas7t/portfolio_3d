@@ -45,6 +45,8 @@ export const TechnicalFactsSection: React.FC = () => {
       }`}
       aria-label="Technical Facts and Stack"
     >
+      {/* Anchor alias for sitemap links */}
+      <div id="radar" className="absolute -top-24 pointer-events-none" aria-hidden="true" />
       {/* 1. Fully Opaque Multi-Layered Enclosed Background (Blocks Persistent 3D Arrow) */}
       {isEnclosed && (
         <>

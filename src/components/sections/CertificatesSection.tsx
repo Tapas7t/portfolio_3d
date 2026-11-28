@@ -10,14 +10,13 @@ const CertificateCard: React.FC<{ certificate: CertificateItem; index: number }>
     <div
       data-cinematic="card"
       className="group/cert relative flex flex-col justify-between p-6 sm:p-8 rounded-xl border border-[#73503B]/25 hover:border-[#C88A58] bg-[#FBF8F3]/95 backdrop-blur-md shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 will-change-transform cursor-pointer"
-      onClick={() => window.open(certificate.url, '_blank', 'noopener,noreferrer')}
     >
-      {/* Full-card accessible clickable overlay */}
+      {/* Full-card accessible clickable overlay anchor (topmost z-20) */}
       <a
         href={certificate.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute inset-0 z-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58]"
+        className="absolute inset-0 z-20 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58] cursor-pointer"
         aria-label={`Verify certificate for ${certificate.title} on Udemy`}
       >
         <span className="sr-only">Verify certificate for {certificate.title} on Udemy</span>
@@ -62,8 +61,8 @@ const CertificateCard: React.FC<{ certificate: CertificateItem; index: number }>
         </div>
       </div>
 
-      {/* Action Footer: Verify Certificate Link */}
-      <div className="relative z-10 pt-6 mt-6 border-t border-[#73503B]/15 flex items-center justify-between">
+      {/* Action Footer: Verify Certificate Link Visual Representation */}
+      <div className="relative z-10 pt-6 mt-6 border-t border-[#73503B]/15 flex items-center justify-between pointer-events-none">
         <span className="font-mono text-[11px] uppercase tracking-wider text-[#73503B]">
           Official Credential
         </span>

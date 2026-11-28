@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import { navigationLinks } from '../../config/navigation'
+import { sitemapLinks } from '../../config/navigation'
 import { siteConfig } from '../../config/site'
 import { socialConfig } from '../../config/social'
 import { ArrowUpRight, X } from 'lucide-react'
@@ -79,7 +79,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
           Index Sitemap
         </p>
         <nav className="flex flex-col space-y-2.5 sm:space-y-3.5">
-          {navigationLinks.map((link) => {
+          {sitemapLinks.map((link) => {
             const targetHref = link.href
             return (
               <a
@@ -101,23 +101,6 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
               </a>
             )
           })}
-          {/* Direct Resume Nav Item for Mobile */}
-          <a
-            href="#resume"
-            onClick={(e) => {
-              e.preventDefault()
-              onClose()
-              setTimeout(() => {
-                scrollToAnchor('#resume', { offset: -30, duration: 1.2 })
-              }, 80)
-            }}
-            className="group flex items-center gap-3 text-[#191615] hover:text-[#461B22] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] rounded px-2 py-1 cursor-pointer"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58] group-hover:scale-125 transition-transform" aria-hidden="true" />
-            <span className="font-serif italic text-2xl sm:text-4xl group-hover:translate-x-3 transition-transform duration-300">
-              Resume
-            </span>
-          </a>
         </nav>
       </div>
 

@@ -23,9 +23,11 @@ export const ProjectsSection: React.FC = () => {
     <section 
       id="projects" 
       ref={sectionRef}
-      className="pt-16 sm:pt-20 lg:pt-24 pb-20 sm:pb-28 px-5 sm:px-10 lg:px-12 max-w-[1440px] mx-auto border-t border-[#73503B]/20 scroll-mt-20 overflow-hidden text-[#191615]"
+      className="relative pt-16 sm:pt-20 lg:pt-24 pb-20 sm:pb-28 px-5 sm:px-10 lg:px-12 max-w-[1440px] mx-auto border-t border-[#73503B]/20 scroll-mt-20 overflow-hidden text-[#191615]"
       aria-label="Selected Projects Showcase"
     >
+      {/* Anchor alias for sitemap links */}
+      <div id="work" className="absolute -top-24 pointer-events-none" aria-hidden="true" />
       {/* Cinematic Heading Focus Block */}
       <div data-cinematic="header" className="space-y-4 sm:space-y-5 mb-8 sm:mb-10 lg:mb-12 max-w-4xl will-change-transform">
         <div data-cinematic="subtitle" className="will-change-transform">

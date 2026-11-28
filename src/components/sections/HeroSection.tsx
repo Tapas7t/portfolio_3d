@@ -16,6 +16,8 @@ export const HeroSection: React.FC = () => {
       className="relative min-h-[240svh] w-full bg-gradient-to-b from-transparent via-[#FBF8F3]/30 to-transparent text-[#191615]"
       aria-label="Hero Section"
     >
+      {/* Anchor alias for sitemap links */}
+      <div id="overview" className="absolute -top-24 pointer-events-none" aria-hidden="true" />
       {/* 
         Sticky Viewport Container:
         Locks the editorial frame to 100svh using native CSS sticky positioning.

@@ -30,21 +30,21 @@ const StatusDot: React.FC<{ status: TechnologyStatus }> = ({ status }) => {
     case 'CORE':
       return (
         <span
-          className="w-2 h-2 rounded-full bg-[#FF9D42] shadow-[0_0_6px_#FF9D42] shrink-0"
+          className="w-2.5 h-2.5 rounded-full bg-[#FFB366] shadow-[0_0_8px_#FFB366] shrink-0"
           title="Core Stack"
         />
       )
     case 'BUILDING':
       return (
         <span
-          className="w-2 h-2 rounded-full bg-[#FF2638] shadow-[0_0_6px_#FF2638] animate-pulse shrink-0"
+          className="w-2.5 h-2.5 rounded-full bg-[#FF4A5A] shadow-[0_0_8px_#FF4A5A] animate-pulse shrink-0"
           title="Building Experience"
         />
       )
     case 'EXPLORING':
       return (
         <span
-          className="w-2 h-2 rounded-full bg-[#8A5240] shrink-0"
+          className="w-2.5 h-2.5 rounded-full bg-[#E0A868] shadow-[0_0_6px_#E0A868] shrink-0"
           title="Active Exploration"
         />
       )
@@ -58,22 +58,22 @@ const StatusBadge: React.FC<{ status: TechnologyStatus }> = ({ status }) => {
   switch (status) {
     case 'CORE':
       return (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-[#C88A58]/80 bg-[#2E1A14]/95 text-[#FFC488] font-mono text-[9px] font-semibold tracking-wider uppercase">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#FF9D42] shadow-[0_0_4px_#FF9D42] shrink-0" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#C88A58] bg-[#481F28] text-[#FFDFB8] font-mono text-[10px] font-semibold tracking-wider uppercase">
+          <span className="w-2 h-2 rounded-full bg-[#FFB366] shadow-[0_0_6px_#FFB366] shrink-0" />
           <span>CORE STACK</span>
         </span>
       )
     case 'BUILDING':
       return (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-[#FF2638]/80 bg-[#2E0E16]/95 text-[#FF808C] font-mono text-[9px] font-semibold tracking-wider uppercase">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#FF2638] shadow-[0_0_4px_#FF2638] animate-pulse shrink-0" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#FF4A5A] bg-[#481422] text-[#FFB3BC] font-mono text-[10px] font-semibold tracking-wider uppercase">
+          <span className="w-2 h-2 rounded-full bg-[#FF4A5A] shadow-[0_0_6px_#FF4A5A] animate-pulse shrink-0" />
           <span>BUILDING</span>
         </span>
       )
     case 'EXPLORING':
       return (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-[#73503B]/70 bg-[#1D1217]/95 text-[#CBB8AE] font-mono text-[9px] font-semibold tracking-wider uppercase">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#8A5240] shrink-0" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#C88A58]/70 bg-[#381A22] text-[#E0D5C1] font-mono text-[10px] font-semibold tracking-wider uppercase">
+          <span className="w-2 h-2 rounded-full bg-[#E0A868] shadow-[0_0_4px_#E0A868] shrink-0" />
           <span>EXPLORING</span>
         </span>
       )
@@ -106,16 +106,16 @@ const TechnologyBranchNode: React.FC<TechnologyBranchNodeProps> = ({
     >
       {/* 1. Main Readable Branch Node Pill (Final Level) */}
       <div
-        className="relative rounded-lg border transition-all duration-300 flex items-center justify-between gap-2.5 px-3.5 py-2 sm:px-4 sm:py-2.5 w-[160px] sm:w-[175px] bg-[#241018]/95 border-[#8A5240]/60 shadow-[0_4px_16px_rgba(0,0,0,0.60)] hover:border-[#FF2638] hover:bg-[#2F121E] hover:shadow-[0_0_16px_rgba(255,38,56,0.35)] hover:-translate-y-0.5 cursor-default"
+        className="relative rounded-lg border transition-all duration-300 flex items-center justify-between gap-3 px-4 py-2.5 sm:px-4.5 sm:py-3 w-[168px] sm:w-[185px] bg-[#3A1825]/95 border-[#C88A58]/70 shadow-[0_6px_22px_rgba(0,0,0,0.55),0_0_12px_rgba(200,138,88,0.22)] hover:border-[#FF4A5A] hover:bg-[#481E2E] hover:shadow-[0_0_20px_rgba(255,74,90,0.40)] hover:-translate-y-0.5 cursor-default backdrop-blur-md"
       >
         {/* Subtle Accent Glow Bar on Hover */}
         <div
-          className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF2638] to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#FFC488]/80 to-transparent pointer-events-none opacity-80 group-hover:opacity-100 group-hover:via-[#FF4A5A] transition-all duration-300"
           aria-hidden="true"
         />
 
-        {/* Technology Name */}
-        <h4 className="font-sans text-xs sm:text-sm font-semibold text-[#FFFDF8] group-hover:text-[#FFFFFF] tracking-tight truncate transition-colors duration-200">
+        {/* Technology Name - Warm light cream, crisp contrast, immediately legible */}
+        <h4 className="font-sans text-xs sm:text-[13px] font-semibold text-[#FFF8EB] group-hover:text-[#FFFFFF] tracking-normal truncate transition-colors duration-200">
           {tech.name}
         </h4>
 
@@ -172,21 +172,21 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
         onClick={() => onUnlock?.()}
       >
         <div
-          className="relative w-full max-w-sm rounded-xl border border-[#FF2638]/60 bg-[#1A0A0F]/95 p-5 shadow-[0_12px_40px_rgba(0,0,0,0.95),0_0_24px_rgba(255,38,56,0.25)] select-none"
+          className="relative w-full max-w-sm rounded-xl border border-[#C88A58]/60 bg-[#2D121D]/98 p-5 shadow-[0_12px_40px_rgba(0,0,0,0.95),0_0_24px_rgba(200,138,88,0.25)] select-none"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-[#73503B]/30 mb-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#C88A58]/40 mb-4">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#FF2638] shadow-[0_0_8px_#FF2638] animate-pulse" />
-              <h3 className="font-serif text-base font-bold text-[#FFFDF8] tracking-wide uppercase">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FF4A5A] shadow-[0_0_8px_#FF4A5A] animate-pulse" />
+              <h3 className="font-serif text-base font-bold text-[#FFF8EB] tracking-wide uppercase">
                 {currentCategory.label}
               </h3>
             </div>
             <button
               type="button"
               onClick={() => onUnlock?.()}
-              className="font-mono text-xs text-[#A89084] hover:text-[#FFFDF8] px-2 py-1 rounded border border-[#73503B]/40"
+              className="font-mono text-xs text-[#E0D5C1] hover:text-[#FFF8EB] px-2.5 py-1 rounded border border-[#C88A58]/50 bg-[#3A1825]"
             >
               [✕ CLOSE]
             </button>
@@ -199,9 +199,9 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
                 key={tech.name}
                 data-floating-card={tech.name}
                 data-card-expanded="false"
-                className="p-3 rounded-lg border border-[#73503B]/30 bg-[#16080D]/90 flex items-center justify-between"
+                className="p-3.5 rounded-lg border border-[#C88A58]/60 bg-[#3A1825]/95 shadow-md flex items-center justify-between"
               >
-                <span className="font-sans font-semibold text-sm text-[#FFFDF8]">
+                <span className="font-sans font-semibold text-sm text-[#FFF8EB]">
                   {tech.name}
                 </span>
                 <StatusBadge status={tech.status} />
@@ -209,7 +209,7 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
             ))}
           </div>
 
-          <div className="mt-4 pt-2.5 border-t border-[#73503B]/20 text-center font-mono text-[9px] text-[#A89084]">
+          <div className="mt-4 pt-2.5 border-t border-[#C88A58]/30 text-center font-mono text-[9px] text-[#E0D5C1]">
             [TAP OUTSIDE TO CLOSE]
           </div>
         </div>
