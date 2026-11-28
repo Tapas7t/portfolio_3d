@@ -7,22 +7,15 @@ import { ArrowUpRight, Award, CheckCircle2 } from 'lucide-react'
 
 const CertificateCard: React.FC<{ certificate: CertificateItem; index: number }> = ({ certificate }) => {
   return (
-    <div
+    <a
+      href={certificate.url}
+      target="_blank"
+      rel="noopener noreferrer"
       data-cinematic="card"
-      className="group/cert relative flex flex-col justify-between p-6 sm:p-8 rounded-xl border border-[#73503B]/25 hover:border-[#C88A58] bg-[#FBF8F3]/95 backdrop-blur-md shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 will-change-transform cursor-pointer"
+      className="group/cert relative flex flex-col justify-between p-6 sm:p-8 rounded-xl border border-[#73503B]/25 hover:border-[#C88A58] bg-[#FBF8F3]/95 backdrop-blur-md shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 will-change-transform cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58] block no-underline text-inherit"
+      aria-label={`Verify certificate for ${certificate.title} on Udemy (opens in new tab)`}
     >
-      {/* Full-card accessible clickable overlay anchor (topmost z-20) */}
-      <a
-        href={certificate.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute inset-0 z-20 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58] cursor-pointer"
-        aria-label={`Verify certificate for ${certificate.title} on Udemy`}
-      >
-        <span className="sr-only">Verify certificate for {certificate.title} on Udemy</span>
-      </a>
-
-      <div className="relative z-10 space-y-4 pointer-events-none">
+      <div className="space-y-4">
         {/* Top Badges */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#73503B]/20 bg-[#F0E6D6]/80 text-[#523828] font-mono text-[11px] uppercase tracking-wider">
@@ -62,7 +55,7 @@ const CertificateCard: React.FC<{ certificate: CertificateItem; index: number }>
       </div>
 
       {/* Action Footer: Verify Certificate Link Visual Representation */}
-      <div className="relative z-10 pt-6 mt-6 border-t border-[#73503B]/15 flex items-center justify-between pointer-events-none">
+      <div className="pt-6 mt-6 border-t border-[#73503B]/15 flex items-center justify-between">
         <span className="font-mono text-[11px] uppercase tracking-wider text-[#73503B]">
           Official Credential
         </span>
@@ -74,7 +67,7 @@ const CertificateCard: React.FC<{ certificate: CertificateItem; index: number }>
           <ArrowUpRight className="w-3.5 h-3.5 text-[#C88A58] group-hover/cert:text-[#FBF8F3] group-hover/cert:translate-x-0.5 group-hover/cert:-translate-y-0.5 transition-transform" />
         </span>
       </div>
-    </div>
+    </a>
   )
 }
 
@@ -95,7 +88,7 @@ export const CertificatesSection: React.FC = () => {
     <section
       id="certificates"
       ref={sectionRef}
-      className="relative py-20 sm:py-28 px-5 sm:px-10 lg:px-12 max-w-[1440px] mx-auto border-t border-[#73503B]/20 scroll-mt-20 overflow-hidden text-[#191615] will-change-transform"
+      className="relative z-20 py-20 sm:py-28 px-5 sm:px-10 lg:px-12 max-w-[1440px] mx-auto border-t border-[#73503B]/20 scroll-mt-20 overflow-hidden text-[#191615] will-change-transform"
       aria-label="Verified Certificates & Credentials"
     >
       {/* Anchor alias for credentials */}
