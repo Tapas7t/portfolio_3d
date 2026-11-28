@@ -3,6 +3,7 @@ import { siteConfig } from '../../config/site'
 import { HeroKineticTypography } from '../hero/HeroKineticTypography'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ArrowDown } from 'lucide-react'
+import { scrollToAnchor } from '../../utils/navigation'
 
 export const HeroSection: React.FC = () => {
   const [heroElement, setHeroElement] = useState<HTMLElement | null>(null)
@@ -87,6 +88,10 @@ export const HeroSection: React.FC = () => {
           {/* Small Scroll Indicator with Burgundy Text & Warm Amber Accent */}
           <a
             href="#narrative"
+            onClick={(e) => {
+              e.preventDefault()
+              scrollToAnchor('#narrative', { offset: -30, duration: 1.2 })
+            }}
             className="group inline-flex items-center gap-2.5 min-h-[44px] px-4 py-1.5 rounded-full border border-[#E0D5C1] bg-[#FBF8F3]/90 hover:bg-[#FBF8F3] hover:border-[#461B22] text-xs font-mono uppercase tracking-widest text-[#461B22] transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] pointer-events-auto cursor-pointer"
             aria-label="Scroll down to advance through hero into narrative"
           >

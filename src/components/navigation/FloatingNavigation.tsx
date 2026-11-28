@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { navigationLinks } from '../../config/navigation'
 import { cn } from '../../utils/cn'
 import { useRadarDarkState } from '../radar/radarState'
+import { scrollToAnchor } from '../../utils/navigation'
 
 export const FloatingNavigation: React.FC = () => {
   const [activeSection, setActiveSection] = useState('hero')
@@ -12,7 +13,7 @@ export const FloatingNavigation: React.FC = () => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY
       const heroEl = document.getElementById('hero')
-      const heroTop = heroEl ? heroEl.offsetTop : window.innerHeight
+      const heroTop = heroEl ? heroEl.getBoundingClientRect().top + currentScrollY : window.innerHeight
       // Surface pale navigation capsule only after entering the hero section
       setIsVisible(currentScrollY > heroTop - 120)
 
@@ -22,7 +23,7 @@ export const FloatingNavigation: React.FC = () => {
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i])
         if (el) {
-          const top = el.offsetTop
+          const top = el.getBoundingClientRect().top + currentScrollY
           if (scrollPosition >= top) {
             setActiveSection(sections[i])
             break
@@ -45,6 +46,11 @@ export const FloatingNavigation: React.FC = () => {
     )
   )
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault()
+    scrollToAnchor(href, { offset: -30, duration: 1.2 })
+  }
+
   return (
     <nav
       aria-label="Floating section navigation capsule"
@@ -62,9 +68,10 @@ export const FloatingNavigation: React.FC = () => {
           <a
             key={link.href}
             href={targetHref}
+            onClick={(e) => handleNavClick(e, targetHref)}
             aria-current={isActive ? 'true' : undefined}
             className={cn(
-              "px-2.5 py-1 min-h-[32px] rounded-full font-sans text-xs tracking-wide transition-all duration-300 flex items-center gap-1.5 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2638] active:scale-95",
+              "px-2.5 py-1 min-h-[32px] rounded-full font-sans text-xs tracking-wide transition-all duration-300 flex items-center gap-1.5 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2638] active:scale-95 cursor-pointer",
               isActive
                 ? "bg-[#461B22] text-[#FBF8F3] shadow-sm font-medium scale-[1.02] border border-[#FF2638]/40"
                 : isDark

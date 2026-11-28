@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useLenis } from './hooks/useLenis'
 import { useReducedMotion } from './hooks/useReducedMotion'
 import { usePersistentFlightScroll } from './hooks/usePersistentFlightScroll'
@@ -20,9 +20,18 @@ import { TechnicalFactsSection } from './components/sections/TechnicalFactsSecti
 import { CertificatesSection } from './components/sections/CertificatesSection'
 import { FAQSection } from './components/sections/FAQSection'
 import { ContactSection } from './components/sections/ContactSection'
+import { ArcaneVioletPreviewModal } from './scenes/arrow/ArcaneVioletPreviewModal'
 
 export function App() {
   const prefersReducedMotion = useReducedMotion()
+  const [showArcaneModal, setShowArcaneModal] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search)
+      const p = params.get('prototype')
+      return p === 'arcane-ember' || p === 'arcane-violet'
+    }
+    return false
+  })
 
   // 1. Activate Lenis smooth scrolling with GSAP ticker sync
   useLenis(true)
@@ -85,6 +94,22 @@ export function App() {
 
       {/* Editorial Footer */}
       <SiteFooter />
+
+      {/* Discrete Arcane Ember Prototype Studio Trigger Pill */}
+      <button
+        onClick={() => setShowArcaneModal(true)}
+        className="fixed bottom-4 right-4 z-40 px-3 py-1.5 rounded-full bg-[#2D161B]/90 border border-[#D99A54]/50 text-[#FFF1D0] text-xs font-mono backdrop-blur-md hover:bg-[#3D1E25] hover:border-[#E8B66F]/80 shadow-lg shadow-black/50 flex items-center gap-1.5 transition-all group"
+        title="Inspect Arcane Ember Magical Energy Arrow Prototype"
+      >
+        <span className="w-2 h-2 rounded-full bg-[#E8B66F] group-hover:animate-ping" />
+        <span>Arcane Ember Studio</span>
+      </button>
+
+      {/* Arcane Violet Prototype Inspector Modal */}
+      <ArcaneVioletPreviewModal
+        isOpen={showArcaneModal}
+        onClose={() => setShowArcaneModal(false)}
+      />
     </div>
   )
 }

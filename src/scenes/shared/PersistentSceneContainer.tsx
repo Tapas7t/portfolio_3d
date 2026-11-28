@@ -51,7 +51,7 @@ export const PersistentSceneContainer: React.FC = () => {
   return (
     <div
       id="persistent-3d-scene"
-      className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
+      className="fixed inset-0 z-10 pointer-events-none overflow-hidden"
       role="region"
       aria-label="3D Cinematic Arrow Journey"
       aria-hidden="true"

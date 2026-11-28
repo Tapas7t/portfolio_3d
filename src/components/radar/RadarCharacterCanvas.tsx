@@ -21,14 +21,14 @@ interface RadarCharacterCanvasProps {
 const RadarStudioLighting: React.FC = () => {
   return (
     <>
-      {/* 1. Soft Warm Ambient Fill (Lifted to illuminate shadow crevices) */}
-      <ambientLight color="#3E282D" intensity={0.90} />
+      {/* 1. Lifted Warm Ambient Fill (Illuminates shadow crevices and reveals contours) */}
+      <ambientLight color="#5E3A44" intensity={1.6} />
 
       {/* 2. Primary Key Light — Warm Studio Key from Front-Left */}
       <directionalLight
         position={[2.4, 3.4, 4.0]}
         color="#FFF8F2"
-        intensity={2.3}
+        intensity={3.2}
         castShadow={false}
       />
 
@@ -36,7 +36,7 @@ const RadarStudioLighting: React.FC = () => {
       <directionalLight
         position={[-2.4, -0.3, 2.8]}
         color="#F8EFE4"
-        intensity={1.3}
+        intensity={2.0}
         castShadow={false}
       />
 
@@ -44,23 +44,23 @@ const RadarStudioLighting: React.FC = () => {
       <directionalLight
         position={[0, 0.6, 3.4]}
         color="#FFF4E8"
-        intensity={1.0}
+        intensity={1.5}
         castShadow={false}
       />
 
       {/* 5. High-Angle Burgundy Rim Light (creates signature wine lacquer glints) */}
       <directionalLight
         position={[0.2, 2.8, -2.4]}
-        color="#8A2E3D"
-        intensity={3.8}
+        color="#FF4A5A"
+        intensity={4.5}
         castShadow={false}
       />
 
       {/* 6. Low Lateral Amber Rim Light (grazes mechanical stator & shoulders) */}
       <directionalLight
         position={[-2.8, 0.3, -0.8]}
-        color="#E0A370"
-        intensity={2.2}
+        color="#E8B66F"
+        intensity={4.2}
         castShadow={false}
       />
 
@@ -68,7 +68,7 @@ const RadarStudioLighting: React.FC = () => {
       <directionalLight
         position={[0, -2.5, 0.8]}
         color="#9E6E50"
-        intensity={0.65}
+        intensity={0.9}
         castShadow={false}
       />
     </>

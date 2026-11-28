@@ -3,6 +3,7 @@ import { siteConfig } from '../../config/site'
 import { navigationLinks } from '../../config/navigation'
 import { ArrowUp } from 'lucide-react'
 import { useCardGridReveal } from '../../hooks/useCardGridReveal'
+import { scrollToAnchor } from '../../utils/navigation'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -15,7 +16,7 @@ export const SiteFooter: React.FC = () => {
   })
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    scrollToAnchor('#intro', { offset: 0, duration: 1.4 })
   }
 
   return (
@@ -47,7 +48,11 @@ export const SiteFooter: React.FC = () => {
                   <a
                     key={link.href}
                     href={targetHref}
-                    className="hover:text-[#FBF8F3] hover:-translate-y-0.5 active:scale-95 transition-all min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58] rounded px-1.5"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      scrollToAnchor(targetHref, { offset: -30, duration: 1.2 })
+                    }}
+                    className="hover:text-[#FBF8F3] hover:-translate-y-0.5 active:scale-95 transition-all min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58] rounded px-1.5 cursor-pointer"
                   >
                     {link.label}
                   </a>

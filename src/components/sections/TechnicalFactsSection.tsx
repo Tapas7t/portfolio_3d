@@ -30,7 +30,7 @@ export const TechnicalFactsSection: React.FC = () => {
     <section 
       id="facts" 
       ref={sectionRef}
-      className={`relative z-20 overflow-hidden scroll-mt-20 transition-colors duration-700 ease-out ${
+      className={`relative overflow-hidden scroll-mt-20 transition-colors duration-700 ease-out ${
         isEnclosed
           ? `w-full py-24 sm:py-36 border-t border-b ${
               isDark
@@ -67,7 +67,7 @@ export const TechnicalFactsSection: React.FC = () => {
             }`}
             style={{
               background:
-                'linear-gradient(180deg, #1C0D12 0%, #160B0E 35%, #13080A 75%, #100608 100%)',
+                'linear-gradient(180deg, #241218 0%, #1E0F14 35%, #1A0D11 75%, #170B0E 100%)',
             }}
             aria-hidden="true"
           />
@@ -79,7 +79,7 @@ export const TechnicalFactsSection: React.FC = () => {
             }`}
             style={{
               background:
-                'radial-gradient(circle at 50% 60%, rgba(88, 30, 42, 0.40) 0%, rgba(42, 16, 23, 0.22) 42%, transparent 75%)',
+                'radial-gradient(circle at 50% 55%, rgba(140, 45, 60, 0.55) 0%, rgba(88, 30, 42, 0.35) 45%, transparent 75%)',
             }}
             aria-hidden="true"
           />

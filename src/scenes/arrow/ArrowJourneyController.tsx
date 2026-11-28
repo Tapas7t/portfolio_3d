@@ -1,63 +1,11 @@
 import React, { useRef, useMemo } from 'react'
 import * as THREE from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
-import { MetallicArrow } from './MetallicArrow'
+import { ArcaneEmberArrow } from './ArcaneVioletArrow'
 import { FuturisticTarget } from '../target/FuturisticTarget'
 import { evaluateFlightPath, TARGET_WORLD_POSITION, type ViewportTier } from './flightTrajectory'
 import { globalFlightScroll } from '../../hooks/usePersistentFlightScroll'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
-
-/**
- * Aerodynamic Slipstream Particles
- * Emitted dynamically behind the arrow during active flight (0.08 < u < 0.94)
- */
-const ArrowSlipstream: React.FC<{ tier: ViewportTier }> = ({ tier }) => {
-  const pointsRef = useRef<THREE.Points>(null)
-  const count = tier === 'mobile' ? 18 : tier === 'tablet' ? 32 : 48
-
-  const positions = useMemo(() => {
-    const arr = new Float32Array(count * 3)
-    for (let i = 0; i < count; i++) {
-      const pseudoX = (((i * 9301 + 49297) % 233280) / 233280 - 0.5) * 0.16
-      const pseudoY = (((i * 49297 + 9301) % 233280) / 233280 - 0.5) * 0.16
-      const pseudoZ = -((i * 12345 + 67891) % 233280) / 233280 * 1.6 - 0.2
-      arr[i * 3 + 0] = pseudoX
-      arr[i * 3 + 1] = pseudoY
-      arr[i * 3 + 2] = pseudoZ
-    }
-    return arr
-  }, [count])
-
-  useFrame((_, delta) => {
-    const progress = globalFlightScroll.progress
-    if (pointsRef.current) {
-      if (progress > 0.08 && progress < 0.94) {
-        pointsRef.current.visible = true
-        pointsRef.current.rotation.z += delta * 1.8
-        const op = Math.min(0.60, Math.sin(((progress - 0.08) / (0.94 - 0.08)) * Math.PI) * 0.60)
-        ;(pointsRef.current.material as THREE.PointsMaterial).opacity = op
-      } else {
-        pointsRef.current.visible = false
-      }
-    }
-  })
-
-  return (
-    <points ref={pointsRef}>
-      <bufferGeometry>
-        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-      </bufferGeometry>
-      <pointsMaterial
-        size={tier === 'mobile' ? 0.025 : 0.035}
-        color="#C88A58"
-        transparent
-        opacity={0}
-        blending={THREE.AdditiveBlending}
-        sizeAttenuation
-      />
-    </points>
-  )
-}
 
 /**
  * Atmospheric Micro-Particles across the flight corridor
@@ -123,8 +71,8 @@ export const ArrowJourneyController: React.FC = () => {
     return 'desktop'
   }, [size.width])
 
-  // Responsive scale factors
-  const arrowScale = tier === 'mobile' ? 0.44 : tier === 'tablet' ? 0.54 : 0.62
+  // Responsive scale factors (Reduced by ~18-19% in Stage 3.1 for refined visual elegance)
+  const arrowScale = tier === 'mobile' ? 0.36 : tier === 'tablet' ? 0.44 : 0.50
   const targetScale = tier === 'mobile' ? 0.90 : tier === 'tablet' ? 1.05 : 1.20
 
   // Smoothed internal progress for silky, non-stuttering motion
@@ -132,6 +80,12 @@ export const ArrowJourneyController: React.FC = () => {
   const smoothedIntroScroll = useRef(0)
   const introEntranceTime = useRef(0)
   const targetImpactRef = useRef(0)
+
+  // Dynamic flexible spine refs passed to MetallicArrow
+  const initialSpine = useMemo(() => evaluateFlightPath(0, tier), [tier])
+  const activeSpineCurve = useRef(initialSpine.spineCurve)
+  const activeHeadTransform = useRef(initialSpine.headTransform)
+  const activeTailTransform = useRef(initialSpine.tailTransform)
 
   // Camera tracking vectors
   const currentCamPos = useRef(new THREE.Vector3(0.0, 0.08, 4.3))
@@ -145,7 +99,7 @@ export const ArrowJourneyController: React.FC = () => {
     const rawIntroTarget = prefersReducedMotion ? 1.0 : globalFlightScroll.introProgress
 
     // Track smoothed mouse for hero depth on non-touch devices
-    if (!prefersReducedMotion && tier === 'desktop' && rawTarget < 0.08) {
+    if (!prefersReducedMotion && tier === 'desktop' && rawTarget < 0.09) {
       mouseTilt.current.x = THREE.MathUtils.damp(
         mouseTilt.current.x,
         state.pointer.x * 0.22,
@@ -180,6 +134,19 @@ export const ArrowJourneyController: React.FC = () => {
     // Evaluate 3D Spline Path at current progress using active viewport tier
     const evalData = evaluateFlightPath(u, tier)
     targetImpactRef.current = evalData.impactProgress
+
+    // Dynamically update flexible spine data references
+    if (!prefersReducedMotion) {
+      activeSpineCurve.current = evalData.spineCurve
+      if (activeHeadTransform.current && evalData.headTransform) {
+        activeHeadTransform.current.position.copy(evalData.headTransform.position)
+        activeHeadTransform.current.quaternion.copy(evalData.headTransform.quaternion)
+      }
+      if (activeTailTransform.current && evalData.tailTransform) {
+        activeTailTransform.current.position.copy(evalData.tailTransform.position)
+        activeTailTransform.current.quaternion.copy(evalData.tailTransform.quaternion)
+      }
+    }
 
     // ------------------------------------------------------------------------
     // PRE-FLIGHT MOTION LAYER (SCENE 00: ARRIVAL, HOLD, SCROLL LAUNCH & HANDOFF)
@@ -263,15 +230,15 @@ export const ArrowJourneyController: React.FC = () => {
     }
 
     // Destination target visibility & approach reveal:
-    // Completely hidden in Hero & About (u < 0.30) to keep hero clean & uncluttered
-    // Smoothly awakens / reveals from atmospheric space as arrow approaches (0.30 < u < 0.75)
-    // Fully revealed in Projects and Contact (u >= 0.75) for climactic impact
+    // Completely hidden through all earlier sections (u < 0.85) so it NEVER clutters Certificates or FAQ!
+    // Smoothly awakens / reveals from atmospheric space as user approaches Contact (0.85 < u < 0.91)
+    // Fully formed and revealed when entering Contact (u >= 0.91) for climactic socket impact
     if (targetGroupRef.current) {
-      if (u < 0.30) {
+      if (u < 0.88) {
         targetGroupRef.current.visible = false
       } else {
         targetGroupRef.current.visible = true
-        const reveal = THREE.MathUtils.smoothstep(u, 0.30, 0.75)
+        const reveal = THREE.MathUtils.smoothstep(u, 0.88, 0.94)
         targetGroupRef.current.scale.setScalar(targetScale * reveal)
       }
     }
@@ -306,15 +273,18 @@ export const ArrowJourneyController: React.FC = () => {
       {/* 1. Subtle Atmospheric Particles (Disabled under reduced-motion) */}
       {!prefersReducedMotion && <AtmosphericDust tier={tier} />}
 
-      {/* 2. The Persistent 3D Metallic Arrow & Trailing Slipstream */}
+      {/* 2. The Persistent 3D Arcane Ember Magical Energy Arrow */}
       <group ref={arrowRef}>
-        <MetallicArrow scale={arrowScale} />
+        <ArcaneEmberArrow
+          scale={arrowScale}
+          spineCurve={prefersReducedMotion ? null : activeSpineCurve}
+          headTransform={prefersReducedMotion ? null : activeHeadTransform}
+          tailTransform={prefersReducedMotion ? null : activeTailTransform}
+          showParticles={!prefersReducedMotion}
+          particleCount={tier === 'mobile' ? 64 : 110}
+        />
         {/* Dynamic Specular Point Light moving with arrow and shifting during Scene 00 */}
-        <pointLight ref={specularLightRef} color="#C88A58" intensity={0.9} distance={3.2} />
-        {/* Aerodynamic slipstream during active flight */}
-        {!prefersReducedMotion && (
-          <ArrowSlipstream tier={tier} />
-        )}
+        <pointLight ref={specularLightRef} color="#E8B66F" intensity={0.9} distance={3.2} />
       </group>
 
       {/* 3. The Destination Futuristic Target (Positioned in world space at Contact) */}

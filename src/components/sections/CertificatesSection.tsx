@@ -9,9 +9,21 @@ const CertificateCard: React.FC<{ certificate: CertificateItem; index: number }>
   return (
     <div
       data-cinematic="card"
-      className="group/cert relative flex flex-col justify-between p-6 sm:p-8 rounded-xl border border-[#73503B]/25 hover:border-[#C88A58] bg-[#FBF8F3]/95 backdrop-blur-md shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 will-change-transform"
+      className="group/cert relative flex flex-col justify-between p-6 sm:p-8 rounded-xl border border-[#73503B]/25 hover:border-[#C88A58] bg-[#FBF8F3]/95 backdrop-blur-md shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 will-change-transform cursor-pointer"
+      onClick={() => window.open(certificate.url, '_blank', 'noopener,noreferrer')}
     >
-      <div className="space-y-4">
+      {/* Full-card accessible clickable overlay */}
+      <a
+        href={certificate.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="absolute inset-0 z-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58]"
+        aria-label={`Verify certificate for ${certificate.title} on Udemy`}
+      >
+        <span className="sr-only">Verify certificate for {certificate.title} on Udemy</span>
+      </a>
+
+      <div className="relative z-10 space-y-4 pointer-events-none">
         {/* Top Badges */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#73503B]/20 bg-[#F0E6D6]/80 text-[#523828] font-mono text-[11px] uppercase tracking-wider">
@@ -51,21 +63,17 @@ const CertificateCard: React.FC<{ certificate: CertificateItem; index: number }>
       </div>
 
       {/* Action Footer: Verify Certificate Link */}
-      <div className="pt-6 mt-6 border-t border-[#73503B]/15 flex items-center justify-between">
+      <div className="relative z-10 pt-6 mt-6 border-t border-[#73503B]/15 flex items-center justify-between">
         <span className="font-mono text-[11px] uppercase tracking-wider text-[#73503B]">
           Official Credential
         </span>
 
-        <a
-          href={certificate.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group/link min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#461B22] bg-[#461B22] hover:bg-[#5A232C] hover:border-[#5A232C] text-[#FBF8F3] text-xs uppercase tracking-wider font-sans font-medium transition-all duration-300 shadow-sm hover:-translate-y-0.5 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58]"
-          aria-label={`Verify certificate for ${certificate.title} on Udemy`}
+        <span
+          className="group/link min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#461B22] bg-[#461B22] group-hover/cert:bg-[#5A232C] group-hover/cert:border-[#5A232C] text-[#FBF8F3] text-xs uppercase tracking-wider font-sans font-medium transition-all duration-300 shadow-sm group-hover/cert:-translate-y-0.5"
         >
           <span>Verify Certificate</span>
-          <ArrowUpRight className="w-3.5 h-3.5 text-[#C88A58] group-hover:text-[#FBF8F3] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-        </a>
+          <ArrowUpRight className="w-3.5 h-3.5 text-[#C88A58] group-hover/cert:text-[#FBF8F3] group-hover/cert:translate-x-0.5 group-hover/cert:-translate-y-0.5 transition-transform" />
+        </span>
       </div>
     </div>
   )
@@ -88,9 +96,11 @@ export const CertificatesSection: React.FC = () => {
     <section
       id="certificates"
       ref={sectionRef}
-      className="py-20 sm:py-28 px-5 sm:px-10 lg:px-12 max-w-[1440px] mx-auto border-t border-[#73503B]/20 scroll-mt-20 overflow-hidden text-[#191615] will-change-transform"
+      className="relative py-20 sm:py-28 px-5 sm:px-10 lg:px-12 max-w-[1440px] mx-auto border-t border-[#73503B]/20 scroll-mt-20 overflow-hidden text-[#191615] will-change-transform"
       aria-label="Verified Certificates & Credentials"
     >
+      {/* Anchor alias for credentials */}
+      <div id="credentials" className="absolute -top-24" aria-hidden="true" />
       {/* Cinematic Heading Focus Block */}
       <div data-cinematic="header" className="space-y-4 sm:space-y-5 mb-8 sm:mb-12 max-w-4xl will-change-transform">
         <div data-cinematic="subtitle" className="will-change-transform">

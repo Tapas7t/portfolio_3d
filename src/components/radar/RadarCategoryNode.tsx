@@ -128,10 +128,10 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
             ? 'bg-[#FBF8F3] border-[#FF2638]/70 text-[#461B22] shadow-[0_4px_16px_rgba(255,38,56,0.22)] -translate-y-0.5'
             : isMuted
             ? isDarkTheme
-              ? 'border-[#73503B]/20 bg-[#140B0E]/60 text-[#8E7870] opacity-40 hover:opacity-85 hover:text-[#E0D5C1]'
-              : 'border-[#73503B]/20 bg-[#FBF8F3]/60 text-[#73503B] opacity-50 hover:opacity-90'
+              ? 'border-[#73503B]/40 bg-[#1A0D12]/80 text-[#E0D5C1] opacity-75 hover:opacity-100 hover:text-[#FFFDF8]'
+              : 'border-[#73503B]/20 bg-[#FBF8F3]/60 text-[#73503B] opacity-60 hover:opacity-90'
             : isDarkTheme
-            ? 'border-[#73503B]/35 bg-[#1B0F13]/90 text-[#F5EDE4] shadow-[0_4px_16px_rgba(0,0,0,0.50)] hover:border-[#FF2638]/70 hover:shadow-[0_8px_24px_rgba(255,38,56,0.18)] hover:-translate-y-0.5'
+            ? 'border-[#73503B]/45 bg-[#1E0F14]/90 text-[#FFFDF8] shadow-[0_4px_16px_rgba(0,0,0,0.50)] hover:border-[#FF2638]/70 hover:shadow-[0_8px_24px_rgba(255,38,56,0.18)] hover:-translate-y-0.5'
             : 'border-[#73503B]/25 bg-[#FBF8F3]/95 text-[#461B22] shadow-[0_4px_18px_rgba(115,80,59,0.08)] hover:border-[#461B22]/50 hover:shadow-[0_6px_22px_rgba(70,27,34,0.14)] hover:-translate-y-0.5'
         }`}
       >
@@ -155,7 +155,9 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
                   : isActive
                   ? 'text-[#FF4A5A] font-bold'
                   : isMuted
-                  ? 'text-[#8C766B]/60'
+                  ? isDarkTheme
+                    ? 'text-[#DDA066]/80'
+                    : 'text-[#8C766B]/80'
                   : 'text-[#C88A58]'
               }`}
             >
@@ -178,7 +180,7 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
                 ? 'text-[#461B22]'
                 : isMuted
                 ? isDarkTheme
-                  ? 'text-[#A89084]'
+                  ? 'text-[#F5EDE4]'
                   : 'text-[#73503B]'
                 : isDarkTheme
                 ? 'text-[#FFFDF8]'
@@ -204,7 +206,7 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
               hasImpacted
                 ? 'text-[#E0D5C1]/90'
                 : isDarkTheme
-                ? 'text-[#CBB8AE]/80'
+                ? 'text-[#E8DDD5]'
                 : 'text-[#73503B]/90'
             }`}
           >

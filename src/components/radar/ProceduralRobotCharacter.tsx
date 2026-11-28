@@ -246,7 +246,7 @@ export const ProceduralRobotCharacter: React.FC<ProceduralRobotCharacterProps> =
           <mesh castShadow receiveShadow position={[0, 0.04, -0.01]} scale={[1.06, 0.94, 0.96]}>
             <sphereGeometry args={[0.24, 32, 24]} />
             <meshPhysicalMaterial
-              color="#130F13"
+              color="#2A1B24"
               metalness={0.88}
               roughness={0.12}
               clearcoat={1.0}
@@ -318,7 +318,7 @@ export const ProceduralRobotCharacter: React.FC<ProceduralRobotCharacterProps> =
             {/* Short Rounded Forearm */}
             <mesh position={[-0.02, -0.06, 0.02]} rotation={[0.15, 0, -0.1]}>
               <capsuleGeometry args={[0.028, 0.07, 12, 16]} />
-              <meshPhysicalMaterial color="#161216" metalness={0.88} roughness={0.14} clearcoat={1.0} />
+              <meshPhysicalMaterial color="#32202C" metalness={0.88} roughness={0.14} clearcoat={1.0} />
             </mesh>
             {/* Soft Mitt / Paw Tip */}
             <mesh position={[-0.015, -0.11, 0.04]}>
@@ -337,7 +337,7 @@ export const ProceduralRobotCharacter: React.FC<ProceduralRobotCharacterProps> =
             {/* Short Rounded Forearm */}
             <mesh position={[0.02, -0.06, 0.02]} rotation={[0.15, 0, 0.1]}>
               <capsuleGeometry args={[0.028, 0.07, 12, 16]} />
-              <meshPhysicalMaterial color="#161216" metalness={0.88} roughness={0.14} clearcoat={1.0} />
+              <meshPhysicalMaterial color="#32202C" metalness={0.88} roughness={0.14} clearcoat={1.0} />
             </mesh>
             {/* Soft Mitt / Paw Tip */}
             <mesh position={[0.015, -0.11, 0.04]}>
@@ -435,7 +435,7 @@ export const ProceduralRobotCharacter: React.FC<ProceduralRobotCharacterProps> =
           <mesh castShadow receiveShadow scale={[1.12, 0.98, 1.04]}>
             <sphereGeometry args={[0.33, 32, 28]} />
             <meshPhysicalMaterial
-              color="#130F13"
+              color="#2A1B24"
               metalness={0.88}
               roughness={0.11}
               clearcoat={1.0}
@@ -448,11 +448,11 @@ export const ProceduralRobotCharacter: React.FC<ProceduralRobotCharacterProps> =
           {/* Cute Chubby Cheek Bulges */}
           <mesh position={[-0.23, -0.08, 0.14]} scale={[1.0, 0.85, 0.85]}>
             <sphereGeometry args={[0.11, 20, 16]} />
-            <meshPhysicalMaterial color="#161216" metalness={0.88} roughness={0.14} clearcoat={1.0} />
+            <meshPhysicalMaterial color="#32202C" metalness={0.88} roughness={0.14} clearcoat={1.0} />
           </mesh>
           <mesh position={[0.23, -0.08, 0.14]} scale={[1.0, 0.85, 0.85]}>
             <sphereGeometry args={[0.11, 20, 16]} />
-            <meshPhysicalMaterial color="#161216" metalness={0.88} roughness={0.14} clearcoat={1.0} />
+            <meshPhysicalMaterial color="#32202C" metalness={0.88} roughness={0.14} clearcoat={1.0} />
           </mesh>
 
           {/* --- B. CUTE ROUNDED SENSOR EAR-PODS --- */}
@@ -510,7 +510,7 @@ export const ProceduralRobotCharacter: React.FC<ProceduralRobotCharacterProps> =
           <mesh position={[0, 0.02, 0.18]} scale={[1.05, 0.82, 0.55]}>
             <sphereGeometry args={[0.24, 28, 20]} />
             <meshPhysicalMaterial
-              color="#0A080A"
+              color="#1E141C"
               metalness={0.95}
               roughness={0.06}
               clearcoat={1.0}

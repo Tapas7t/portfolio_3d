@@ -106,7 +106,7 @@ const TechnologyBranchNode: React.FC<TechnologyBranchNodeProps> = ({
     >
       {/* 1. Main Readable Branch Node Pill (Final Level) */}
       <div
-        className="relative rounded-lg border transition-all duration-300 flex items-center justify-between gap-2.5 px-3.5 py-2 sm:px-4 sm:py-2.5 w-[160px] sm:w-[175px] bg-[#1A0B10]/95 border-[#73503B]/45 shadow-[0_4px_16px_rgba(0,0,0,0.60)] hover:border-[#FF2638] hover:bg-[#250D15] hover:shadow-[0_0_16px_rgba(255,38,56,0.35)] hover:-translate-y-0.5 cursor-default"
+        className="relative rounded-lg border transition-all duration-300 flex items-center justify-between gap-2.5 px-3.5 py-2 sm:px-4 sm:py-2.5 w-[160px] sm:w-[175px] bg-[#241018]/95 border-[#8A5240]/60 shadow-[0_4px_16px_rgba(0,0,0,0.60)] hover:border-[#FF2638] hover:bg-[#2F121E] hover:shadow-[0_0_16px_rgba(255,38,56,0.35)] hover:-translate-y-0.5 cursor-default"
       >
         {/* Subtle Accent Glow Bar on Hover */}
         <div
@@ -115,7 +115,7 @@ const TechnologyBranchNode: React.FC<TechnologyBranchNodeProps> = ({
         />
 
         {/* Technology Name */}
-        <h4 className="font-sans text-xs sm:text-sm font-semibold text-[#E0D5C1] group-hover:text-[#FFFDF8] tracking-tight truncate transition-colors duration-200">
+        <h4 className="font-sans text-xs sm:text-sm font-semibold text-[#FFFDF8] group-hover:text-[#FFFFFF] tracking-tight truncate transition-colors duration-200">
           {tech.name}
         </h4>
 

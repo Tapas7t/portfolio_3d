@@ -3,6 +3,7 @@ import { siteConfig } from '../../config/site'
 import { MobileMenu } from '../navigation/MobileMenu'
 import { ArrowUpRight } from 'lucide-react'
 import { useRadarDarkState } from '../radar/radarState'
+import { scrollToAnchor } from '../../utils/navigation'
 
 export const SiteHeader: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -52,7 +53,11 @@ export const SiteHeader: React.FC = () => {
         <div className="flex items-center gap-3 sm:gap-6">
           <a
             href="#projects"
-            className={`font-sans text-xs uppercase tracking-[0.2em] hover:-translate-y-0.5 active:translate-y-0 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2638] rounded px-2 min-h-[44px] inline-flex items-center justify-center ${linkColorClass}`}
+            onClick={(e) => {
+              e.preventDefault()
+              scrollToAnchor('#projects', { offset: -40, duration: 1.2 })
+            }}
+            className={`font-sans text-xs uppercase tracking-[0.2em] hover:-translate-y-0.5 active:translate-y-0 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2638] rounded px-2 min-h-[44px] inline-flex items-center justify-center cursor-pointer ${linkColorClass}`}
           >
             Work
           </a>
@@ -71,7 +76,11 @@ export const SiteHeader: React.FC = () => {
         <div className="absolute left-1/2 -translate-x-1/2 text-center pointer-events-auto">
           <a
             href="#intro"
-            className="group flex flex-col items-center min-h-[44px] justify-center focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FF2638] rounded px-2"
+            onClick={(e) => {
+              e.preventDefault()
+              scrollToAnchor('#intro', { offset: 0, duration: 1.2 })
+            }}
+            className="group flex flex-col items-center min-h-[44px] justify-center focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FF2638] rounded px-2 cursor-pointer"
             aria-label={`${siteConfig.developer.name} - Return to Top`}
           >
             <span className={`font-serif italic text-xl sm:text-3xl transition-colors tracking-tight whitespace-nowrap ${wordmarkTitleClass}`}>
@@ -87,7 +96,11 @@ export const SiteHeader: React.FC = () => {
         <div className="flex items-center">
           <a
             href="#resume"
-            className={`inline-flex items-center justify-center min-h-[38px] sm:min-h-[44px] gap-1.5 px-4 py-2 rounded-full border transition-all font-sans text-xs uppercase tracking-wider group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58] ${
+            onClick={(e) => {
+              e.preventDefault()
+              scrollToAnchor('#resume', { offset: -40, duration: 1.2 })
+            }}
+            className={`inline-flex items-center justify-center min-h-[38px] sm:min-h-[44px] gap-1.5 px-4 py-2 rounded-full border transition-all font-sans text-xs uppercase tracking-wider group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A58] cursor-pointer ${
               isDark
                 ? 'border-[#3D1820] bg-[#120F0F] hover:bg-[#1E1114] hover:border-[#C88A58] text-[#FBF8F3] shadow-[0_0_12px_rgba(0,0,0,0.6)]'
                 : 'border-[#24171A] bg-[#191615] hover:bg-[#2A141A] hover:border-[#C88A58] text-[#FBF8F3] shadow-sm'

@@ -1,5 +1,6 @@
 import React from 'react'
 import { ArrowDown } from 'lucide-react'
+import { scrollToAnchor } from '../../utils/navigation'
 
 /**
  * Scene 00 — Arrow-Only Intro (Prologue)
@@ -49,6 +50,10 @@ export const IntroSection: React.FC = () => {
 
         <a
           href="#hero"
+          onClick={(e) => {
+            e.preventDefault()
+            scrollToAnchor('#hero', { offset: -30, duration: 1.2 })
+          }}
           className="group inline-flex items-center gap-2.5 min-h-[44px] px-5 py-2 rounded-full border border-[#E0D5C1] bg-[#FBF8F3]/90 hover:bg-[#FBF8F3] hover:border-[#461B22] text-xs font-sans uppercase tracking-widest text-[#523828] hover:text-[#461B22] transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#461B22] cursor-pointer"
           aria-label="Scroll down to explore portfolio"
         >
