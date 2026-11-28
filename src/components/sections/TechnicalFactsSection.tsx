@@ -89,7 +89,7 @@ export const TechnicalFactsSection: React.FC = () => {
       )}
 
       {/* 2. Structured Section Content Container */}
-      <div className={isEnclosed ? 'relative z-10 max-w-[1440px] mx-auto px-4 sm:px-12' : ''}>
+      <div className={isEnclosed ? 'relative z-20 max-w-[1440px] mx-auto px-4 sm:px-12' : ''}>
         {/* Cinematic Heading Focus Block */}
         <div data-cinematic="header" className="space-y-6 mb-10 sm:mb-12 max-w-4xl will-change-transform">
           <div data-cinematic="subtitle" className="will-change-transform">

@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'
+import { createPortal } from 'react-dom'
 import {
   radarCategories,
   CONSTELLATION_LAYOUT,
@@ -165,7 +166,11 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
 
   // 1. MOBILE VIEWPORT: Ergonomic Touch Deck Modal
   if (isMobile) {
-    return (
+    if (typeof document === 'undefined') {
+      return null
+    }
+
+    const mobileModal = (
       <div
         data-testid="floating-cards-mobile"
         className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn"
@@ -215,6 +220,8 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
         </div>
       </div>
     )
+
+    return createPortal(mobileModal, document.body)
   }
 
   // 2. DESKTOP & TABLET VIEWPORT: Full-Screen Constellation Branches
