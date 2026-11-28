@@ -230,15 +230,17 @@ export const ArrowJourneyController: React.FC = () => {
     }
 
     // Destination target visibility & approach reveal:
-    // Completely hidden through all earlier sections (u < 0.85) so it NEVER clutters Certificates or FAQ!
-    // Smoothly awakens / reveals from atmospheric space as user approaches Contact (0.85 < u < 0.91)
-    // Fully formed and revealed when entering Contact (u >= 0.91) for climactic socket impact
+    // - Early approach (u < 0.76): hidden or barely visible in deep background
+    // - Early-to-mid approach (0.76 <= u < 0.88): smoothly awakening and gradually becoming visible through FAQ
+    // - Late approach (0.88 <= u < 0.92): clearly visible entering Contact section
+    // - Before arrival (0.92 <= u < 0.94): fully formed and clearly visible at 1.0 scale
+    // - Final arrival (u >= 0.94): existing target impact shockwave & pulse executes normally
     if (targetGroupRef.current) {
-      if (u < 0.88) {
+      if (u < 0.76) {
         targetGroupRef.current.visible = false
       } else {
         targetGroupRef.current.visible = true
-        const reveal = THREE.MathUtils.smoothstep(u, 0.88, 0.94)
+        const reveal = THREE.MathUtils.smoothstep(u, 0.76, 0.92)
         targetGroupRef.current.scale.setScalar(targetScale * reveal)
       }
     }
