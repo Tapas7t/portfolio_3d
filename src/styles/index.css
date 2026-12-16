@@ -139,3 +139,13 @@ html.lenis, html.lenis body {
 #persistent-3d-scene * {
   pointer-events: none !important;
 }
+
+/* Hide scrollbar while preserving scroll behavior */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

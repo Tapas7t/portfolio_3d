@@ -20,6 +20,7 @@ export const projectsConfig: ProjectItem[] = [
     githubUrl: "https://github.com/Tapas7t/CRM_MedConsults",
     detailsUrl: null,
     coverSlot: "project-01-cover.webp",
+    coverImage: "/images/medconsults-cover.jpg",
     year: "2026"
   },
   {
@@ -61,6 +62,7 @@ export const projectsConfig: ProjectItem[] = [
     githubUrl: "https://github.com/Tapas7t/NavGenie",
     detailsUrl: null,
     coverSlot: "project-03-cover.webp",
+    coverImage: "/images/navgenie-cover.jpg",
     year: "2026"
   }
 ]

@@ -25,6 +25,8 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
   useEffect(() => {
     if (project) {
       document.body.style.overflow = 'hidden'
+      const lenis = (window as unknown as { lenis?: { stop?: () => void; start?: () => void } }).lenis
+      lenis?.stop?.()
       setTimeout(() => closeBtnRef.current?.focus(), 50)
 
       const handleKeyDown = (e: KeyboardEvent) => {
@@ -37,6 +39,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
       window.addEventListener('keydown', handleKeyDown)
       return () => {
         document.body.style.overflow = ''
+        lenis?.start?.()
         window.removeEventListener('keydown', handleKeyDown)
       }
     }
@@ -50,13 +53,15 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-project-title"
+      data-lenis-prevent
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
     >
       <div
         ref={modalRef}
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#FBF8F3] border border-[#E0D5C1] p-6 sm:p-10 shadow-2xl flex flex-col justify-between text-[#191615]"
+        data-lenis-prevent
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto no-scrollbar bg-[#FBF8F3] border border-[#E0D5C1] p-6 sm:p-10 shadow-2xl flex flex-col justify-between text-[#191615]"
       >
         {/* Top Header */}
         <div>
@@ -78,15 +83,11 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             </button>
           </div>
 
-          {/* Title & Status */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
+          {/* Title */}
+          <div className="mb-3">
             <h3 id="modal-project-title" className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#461B22]">
               {project.title}
             </h3>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-sans tracking-wide uppercase border border-[#E0D5C1] bg-[#F0E6D6] text-[#523828] self-start sm:self-auto">
-              <span className="w-2 h-2 rounded-full bg-[#C88A58]" />
-              {project.status}
-            </span>
           </div>
 
           <p className="font-sans text-base sm:text-lg text-[#523828] font-normal mb-6 leading-relaxed">

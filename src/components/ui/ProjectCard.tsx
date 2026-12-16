@@ -21,13 +21,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           scaleOnHover={1.018}
           spotlightColor="rgba(200, 138, 88, 0.10)"
           data-animate="project-card"
-          className="group relative border border-[#E0D5C1] bg-[#FBF8F3] p-5 sm:p-6 lg:p-6 xl:p-7 hover:border-[#461B22] shadow-sm hover:shadow-xl flex flex-col justify-between h-full transition-all duration-500 text-[#191615]"
+          onClick={() => {
+            setModalTab('details')
+            setModalOpen(true)
+          }}
+          className="group relative cursor-pointer border border-[#E0D5C1] bg-[#FBF8F3] p-5 sm:p-6 lg:p-6 xl:p-7 hover:border-[#461B22] shadow-sm hover:shadow-xl flex flex-col justify-between h-full transition-all duration-500 text-[#191615]"
         >
           <div>
             {/* Visual Cover Slot - Clickable to open modal with gentle zoom */}
             <div
               data-animate="project-visual"
-              onClick={() => {
+              onClick={(e) => {
+                e.stopPropagation()
                 setModalTab('architecture')
                 setModalOpen(true)
               }}
@@ -43,27 +48,51 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
               }}
               aria-label={`Open architecture case study for ${project.title}`}
             >
-              {/* Subtle Geometric Wireframe Background with Gentle Zoom Interaction */}
-              <div
-                className="absolute inset-0 opacity-20 flex items-center justify-center pointer-events-none transition-transform duration-700 ease-out group-hover:scale-105"
-                aria-hidden="true"
-              >
-                <div className="w-56 h-56 border border-[#FBF8F3] rotate-12 rounded-lg transition-transform duration-700 ease-out group-hover:rotate-18 group-hover:scale-105" />
-                <div className="w-44 h-44 border border-[#C88A58] -rotate-45 absolute transition-transform duration-700 ease-out group-hover:-rotate-30 group-hover:scale-105" />
-              </div>
+              {/* Cover Image or Geometric Wireframe Fallback */}
+              {project.coverImage ? (
+                <>
+                  <img
+                    src={project.coverImage}
+                    alt={`${project.title} preview`}
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[#191615]/65 via-transparent to-transparent pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <div className="relative z-10 mt-auto self-start pointer-events-none transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
+                    <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#C88A58] font-semibold px-2 py-0.5 bg-[#191615]/90 border border-[#73503B]/40 shadow-sm inline-flex items-center gap-1.5 transition-colors duration-300 group-hover:border-[#C88A58]">
+                      <span>Inspect Case Study</span>
+                      <ArrowUpRight className="w-2.5 h-2.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[#C88A58]" />
+                    </span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  {/* Subtle Geometric Wireframe Background with Gentle Zoom Interaction */}
+                  <div
+                    className="absolute inset-0 opacity-20 flex items-center justify-center pointer-events-none transition-transform duration-700 ease-out group-hover:scale-105"
+                    aria-hidden="true"
+                  >
+                    <div className="w-56 h-56 border border-[#FBF8F3] rotate-12 rounded-lg transition-transform duration-700 ease-out group-hover:rotate-18 group-hover:scale-105" />
+                    <div className="w-44 h-44 border border-[#C88A58] -rotate-45 absolute transition-transform duration-700 ease-out group-hover:-rotate-30 group-hover:scale-105" />
+                  </div>
 
-              <div className="relative z-10 space-y-1.5 pointer-events-none transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
-                <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#C88A58] font-semibold px-2 py-0.5 bg-[#191615]/90 border border-[#73503B]/40 shadow-sm inline-flex items-center gap-1.5 transition-colors duration-300 group-hover:border-[#C88A58]">
-                  <span>Inspect Case Study</span>
-                  <ArrowUpRight className="w-2.5 h-2.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[#C88A58]" />
-                </span>
-                <p className="font-serif italic text-xl sm:text-2xl text-[#FBF8F3] group-hover:text-[#FFFFFF] transition-colors">
-                  {project.title}
-                </p>
-                <p className="font-sans text-[10px] text-[#E0D5C1] uppercase tracking-wider">
-                  {project.category} System
-                </p>
-              </div>
+                  <div className="relative z-10 space-y-1.5 pointer-events-none transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
+                    <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#C88A58] font-semibold px-2 py-0.5 bg-[#191615]/90 border border-[#73503B]/40 shadow-sm inline-flex items-center gap-1.5 transition-colors duration-300 group-hover:border-[#C88A58]">
+                      <span>Inspect Case Study</span>
+                      <ArrowUpRight className="w-2.5 h-2.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[#C88A58]" />
+                    </span>
+                    <p className="font-serif italic text-xl sm:text-2xl text-[#FBF8F3] group-hover:text-[#FFFFFF] transition-colors">
+                      {project.title}
+                    </p>
+                    <p className="font-sans text-[10px] text-[#E0D5C1] uppercase tracking-wider">
+                      {project.category} System
+                    </p>
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Project Information Block */}
@@ -78,12 +107,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                     {project.category}
                   </span>
                 </div>
-
-                {/* Status Badge */}
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-sans tracking-wide uppercase border border-[#E0D5C1] bg-[#F0E6D6] text-[#523828]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#C88A58]" />
-                  {project.status}
-                </span>
               </div>
 
               {/* Title & Tagline */}
@@ -158,6 +181,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
                     className="group/link uppercase tracking-wider text-[#523828] hover:text-[#461B22] min-h-[44px] px-1 inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#461B22] rounded"
                     aria-label={`View ${project.title} on GitHub`}
                   >
@@ -175,6 +199,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
                     className="group/link uppercase tracking-wider text-[#461B22] hover:text-[#5A232C] font-semibold min-h-[44px] px-1 inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#461B22] rounded"
                     aria-label={`Live Demo of ${project.title}`}
                   >

@@ -14,6 +14,7 @@ export interface ProjectItem {
   githubUrl?: string | null
   detailsUrl?: string | null
   coverSlot: string
+  coverImage?: string
   year: string
 }
 
