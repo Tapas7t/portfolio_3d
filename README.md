@@ -2,6 +2,10 @@
 
 An interactive, responsive 3D developer portfolio featuring a unified WebGL scene, smooth scroll-driven flight journey, technical skill radar, and modular case study showcases.
 
+## Live Demo
+
+https://portfolio3d-three-woad.vercel.app/
+
 ## Features
 
 - Persistent 3D arrow journey driven by smooth scroll progress and dynamic heading alignment.
