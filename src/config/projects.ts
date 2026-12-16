@@ -3,23 +3,24 @@ import type { ProjectItem } from '../types'
 export const projectsConfig: ProjectItem[] = [
   {
     id: "medconsults",
-    title: "MedConsults",
-    subtitle: "Complete clinic management system for one clinic with multiple doctors.",
-    summary: "An integrated healthcare operations platform designed for medical clinics to orchestrate appointment scheduling, doctor availability, patient consultation records, and multi-staff administration in one cohesive environment.",
-    problemStatement: "Multi-doctor outpatient clinics often struggle with fragmented appointment sheets, patient double-bookings, and disjointed consultation histories across different shifts.",
-    status: "MVP Complete",
+    title: "MedConsults CRM",
+    subtitle: "Single-clinic CRM and OPD queue booking platform with four role-based portals.",
+    summary: "An integrated healthcare operations platform built for outpatient clinics to manage doctor discovery, conflict-free appointment booking, digital OPD queue tokens with QR passes, 7-column Leads Kanban pipelines, and finalised consultation notes across Patient, Doctor, Staff, and Admin portals.",
+    problemStatement: "Single-clinic outpatient departments often rely on fragmented spreadsheets and manual check-ins, leading to double-booked slots, opaque waiting queues, and disjointed handoffs between reception, clinicians, and clinic administrators.",
+    status: "Production",
     category: "Full-Stack",
-    technologies: ["React", "TypeScript", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
+    technologies: ["React 19", "TypeScript", "Express 5", "MongoDB", "Socket.io", "TanStack Query", "Tailwind CSS"],
     architectureHighlights: [
-      "Role-based access control isolating administrative, clinical, and reception capabilities",
-      "Normalized appointment scheduler preventing scheduling conflicts across doctor rosters",
-      "Modular medical record schema engineered for responsive patient history retrieval"
+      "Four role-isolated portals (Patient, Doctor, Staff, Admin) enforced via server-side ownership checks, Zod validation, and full audit logging",
+      "Real-time OPD queue and calendar sync powered by post-commit Socket.io rooms (user, doctor, clinic) with automatic polling fallback",
+      "Hardened auth using in-memory JWT access tokens, rotating SHA-256 hashed HttpOnly refresh cookies with reuse detection, and 5-attempt lockouts",
+      "Automated node-cron 24h/2h appointment reminders and transactional email delivery via Brevo HTTPS API with Nodemailer SMTP fallback"
     ],
-    liveUrl: null,
-    githubUrl: null,
+    liveUrl: "https://crm-med-consults.vercel.app",
+    githubUrl: "https://github.com/Tapas7t/CRM_MedConsults",
     detailsUrl: null,
     coverSlot: "project-01-cover.webp",
-    year: "2024"
+    year: "2026"
   },
   {
     id: "leadflow",
@@ -43,22 +44,23 @@ export const projectsConfig: ProjectItem[] = [
   },
   {
     id: "navgenie-ai",
-    title: "NavGenie AI",
-    subtitle: "AI-powered local discovery and contextual travel assistance application.",
-    summary: "An intelligent travel companion application leveraging generative AI and semantic query processing to discover local destinations, curate personalized itineraries, and answer contextual travel questions.",
-    problemStatement: "Generic search engines surface fragmented, uncurated lists that require hours of cross-referencing for travelers planning itinerary routes.",
-    status: "Active Exploration",
-    category: "AI Product",
-    technologies: ["Python", "FastAPI / Node.js", "React", "TypeScript", "REST APIs", "Tailwind CSS"],
+    title: "NavGenie",
+    subtitle: "Curated India travel agency and custom trip planning web experience.",
+    summary: "A modern travel agency and custom trip planning website for curated journeys across India, combining smooth scroll-driven 3D storytelling, regional destination discovery across seven signature circuits, interactive day-by-day itineraries, and direct WhatsApp concierge support.",
+    problemStatement: "Standard travel booking portals overwhelm travellers with generic package grids instead of conveying the atmosphere of regional circuits or offering clear, day-by-day itinerary breakdowns and direct trip-planning support.",
+    status: "Production",
+    category: "Interactive Web",
+    technologies: ["React 19", "TypeScript", "Three.js", "GSAP", "Lenis", "Motion", "Tailwind CSS"],
     architectureHighlights: [
-      "Contextual prompt orchestration parsing multi-factor travel constraints (budget, style, pacing)",
-      "Streaming response architecture delivering progressive itinerary recommendations",
-      "Interactive map and card view synchronizing geographic clusters with itinerary time slots"
+      "Persistent 3D WebGL canvas (WorldCanvas3D) with custom Three.js scenes including Taj Mahal and mountain billboard compositions",
+      "Smooth scroll-driven narrative progression orchestrated with Lenis, GSAP timelines, and Motion transitions",
+      "Modular circuit explorer (ExploreToursPage, TourDetailView, TourDossierModal) covering Ladakh, Spiti, Rajasthan, Varanasi, Kerala, Hampi, and Meghalaya",
+      "Integrated WhatsApp concierge widget enabling instant custom trip inquiries directly from itinerary views"
     ],
-    liveUrl: null,
-    githubUrl: null,
+    liveUrl: "https://navgenie.vercel.app",
+    githubUrl: "https://github.com/Tapas7t/NavGenie",
     detailsUrl: null,
     coverSlot: "project-03-cover.webp",
-    year: "2025"
+    year: "2026"
   }
 ]
