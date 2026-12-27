@@ -24,24 +24,27 @@ export const projectsConfig: ProjectItem[] = [
     year: "2026"
   },
   {
-    id: "leadflow",
-    title: "LeadFlow",
-    subtitle: "Lead management and structured sales pipeline CRM platform.",
-    summary: "A focused customer relationship and lead qualification system designed to help growing teams capture, categorize, track, and nurture client inquiries through customized pipeline stages.",
-    problemStatement: "Early-stage businesses frequently lose sales leads in cluttered spreadsheets without structured transition stages, follow-up notifications, or clear audit trails.",
-    status: "In Development",
+    id: "scoop",
+    title: "Scoop – Multi-Tenant Lead Management CRM (SaaS)",
+    subtitle: "Multi-tenant CRM for managing business leads, teams, assignments, and reporting.",
+    summary: "A multi-tenant SaaS CRM platform for managing business leads, teams, round-robin assignments, CSV imports, and operational reporting with strict tenant isolation, role-based portals, and real-time updates.",
+    problemStatement: "Growing sales teams and multi-business agencies struggle with fragmented spreadsheets, manual lead routing, cross-tenant data leakage risks, and lack of visibility into overdue leads and conversion pipelines.",
+    status: "Production",
     category: "Full-Stack",
-    technologies: ["Next.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
+    technologies: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "Socket.io"],
     architectureHighlights: [
-      "Customizable lead stage state machines with automated timeline tracking",
-      "RESTful API architecture optimized for batch lead imports and webhook ingest",
-      "Responsive Kanban board interface with optimistic UI updates"
+      "Architected tenant isolation with a Mongoose plugin that scopes queries to each business.",
+      "Implemented Platform Owner, Business Admin and Agent roles with revocable sessions and audit logs.",
+      "Implemented CSV lead import with column mapping, duplicate handling and background processing.",
+      "Developed round-robin lead assignment with per-agent limits, overdue-lead alerts and reporting dashboards.",
+      "Developed automated backend and frontend tests and integrated a GitHub Actions CI pipeline."
     ],
-    liveUrl: null,
-    githubUrl: null,
+    liveUrl: "https://scoop-demo-iota.vercel.app",
+    githubUrl: "https://github.com/Tapas7t/SCOOP",
     detailsUrl: null,
     coverSlot: "project-02-cover.webp",
-    year: "2024"
+    coverImage: "/images/scoop-cover.jpg",
+    year: "2026"
   },
   {
     id: "navgenie-ai",

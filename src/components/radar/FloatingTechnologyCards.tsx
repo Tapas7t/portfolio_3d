@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import {
   radarCategories,
@@ -160,7 +160,20 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
     return CONSTELLATION_BRANCHES[categoryId] || []
   }, [categoryId])
 
-  if (!currentCategory || !isDarkTheme || !categoryLayout) {
+  // Lock background scroll & pause Lenis while mobile detail panel is open
+  const isMobileModalOpen = isMobile && currentCategory !== null
+  useEffect(() => {
+    if (!isMobileModalOpen || typeof document === 'undefined') return
+    document.body.style.overflow = 'hidden'
+    const lenis = (window as unknown as { lenis?: { stop?: () => void; start?: () => void } }).lenis
+    lenis?.stop?.()
+    return () => {
+      document.body.style.overflow = ''
+      lenis?.start?.()
+    }
+  }, [isMobileModalOpen])
+
+  if (!currentCategory || !categoryLayout || (!isMobile && !isDarkTheme)) {
     return null
   }
 
@@ -172,33 +185,48 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
 
     const mobileModal = (
       <div
+        key="mobile-radar-modal"
         data-testid="floating-cards-mobile"
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn"
-        onClick={() => onUnlock?.()}
+        data-lenis-prevent
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${currentCategory.label} technologies`}
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#191615]/80 backdrop-blur-sm touch-manipulation"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) {
+            onUnlock?.()
+          }
+        }}
       >
         <div
-          className="relative w-full max-w-sm rounded-xl border border-[#C88A58]/60 bg-[#2D121D]/98 p-5 shadow-[0_12px_40px_rgba(0,0,0,0.95),0_0_24px_rgba(200,138,88,0.25)] select-none"
+          className="relative w-full max-w-sm rounded-xl border border-[#C88A58]/60 bg-[#2D121D] p-5 shadow-[0_12px_40px_rgba(0,0,0,0.95),0_0_24px_rgba(200,138,88,0.25)] select-none"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b border-[#C88A58]/40 mb-4">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FF4A5A] shadow-[0_0_8px_#FF4A5A] animate-pulse" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FF4A5A] shadow-[0_0_8px_#FF4A5A]" />
               <h3 className="font-serif text-base font-bold text-[#FFF8EB] tracking-wide uppercase">
                 {currentCategory.label}
               </h3>
             </div>
             <button
               type="button"
-              onClick={() => onUnlock?.()}
-              className="font-mono text-xs text-[#E0D5C1] hover:text-[#FFF8EB] px-2.5 py-1 rounded border border-[#C88A58]/50 bg-[#3A1825]"
+              onClick={(e) => {
+                e.stopPropagation()
+                onUnlock?.()
+              }}
+              className="font-mono text-xs text-[#E0D5C1] hover:text-[#FFF8EB] px-2.5 py-1.5 rounded border border-[#C88A58]/50 bg-[#3A1825] cursor-pointer touch-manipulation"
             >
               [✕ CLOSE]
             </button>
           </div>
 
           {/* Cards Deck (Level 2: Final Level) */}
-          <div className="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1">
+          <div
+            data-lenis-prevent
+            className="space-y-2.5 max-h-[60vh] overflow-y-auto no-scrollbar pr-1"
+          >
             {currentCategory.technologies.map((tech) => (
               <div
                 key={tech.name}

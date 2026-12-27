@@ -417,6 +417,14 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
       return
     }
 
+    // On mobile, keep the page theme stable (no full-viewport dark flicker) and engage targeting immediately
+    if (viewportTier === 'mobile') {
+      setRadarDarkState(false, null)
+      setTravelProgress(1.0)
+      setBurnProgress(1.0)
+      return
+    }
+
     const wasAlreadyDark = document.documentElement.getAttribute('data-radar-dark') === 'true'
     if (wasAlreadyDark) {
       setRadarDarkState(true, activeCategory)
@@ -444,7 +452,7 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
 
     rafId = requestAnimationFrame(animateSequence)
     return () => cancelAnimationFrame(rafId)
-  }, [activeCategory])
+  }, [activeCategory, viewportTier])
 
   useEffect(() => {
     return () => {
@@ -612,9 +620,9 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
   return (
     <div
       ref={containerRef}
-      onMouseMove={handleContainerMouseMove}
-      onMouseEnter={handleContainerMouseEnter}
-      onMouseLeave={handleContainerMouseLeave}
+      onMouseMove={isMobile ? undefined : handleContainerMouseMove}
+      onMouseEnter={isMobile ? undefined : handleContainerMouseEnter}
+      onMouseLeave={isMobile ? undefined : handleContainerMouseLeave}
       className="relative w-full max-w-[1440px] mx-auto py-2 sm:py-4 select-none"
       aria-label="Interactive 3D Technology Radar"
     >
