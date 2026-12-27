@@ -117,10 +117,10 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
         onMouseLeave={onMouseLeave}
         onFocus={onFocus}
         onBlur={onBlur}
-        className={`relative w-full text-left transition-all duration-300 rounded-xl border cursor-pointer select-none touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2638] focus-visible:ring-offset-2 overflow-hidden ${
+        className={`relative text-left transition-all duration-300 rounded-xl border cursor-pointer select-none touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2638] focus-visible:ring-offset-2 overflow-hidden ${
           isMobileLayout
-            ? 'p-3 sm:p-4'
-            : 'w-[220px] sm:w-[240px] lg:w-[260px] p-3.5 sm:p-4'
+            ? 'w-[114px] p-2'
+            : 'w-full sm:w-[240px] lg:w-[260px] p-3.5 sm:p-4'
         } ${
           hasImpacted
             ? 'bg-[#240E15]/95 border-[#FF2638] text-[#FFFDF8] shadow-[0_12px_32px_rgba(0,0,0,0.85),0_0_24px_rgba(255,38,56,0.30)] ring-1 ring-[#FFC488]/40 -translate-y-1'
@@ -147,7 +147,7 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
         <div className="relative z-10 flex items-center justify-between gap-2 mb-1.5">
           {pipOnLeft && targetReticle}
 
-          <div className="flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] font-semibold tracking-wider">
+          <div className={`flex items-center gap-1.5 font-mono font-semibold tracking-wider ${isMobileLayout ? 'text-[8px]' : 'text-[10px] sm:text-[11px]'}`}>
             <span
               className={`transition-colors duration-300 ${
                 hasImpacted
@@ -173,7 +173,9 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
           <span className="sr-only">{category.label}</span>
           <h3
             aria-hidden="true"
-            className={`font-serif text-base sm:text-lg lg:text-xl font-bold tracking-wide transition-all duration-300 ${
+            className={`font-serif font-bold tracking-wide transition-all duration-300 ${
+              isMobileLayout ? 'text-xs leading-tight' : 'text-base sm:text-lg lg:text-xl'
+            } ${
               hasImpacted
                 ? 'text-[#FFFDF8]'
                 : isActive

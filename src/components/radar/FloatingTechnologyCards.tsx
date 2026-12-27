@@ -1,5 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
-import { createPortal } from 'react-dom'
+import React, { useMemo } from 'react'
 import {
   radarCategories,
   CONSTELLATION_LAYOUT,
@@ -53,35 +52,6 @@ const StatusDot: React.FC<{ status: TechnologyStatus }> = ({ status }) => {
 }
 
 /**
- * Expanded Status Badge
- */
-const StatusBadge: React.FC<{ status: TechnologyStatus }> = ({ status }) => {
-  switch (status) {
-    case 'CORE':
-      return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#C88A58] bg-[#481F28] text-[#FFDFB8] font-mono text-[10px] font-semibold tracking-wider uppercase">
-          <span className="w-2 h-2 rounded-full bg-[#FFB366] shadow-[0_0_6px_#FFB366] shrink-0" />
-          <span>CORE STACK</span>
-        </span>
-      )
-    case 'BUILDING':
-      return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#FF4A5A] bg-[#481422] text-[#FFB3BC] font-mono text-[10px] font-semibold tracking-wider uppercase">
-          <span className="w-2 h-2 rounded-full bg-[#FF4A5A] shadow-[0_0_6px_#FF4A5A] animate-pulse shrink-0" />
-          <span>BUILDING</span>
-        </span>
-      )
-    case 'EXPLORING':
-      return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#C88A58]/70 bg-[#381A22] text-[#E0D5C1] font-mono text-[10px] font-semibold tracking-wider uppercase">
-          <span className="w-2 h-2 rounded-full bg-[#E0A868] shadow-[0_0_4px_#E0A868] shrink-0" />
-          <span>EXPLORING</span>
-        </span>
-      )
-  }
-}
-
-/**
  * TechnologyBranchNode (Level 2: Final Level)
  * 
  * Prominent branch node placed along the constellation tree:
@@ -127,11 +97,61 @@ const TechnologyBranchNode: React.FC<TechnologyBranchNodeProps> = ({
   )
 }
 
+const MOBILE_CONSTELLATION_POSITIONS: Record<string, { x: number; y: number; pip: 'left' | 'right' }> = {
+  frontend: { x: 19, y: 11, pip: 'right' },
+  backend: { x: 81, y: 11, pip: 'left' },
+  'tools-infrastructure': { x: 19, y: 50, pip: 'right' },
+  database: { x: 81, y: 50, pip: 'left' },
+  'ai-ml': { x: 19, y: 89, pip: 'right' },
+  programming: { x: 81, y: 89, pip: 'left' },
+}
+
+const MOBILE_BRANCH_OFFSETS: Record<string, Array<{ dx: number; dy: number; curveDx: number; curveDy: number }>> = {
+  frontend: [
+    { dx: 65, dy: 44, curveDx: 35, curveDy: 12 },
+    { dx: 115, dy: 86, curveDx: 65, curveDy: 35 },
+    { dx: 85, dy: 128, curveDx: 48, curveDy: 78 },
+    { dx: 45, dy: 170, curveDx: 24, curveDy: 118 },
+    { dx: 130, dy: 170, curveDx: 72, curveDy: 118 },
+    { dx: 35, dy: 212, curveDx: 18, curveDy: 150 },
+    { dx: 120, dy: 212, curveDx: 68, curveDy: 150 },
+  ],
+  backend: [
+    { dx: -65, dy: 46, curveDx: -35, curveDy: 12 },
+    { dx: -105, dy: 94, curveDx: -60, curveDy: 45 },
+    { dx: -65, dy: 142, curveDx: -38, curveDy: 92 },
+  ],
+  database: [
+    { dx: -85, dy: -66, curveDx: -48, curveDy: -32 },
+    { dx: -105, dy: 0, curveDx: -60, curveDy: 0 },
+    { dx: -85, dy: 66, curveDx: -48, curveDy: 32 },
+  ],
+  programming: [
+    { dx: -65, dy: -46, curveDx: -35, curveDy: -12 },
+    { dx: -105, dy: -94, curveDx: -60, curveDy: -45 },
+    { dx: -65, dy: -142, curveDx: -38, curveDy: -92 },
+  ],
+  'ai-ml': [
+    { dx: 65, dy: -44, curveDx: 35, curveDy: -12 },
+    { dx: 115, dy: -88, curveDx: 65, curveDy: -40 },
+    { dx: 85, dy: -132, curveDx: 48, curveDy: -80 },
+    { dx: 60, dy: -176, curveDx: 34, curveDy: -120 },
+    { dx: 95, dy: -220, curveDx: 55, curveDy: -155 },
+  ],
+  'tools-infrastructure': [
+    { dx: 85, dy: -84, curveDx: 48, curveDy: -42 },
+    { dx: 110, dy: -42, curveDx: 62, curveDy: -20 },
+    { dx: 105, dy: 0, curveDx: 60, curveDy: 0 },
+    { dx: 85, dy: 44, curveDx: 48, curveDy: 22 },
+    { dx: 45, dy: 88, curveDx: 24, curveDy: 52 },
+  ],
+}
+
 /**
  * FloatingTechnologyCards (Stage 7.3.4 Full-Screen Technology Constellation Branches)
  * 
  * - Desktop: Renders organic curved SVG branches extending from the active category to its child technology nodes.
- * - Mobile: Renders an ergonomic touch deck modal with tap-to-expand details and tap-outside dismissal.
+ * - Mobile: Renders compact SVG branches extending from the tapped category node with names-only pills.
  */
 export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = ({
   categoryId,
@@ -160,96 +180,86 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
     return CONSTELLATION_BRANCHES[categoryId] || []
   }, [categoryId])
 
-  // Lock background scroll & pause Lenis while mobile detail panel is open
-  const isMobileModalOpen = isMobile && currentCategory !== null
-  useEffect(() => {
-    if (!isMobileModalOpen || typeof document === 'undefined') return
-    document.body.style.overflow = 'hidden'
-    const lenis = (window as unknown as { lenis?: { stop?: () => void; start?: () => void } }).lenis
-    lenis?.stop?.()
-    return () => {
-      document.body.style.overflow = ''
-      lenis?.start?.()
-    }
-  }, [isMobileModalOpen])
-
   if (!currentCategory || !categoryLayout || (!isMobile && !isDarkTheme)) {
     return null
   }
 
-  // 1. MOBILE VIEWPORT: Ergonomic Touch Deck Modal
+  // 1. MOBILE VIEWPORT: Constellation Branches (Names Only, No Status Text)
   if (isMobile) {
-    if (typeof document === 'undefined') {
-      return null
-    }
+    const mobilePos = MOBILE_CONSTELLATION_POSITIONS[currentCategory.id] || { x: 50, y: 50, pip: 'right' as const }
+    const originX = (mobilePos.x / 100) * containerWidth
+    const originY = (mobilePos.y / 100) * containerHeight
+    const branchOriginXMobile = mobilePos.pip === 'right' ? originX + 46 : originX - 46
+    const mobileOffsets = MOBILE_BRANCH_OFFSETS[currentCategory.id] || []
 
-    const mobileModal = (
+    return (
       <div
-        key="mobile-radar-modal"
         data-testid="floating-cards-mobile"
-        data-lenis-prevent
-        role="dialog"
-        aria-modal="true"
-        aria-label={`${currentCategory.label} technologies`}
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#191615]/80 backdrop-blur-sm touch-manipulation"
-        onClick={(e) => {
-          if (e.target === e.currentTarget) {
-            onUnlock?.()
-          }
-        }}
+        className="absolute inset-0 pointer-events-none z-30 select-none"
       >
-        <div
-          className="relative w-full max-w-sm rounded-xl border border-[#C88A58]/60 bg-[#2D121D] p-5 shadow-[0_12px_40px_rgba(0,0,0,0.95),0_0_24px_rgba(200,138,88,0.25)] select-none"
-          onClick={(e) => e.stopPropagation()}
+        {/* SVG Branching Lines Overlay */}
+        <svg
+          className="absolute inset-0 w-full h-full pointer-events-none"
+          viewBox={`0 0 ${containerWidth} ${containerHeight}`}
+          fill="none"
+          aria-hidden="true"
         >
-          {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-[#C88A58]/40 mb-4">
-            <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FF4A5A] shadow-[0_0_8px_#FF4A5A]" />
-              <h3 className="font-serif text-base font-bold text-[#FFF8EB] tracking-wide uppercase">
-                {currentCategory.label}
-              </h3>
-            </div>
-            <button
-              type="button"
+          {currentCategory.technologies.map((tech, idx) => {
+            const offset = mobileOffsets[idx]
+            if (!offset) return null
+            const targetX = branchOriginXMobile + offset.dx
+            const targetY = originY + offset.dy
+            const cp1x = branchOriginXMobile + offset.curveDx
+            const cp1y = originY + offset.curveDy * 0.4
+            const cp2x = branchOriginXMobile + (offset.dx + offset.curveDx) * 0.5
+            const cp2y = originY + (offset.dy + offset.curveDy) * 0.6
+            const d = `M ${branchOriginXMobile} ${originY} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${targetX} ${targetY}`
+
+            return (
+              <path
+                key={tech.name}
+                d={d}
+                stroke="#FF2638"
+                strokeWidth="1.35"
+                strokeOpacity={0.75}
+                strokeDasharray="4 3"
+              />
+            )
+          })}
+        </svg>
+
+        {/* Names-Only Technology Branch Pills */}
+        {currentCategory.technologies.map((tech, idx) => {
+          const offset = mobileOffsets[idx]
+          if (!offset) return null
+          const nodeX = Math.max(58, Math.min(containerWidth - 58, branchOriginXMobile + offset.dx))
+          const nodeY = Math.max(24, Math.min(containerHeight - 24, originY + offset.dy))
+
+          return (
+            <div
+              key={tech.name}
+              data-floating-card={tech.name}
+              className="absolute pointer-events-auto"
+              style={{
+                left: `${nodeX}px`,
+                top: `${nodeY}px`,
+                transform: 'translate(-50%, -50%)',
+              }}
               onClick={(e) => {
                 e.stopPropagation()
                 onUnlock?.()
               }}
-              className="font-mono text-xs text-[#E0D5C1] hover:text-[#FFF8EB] px-2.5 py-1.5 rounded border border-[#C88A58]/50 bg-[#3A1825] cursor-pointer touch-manipulation"
             >
-              [✕ CLOSE]
-            </button>
-          </div>
-
-          {/* Cards Deck (Level 2: Final Level) */}
-          <div
-            data-lenis-prevent
-            className="space-y-2.5 max-h-[60vh] overflow-y-auto no-scrollbar pr-1"
-          >
-            {currentCategory.technologies.map((tech) => (
-              <div
-                key={tech.name}
-                data-floating-card={tech.name}
-                data-card-expanded="false"
-                className="p-3.5 rounded-lg border border-[#C88A58]/60 bg-[#3A1825]/95 shadow-md flex items-center justify-between"
-              >
-                <span className="font-sans font-semibold text-sm text-[#FFF8EB]">
+              <div className="rounded-lg border border-[#C88A58]/75 bg-[#3A1825]/95 px-2.5 py-1.5 shadow-[0_6px_18px_rgba(0,0,0,0.45)] backdrop-blur-md">
+                <span className="font-sans text-[11px] font-semibold text-[#FFF8EB] whitespace-nowrap">
                   {tech.name}
                 </span>
-                <StatusBadge status={tech.status} />
               </div>
-            ))}
-          </div>
-
-          <div className="mt-4 pt-2.5 border-t border-[#C88A58]/30 text-center font-mono text-[9px] text-[#E0D5C1]">
-            [TAP OUTSIDE TO CLOSE]
-          </div>
-        </div>
+            </div>
+          )
+        })}
       </div>
     )
-
-    return createPortal(mobileModal, document.body)
   }
 
   // 2. DESKTOP & TABLET VIEWPORT: Full-Screen Constellation Branches

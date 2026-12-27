@@ -588,11 +588,16 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
   const isTablet = viewportTier === 'tablet'
 
   // Prominent scale for the cute robot creature companion
-  const characterScale = isMobile ? 0.88 : isTablet ? 1.05 : 1.20
+  const characterScale = isMobile ? 0.68 : isTablet ? 1.05 : 1.20
 
-  // Mobile layout columns
-  const mobileLeftCol = [radarCategories[5], radarCategories[4], radarCategories[3]]
-  const mobileRightCol = [radarCategories[0], radarCategories[1], radarCategories[2]]
+  const mobileLayoutPositions: Record<string, { x: string; y: string; pip: 'left' | 'right' }> = {
+    frontend: { x: '19%', y: '11%', pip: 'right' },
+    backend: { x: '81%', y: '11%', pip: 'left' },
+    'tools-infrastructure': { x: '19%', y: '50%', pip: 'right' },
+    database: { x: '81%', y: '50%', pip: 'left' },
+    'ai-ml': { x: '19%', y: '89%', pip: 'right' },
+    programming: { x: '81%', y: '89%', pip: 'left' },
+  }
 
   const renderCategoryNode = (
     cat: (typeof radarCategories)[number],
@@ -759,50 +764,79 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
         </div>
       ) : (
         /* =============================================================== */
-        /* 2. MOBILE VIEWPORT: ERGONOMIC VERTICAL CONSTELLATION            */
+        /* 2. MOBILE VIEWPORT: CONSTELLATION WITH ROBOT IN MIDDLE          */
         /* =============================================================== */
-        <div className="relative z-10 flex flex-col items-center gap-5">
-          {/* Central Mascot Canvas with Compact Orbital Backing */}
-          <div className="relative w-full h-[230px] flex items-center justify-center">
-            <ConstellationReticleGraphics
-              width={320}
-              height={240}
-              isMobile
-              isActive={isDark}
-              isDarkTheme={isDark}
-            />
+        <div
+          ref={constellationCanvasRef}
+          onClick={(e) => {
+            if (e.target === e.currentTarget && activeCategory) {
+              clearSelection()
+            }
+          }}
+          className="relative w-full h-[540px] flex items-center justify-center overflow-visible"
+        >
+          {/* Background Celestial Vector Constellation Graphics */}
+          <ConstellationReticleGraphics
+            width={constellationDims.width}
+            height={constellationDims.height}
+            isMobile
+            isActive={activeCategory !== null}
+            isDarkTheme={isDark}
+          />
+
+          {/* Central 3D Cute Robot Companion Canvas */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
             <div
               ref={canvasWrapperRef}
-              className="w-[240px] h-[240px] pointer-events-none z-10"
+              className="w-[150px] h-[150px]"
             >
               <RadarCharacterCanvas
                 scale={characterScale}
                 activeCategory={activeCategory}
                 targetNormalized={targetNormalized}
                 cursorNormalized={cursorNormalized}
-                isCursorActive={!activeCategory && isCursorOver}
+                isCursorActive={false}
                 onEyeNDC={handleEyeNDC}
               />
             </div>
           </div>
 
-          {/* Ergonomic 2-Column Symmetrical Category Grid */}
-          <div className="w-full grid grid-cols-2 gap-2.5 z-20">
-            <div className="space-y-2.5">
-              {mobileLeftCol.map((cat) => renderCategoryNode(cat, true, false))}
-            </div>
-            <div className="space-y-2.5">
-              {mobileRightCol.map((cat) => renderCategoryNode(cat, true, true))}
-            </div>
+          {/* 6 Sector Constellation Nodes Positioned Around Central Robot */}
+          <div
+            className="absolute inset-0 pointer-events-auto z-20"
+            onClick={(e) => {
+              if (e.target === e.currentTarget && activeCategory) {
+                clearSelection()
+              }
+            }}
+          >
+            {radarCategories.map((cat) => {
+              const pos = mobileLayoutPositions[cat.id] || { x: '50%', y: '50%', pip: 'right' as const }
+              return (
+                <div
+                  key={cat.id}
+                  className="absolute"
+                  style={{
+                    left: pos.x,
+                    top: pos.y,
+                    transform: 'translate(-50%, -50%)',
+                  }}
+                >
+                  {renderCategoryNode(cat, true, pos.pip === 'left')}
+                </div>
+              )
+            })}
           </div>
 
-          {/* Mobile Touch Deck Modal */}
+          {/* Branching Technology Nodes (Names Only) */}
           <FloatingTechnologyCards
             categoryId={hoveredCategory}
             hoveredTechnology={hoveredTechnology}
             isDarkTheme={isDark}
             isMobile={true}
             isLocked={isLocked}
+            containerWidth={constellationDims.width}
+            containerHeight={constellationDims.height}
             onUnlock={clearSelection}
             onHoverTechnology={setHoveredTechnology}
           />
