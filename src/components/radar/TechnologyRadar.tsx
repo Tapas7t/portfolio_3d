@@ -222,10 +222,8 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
     setHoveredCategory,
     setHoveredTechnology,
     handleCategoryHover,
-    handleCategoryLeave,
     handleCategoryClick,
     handleCategoryFocus,
-    handleCategoryBlur,
     clearSelection,
   } = useTechnologyRadar()
 
@@ -291,6 +289,7 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
 
   const handleCategoryHoverWithGrace = useCallback(
     (id: string) => {
+      if (viewportTier === 'mobile') return
       isNodeHoveredRef.current = true
       if (hoverLeaveTimerRef.current) {
         window.clearTimeout(hoverLeaveTimerRef.current)
@@ -298,23 +297,25 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
       }
       handleCategoryHover(id)
     },
-    [handleCategoryHover]
+    [handleCategoryHover, viewportTier]
   )
 
   const handleCategoryLeaveWithGrace = useCallback(() => {
+    if (viewportTier === 'mobile') return
     isNodeHoveredRef.current = false
     if (hoverLeaveTimerRef.current) {
       window.clearTimeout(hoverLeaveTimerRef.current)
     }
     hoverLeaveTimerRef.current = window.setTimeout(() => {
-      if (!isCardsHoveredRef.current && !isNodeHoveredRef.current && !lockedCategory) {
-        handleCategoryLeave()
+      if (!isCardsHoveredRef.current && !isNodeHoveredRef.current) {
+        clearSelection()
       }
-    }, 450)
-  }, [handleCategoryLeave, lockedCategory])
+    }, 320)
+  }, [clearSelection, viewportTier])
 
   const handleCategoryFocusWithGrace = useCallback(
     (id: string) => {
+      if (viewportTier === 'mobile') return
       isNodeHoveredRef.current = true
       if (hoverLeaveTimerRef.current) {
         window.clearTimeout(hoverLeaveTimerRef.current)
@@ -322,41 +323,44 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
       }
       handleCategoryFocus(id)
     },
-    [handleCategoryFocus]
+    [handleCategoryFocus, viewportTier]
   )
 
   const handleCategoryBlurWithGrace = useCallback(() => {
+    if (viewportTier === 'mobile') return
     isNodeHoveredRef.current = false
     if (hoverLeaveTimerRef.current) {
       window.clearTimeout(hoverLeaveTimerRef.current)
     }
     hoverLeaveTimerRef.current = window.setTimeout(() => {
-      if (!isCardsHoveredRef.current && !isNodeHoveredRef.current && !lockedCategory) {
-        handleCategoryBlur()
+      if (!isCardsHoveredRef.current && !isNodeHoveredRef.current) {
+        clearSelection()
       }
-    }, 450)
-  }, [handleCategoryBlur, lockedCategory])
+    }, 320)
+  }, [clearSelection, viewportTier])
 
   const handleCardsHoverEnter = useCallback(() => {
+    if (viewportTier === 'mobile') return
     isCardsHoveredRef.current = true
     isNodeHoveredRef.current = false
     if (hoverLeaveTimerRef.current) {
       window.clearTimeout(hoverLeaveTimerRef.current)
       hoverLeaveTimerRef.current = null
     }
-  }, [])
+  }, [viewportTier])
 
   const handleCardsHoverLeave = useCallback(() => {
+    if (viewportTier === 'mobile') return
     isCardsHoveredRef.current = false
     if (hoverLeaveTimerRef.current) {
       window.clearTimeout(hoverLeaveTimerRef.current)
     }
     hoverLeaveTimerRef.current = window.setTimeout(() => {
-      if (!isCardsHoveredRef.current && !isNodeHoveredRef.current && !lockedCategory) {
-        handleCategoryLeave()
+      if (!isCardsHoveredRef.current && !isNodeHoveredRef.current) {
+        clearSelection()
       }
-    }, 450)
-  }, [handleCategoryLeave, lockedCategory])
+    }, 320)
+  }, [clearSelection, viewportTier])
 
   // Keyboard accessibility: Escape key releases targeting lock
   useEffect(() => {
@@ -530,7 +534,7 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
   }, [activeCategory, cursorPos, isCursorOver, isCursorMoving])
 
   const handleContainerMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return
+    if (viewportTier === 'mobile' || !containerRef.current) return
     const rect = containerRef.current.getBoundingClientRect()
     setCursorPos({
       x: e.clientX - rect.left,
@@ -548,28 +552,28 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
   }
 
   const handleContainerMouseEnter = () => {
+    if (viewportTier === 'mobile') return
     setIsCursorOver(true)
   }
 
   const handleContainerMouseLeave = () => {
+    if (viewportTier === 'mobile') return
     setIsCursorOver(false)
     setIsCursorMoving(false)
     setCursorPos(null)
     if (cursorMotionTimerRef.current) {
       window.clearTimeout(cursorMotionTimerRef.current)
     }
-    if (!lockedCategory) {
-      isCardsHoveredRef.current = false
-      isNodeHoveredRef.current = false
-      if (hoverLeaveTimerRef.current) {
-        window.clearTimeout(hoverLeaveTimerRef.current)
-      }
-      hoverLeaveTimerRef.current = window.setTimeout(() => {
-        if (!isCardsHoveredRef.current && !isNodeHoveredRef.current && !lockedCategory) {
-          handleCategoryLeave()
-        }
-      }, 280)
+    isCardsHoveredRef.current = false
+    isNodeHoveredRef.current = false
+    if (hoverLeaveTimerRef.current) {
+      window.clearTimeout(hoverLeaveTimerRef.current)
     }
+    hoverLeaveTimerRef.current = window.setTimeout(() => {
+      if (!isCardsHoveredRef.current && !isNodeHoveredRef.current) {
+        clearSelection()
+      }
+    }, 220)
   }
 
   const isMobile = viewportTier === 'mobile'
@@ -598,10 +602,10 @@ export const TechnologyRadar: React.FC<TechnologyRadarProps> = ({
       burnProgress={activeCategory === cat.id ? burnProgress : 0}
       pipOnLeft={pipOnLeft}
       onClick={() => handleCategoryClick(cat.id)}
-      onMouseEnter={() => handleCategoryHoverWithGrace(cat.id)}
-      onMouseLeave={handleCategoryLeaveWithGrace}
-      onFocus={() => handleCategoryFocusWithGrace(cat.id)}
-      onBlur={handleCategoryBlurWithGrace}
+      onMouseEnter={isMobileLayout ? undefined : () => handleCategoryHoverWithGrace(cat.id)}
+      onMouseLeave={isMobileLayout ? undefined : handleCategoryLeaveWithGrace}
+      onFocus={isMobileLayout ? undefined : () => handleCategoryFocusWithGrace(cat.id)}
+      onBlur={isMobileLayout ? undefined : handleCategoryBlurWithGrace}
     />
   )
 

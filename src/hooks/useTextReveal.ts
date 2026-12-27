@@ -79,28 +79,34 @@ export function useTextReveal<T extends HTMLElement = HTMLDivElement>(
       return
     }
 
+    const isMobile = window.innerWidth < 768
+    const effectiveStart = isMobile ? 'top 92%' : start
+    const effectiveToggleActions = isMobile || once ? 'play none none none' : toggleActions
+    const effectiveStagger = isMobile ? Math.max(stagger, 0.16) : stagger
+    const effectiveDelay = isMobile ? Math.max(paragraphDelay, 0.24) : paragraphDelay
+
     const ctx = gsap.context(() => {
       // Master timeline controlled by ScrollTrigger
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: el,
-          start,
-          toggleActions: once ? 'play none none none' : toggleActions,
+          start: effectiveStart,
+          toggleActions: effectiveToggleActions,
           fastScrollEnd: true,
         },
       })
 
-      // 1. Section Labels: subtle fade & 14px upward motion
+      // 1. Section Labels: subtle fade & upward motion
       if (labels.length > 0) {
         tl.fromTo(
           labels,
-          { opacity: 0, y: 14 },
+          { opacity: 0, y: isMobile ? 10 : 14 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.6,
+            duration: isMobile ? 0.9 : 0.6,
             ease: 'power2.out',
-            stagger: 0.08,
+            stagger: isMobile ? 0.1 : 0.08,
           },
           0
         )
@@ -114,7 +120,7 @@ export function useTextReveal<T extends HTMLElement = HTMLDivElement>(
           {
             scaleX: 1,
             opacity: 1,
-            duration: 0.75,
+            duration: isMobile ? 0.95 : 0.75,
             ease: 'power2.out',
             stagger: 0.1,
           },
@@ -129,62 +135,62 @@ export function useTextReveal<T extends HTMLElement = HTMLDivElement>(
         if (style === 'fade-up') {
           tl.fromTo(
             lines,
-            { opacity: 0, y: 32 },
+            { opacity: 0, y: isMobile ? 18 : 32 },
             {
               opacity: 1,
               y: 0,
-              duration: 0.8,
+              duration: isMobile ? 1.05 : 0.8,
               ease: 'power2.out',
-              stagger,
+              stagger: effectiveStagger,
             },
             lineStartTime
           )
         } else if (style === 'scale-settle') {
           tl.fromTo(
             lines,
-            { opacity: 0, scale: 0.96, y: 22 },
+            { opacity: 0, scale: isMobile ? 0.98 : 0.96, y: isMobile ? 14 : 22 },
             {
               opacity: 1,
               scale: 1,
               y: 0,
-              duration: 0.85,
+              duration: isMobile ? 1.05 : 0.85,
               ease: 'power2.out',
-              stagger,
+              stagger: effectiveStagger,
             },
             lineStartTime
           )
         } else {
-          // Default: masked line-by-line reveal from yPercent: 110%
+          // Default: masked line-by-line reveal
           tl.fromTo(
             lines,
-            { yPercent: 110, opacity: 0 },
+            { yPercent: isMobile ? 45 : 110, opacity: 0 },
             {
               yPercent: 0,
               opacity: 1,
-              duration: 0.85,
-              ease: 'power3.out',
-              stagger,
+              duration: isMobile ? 1.05 : 0.85,
+              ease: isMobile ? 'power2.out' : 'power3.out',
+              stagger: effectiveStagger,
             },
             lineStartTime
           )
         }
       }
 
-      // 4. Supporting Paragraphs: slight delay, gentle 16px upward rise
+      // 4. Supporting Paragraphs: slight delay, gentle upward rise
       if (paragraphs.length > 0) {
         const paragraphStartTime = lines.length > 0
-          ? ((labels.length > 0 || rules.length > 0) ? 0.08 : 0) + paragraphDelay + (lines.length - 1) * (stagger * 0.5)
+          ? ((labels.length > 0 || rules.length > 0) ? 0.08 : 0) + effectiveDelay + (lines.length - 1) * (effectiveStagger * 0.5)
           : 0.15
 
         tl.fromTo(
           paragraphs,
-          { opacity: 0, y: 16 },
+          { opacity: 0, y: isMobile ? 12 : 16 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.75,
+            duration: isMobile ? 0.95 : 0.75,
             ease: 'power2.out',
-            stagger: 0.10,
+            stagger: isMobile ? 0.14 : 0.10,
           },
           paragraphStartTime
         )

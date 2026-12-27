@@ -9,6 +9,9 @@ export function useLenis(enabled = true) {
   useEffect(() => {
     if (!enabled || typeof window === 'undefined') return
 
+    // Prevent mobile browser address-bar resize from triggering jarring ScrollTrigger refreshes
+    ScrollTrigger.config({ ignoreMobileResize: true })
+
     // Initialize Lenis with cinematic Dardo-style deceleration
     const lenis = new Lenis({
       duration: 1.25,

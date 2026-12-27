@@ -138,7 +138,7 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
   isDarkTheme,
   isMobile = false,
   scale = 1.0,
-  isLocked = false,
+  isLocked: _isLocked = false,
   containerWidth = 1200,
   containerHeight = 700,
   onUnlock,
@@ -279,27 +279,6 @@ export const FloatingTechnologyCards: React.FC<FloatingTechnologyCardsProps> = (
           )
         })}
       </svg>
-
-      {/* Target Lock Release Floating Tag */}
-      {isLocked && onUnlock && (
-        <div
-          className="absolute z-40 pointer-events-auto"
-          style={{
-            left: '50%',
-            top: '92%',
-            transform: 'translate(-50%, -50%)',
-          }}
-        >
-          <button
-            type="button"
-            onClick={onUnlock}
-            className="flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#73503B]/60 bg-[#1A0B10]/95 text-[#FFC488] hover:text-[#FFFDF8] hover:border-[#FF2638] font-mono text-xs tracking-wider transition-all duration-200 shadow-lg cursor-pointer group"
-          >
-            <span className="w-2 h-2 rounded-full bg-[#FF2638] group-hover:animate-ping" />
-            <span>RELEASE TARGET LOCK [ESC]</span>
-          </button>
-        </div>
-      )}
 
       {/* Prominent Technology Nodes Positioned Along Branches (Level 2: Final Level) */}
       {branches.map((b, idx) => {

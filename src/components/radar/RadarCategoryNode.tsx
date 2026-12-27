@@ -117,7 +117,7 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
         onMouseLeave={onMouseLeave}
         onFocus={onFocus}
         onBlur={onBlur}
-        className={`relative w-full text-left transition-all duration-300 rounded-xl border cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2638] focus-visible:ring-offset-2 overflow-hidden ${
+        className={`relative w-full text-left transition-all duration-300 rounded-xl border cursor-pointer select-none touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2638] focus-visible:ring-offset-2 overflow-hidden ${
           isMobileLayout
             ? 'p-3 sm:p-4'
             : 'w-[220px] sm:w-[240px] lg:w-[260px] p-3.5 sm:p-4'
@@ -128,11 +128,11 @@ export const RadarCategoryNode: React.FC<RadarCategoryNodeProps> = ({
             ? 'bg-[#FBF8F3] border-[#FF2638]/70 text-[#461B22] shadow-[0_4px_16px_rgba(255,38,56,0.22)] -translate-y-0.5'
             : isMuted
             ? isDarkTheme
-              ? 'border-[#73503B]/40 bg-[#1A0D12]/80 text-[#E0D5C1] opacity-75 hover:opacity-100 hover:text-[#FFFDF8]'
-              : 'border-[#73503B]/20 bg-[#FBF8F3]/60 text-[#73503B] opacity-60 hover:opacity-90'
+              ? 'border-[#73503B]/40 bg-[#1A0D12]/80 text-[#E0D5C1] opacity-75 md:hover:opacity-100 md:hover:text-[#FFFDF8]'
+              : 'border-[#73503B]/20 bg-[#FBF8F3]/60 text-[#73503B] opacity-60 md:hover:opacity-90'
             : isDarkTheme
-            ? 'border-[#73503B]/45 bg-[#1E0F14]/90 text-[#FFFDF8] shadow-[0_4px_16px_rgba(0,0,0,0.50)] hover:border-[#FF2638]/70 hover:shadow-[0_8px_24px_rgba(255,38,56,0.18)] hover:-translate-y-0.5'
-            : 'border-[#73503B]/25 bg-[#FBF8F3]/95 text-[#461B22] shadow-[0_4px_18px_rgba(115,80,59,0.08)] hover:border-[#461B22]/50 hover:shadow-[0_6px_22px_rgba(70,27,34,0.14)] hover:-translate-y-0.5'
+            ? 'border-[#73503B]/45 bg-[#1E0F14]/90 text-[#FFFDF8] shadow-[0_4px_16px_rgba(0,0,0,0.50)] md:hover:border-[#FF2638]/70 md:hover:shadow-[0_8px_24px_rgba(255,38,56,0.18)] md:hover:-translate-y-0.5'
+            : 'border-[#73503B]/25 bg-[#FBF8F3]/95 text-[#461B22] shadow-[0_4px_18px_rgba(115,80,59,0.08)] md:hover:border-[#461B22]/50 md:hover:shadow-[0_6px_22px_rgba(70,27,34,0.14)] md:hover:-translate-y-0.5'
         }`}
       >
         {/* Subtle Warm Wine Sheen across active label */}
